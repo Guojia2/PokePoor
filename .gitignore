@@ -1,5 +1,5 @@
 # Ignore IDE folders
-.idea
-out
+.idea/
+out/
 .env
 
