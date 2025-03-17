@@ -1,5 +1,11 @@
 package ca.uwo.group69.pokepoor;
 
+/**
+ * Main class for project. Creates a new JFrame window and threads for use in the project
+ * @author Michael Quick
+ * @version V1.0
+ */
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -17,6 +23,9 @@ public class PokePoor implements Runnable {
         });
     }
 
+    /**
+     * Constructor for the game
+     */
     public PokePoor() {
         JFrame frame = new JFrame("PokePoor V0.01");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -60,10 +69,13 @@ public class PokePoor implements Runnable {
             logicThread.join();
             audioThread.join();
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            System.err.println("Error stopping the game threads: " + e.getMessage());
         }
     }
 
+    /**
+     * Method for running the game logic, graphics, etc.
+     */
     @Override
     public void run() {
         // Lower thread priority to let the event dispatch decide on what needs to be done first
