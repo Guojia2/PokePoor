@@ -1,11 +1,13 @@
-package ca.uwo.group69.pokepoor.users;
-
 /**
  * Store and manipulate player information including score, inventory, pets, and its parent.
  * @author Josh
  * @version 1.0
  * @see "Pet, Parent classes"
  */
+
+package ca.uwo.group69.pokepoor.users;
+
+
 public class Player {
 
     private int score;
