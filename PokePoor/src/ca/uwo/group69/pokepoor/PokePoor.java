@@ -7,7 +7,7 @@
 package ca.uwo.group69.pokepoor;
 
 import javax.swing.*;
-import java.awt.*;
+//import java.awt.*;
 
 public class PokePoor implements Runnable {
     // Threads for game play
@@ -16,7 +16,7 @@ public class PokePoor implements Runnable {
 
     public static void main(String[] args) {
         // Start the game
-        EventQueue.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
             game.stop();
