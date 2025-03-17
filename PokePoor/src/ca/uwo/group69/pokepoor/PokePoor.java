@@ -1,10 +1,10 @@
-package ca.uwo.group69.pokepoor;
-
 /**
  * Main class for project. Creates a new JFrame window and threads for use in the project
  * @author Michael Quick
  * @version V1.0
  */
+
+package ca.uwo.group69.pokepoor;
 
 import javax.swing.*;
 import java.awt.*;
