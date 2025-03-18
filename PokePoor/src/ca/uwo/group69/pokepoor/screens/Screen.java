@@ -1,3 +1,9 @@
+/**
+ * Container for all objects to be drawn on the JFrame window
+ * @author Michael Quick
+ * @version V1.0
+ */
+
 package ca.uwo.group69.pokepoor.screens;
 
 import javax.swing.*;
