@@ -18,7 +18,7 @@ public abstract class BaseScreen extends JPanel implements Screen {
     /**
      * Creates a new base screen
      */
-    public BaseScreen(PokePoor game) {
+    public BaseScreen() {
         // Set any default LayoutManager or other configuration here
         setLayout(null); // or better yet, a LayoutManager
         setDoubleBuffered(true);
