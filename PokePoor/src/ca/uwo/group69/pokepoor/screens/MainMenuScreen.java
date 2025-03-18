@@ -1,13 +1,36 @@
 package ca.uwo.group69.pokepoor.screens;
 
-public class MainMenuScreen implements Screen {
-    @Override
-    public void display() {
-        //TODO
+import ca.uwo.group69.pokepoor.PokePoor;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class MainMenuScreen extends BaseScreen {
+
+    public MainMenuScreen(PokePoor game) {
+        super(game);
+
+        setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
+
+        // Title
+        JLabel titleLabel = new JLabel("PokePoor");
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        add(titleLabel);
+
+
+
+        // TODO make start button change screen
+        JButton startButton = new JButton("Start Game");
+        startButton.setSize(120, 30);
+        startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(startButton);
+
+        // Example button
+        startButton.addActionListener(e -> System.out.println("Start button clicked!"));
     }
 
     @Override
-    public void exit() {
-        //TODO
+    protected void draw(Graphics2D g2) {
     }
 }
