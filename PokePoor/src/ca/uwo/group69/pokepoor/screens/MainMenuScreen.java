@@ -10,16 +10,20 @@ public class MainMenuScreen extends BaseScreen {
     public MainMenuScreen(PokePoor game) {
         super(game);
 
-        //TODO use a layout manager
-        setLayout(null);
+        setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
 
-        JLabel titleLabel = new JLabel("Welcome to PokePoor!");
-        //TODO create util class to align components (Magic numbers are bad)
-        titleLabel.setBounds(100, 50, 200, 30);
+        // Title
+        JLabel titleLabel = new JLabel("PokePoor");
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
         add(titleLabel);
 
+
+
+        // TODO make start button change screen
         JButton startButton = new JButton("Start Game");
-        startButton.setBounds((game.getFrame().getWidth() / 2) - 60, 200, 120, 30);
+        startButton.setSize(120, 30);
+        startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(startButton);
 
         // Example button
