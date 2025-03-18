@@ -2,15 +2,16 @@ package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
 
+import javax.swing.*;
 import java.awt.*;
 
-public class GameScreen extends BaseScreen{
+public class GameScreen extends BaseScreen {
+
     /**
      * Creates a new base screen
-     *
-     *
      */
-    public GameScreen() {
+    public GameScreen(PokePoor game) {
+        super(game);
     }
 
     @Override
@@ -20,7 +21,6 @@ public class GameScreen extends BaseScreen{
 
     @Override
     protected void draw(Graphics2D g2) {
-
     }
 
     @Override
