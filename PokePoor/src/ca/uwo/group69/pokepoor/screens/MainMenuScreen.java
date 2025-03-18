@@ -1,14 +1,14 @@
 package ca.uwo.group69.pokepoor.screens;
 
+import ca.uwo.group69.pokepoor.PokePoor;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class MainMenuScreen extends BaseScreen {
 
-    public MainMenuScreen() {
-        super();
+    public MainMenuScreen(PokePoor game) {
+        super(game);
 
         //TODO use a layout manager
         setLayout(null);
@@ -19,7 +19,7 @@ public class MainMenuScreen extends BaseScreen {
         add(titleLabel);
 
         JButton startButton = new JButton("Start Game");
-        startButton.setBounds(100, 100, 120, 30);
+        startButton.setBounds((game.getFrame().getWidth() / 2) - 60, 200, 120, 30);
         add(startButton);
 
         // Example button

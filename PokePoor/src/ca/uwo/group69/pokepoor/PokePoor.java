@@ -40,7 +40,7 @@ public class PokePoor implements Runnable {
         frame.setSize(400, 500);
         frame.setLayout(null);
         frame.setVisible(true);
-        currentScreen = new MainMenuScreen();
+        currentScreen = new MainMenuScreen(this);
         frame.setContentPane(currentScreen.getPanel());
     }
 
