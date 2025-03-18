@@ -4,12 +4,13 @@ import ca.uwo.group69.pokepoor.PokePoor;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class MainMenuScreen extends BaseScreen {
 
     public MainMenuScreen(PokePoor game) {
         super(game);
-
         setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
 
         // Title
@@ -27,10 +28,14 @@ public class MainMenuScreen extends BaseScreen {
         add(startButton);
 
         // Example button
-        startButton.addActionListener(e -> System.out.println("Start button clicked!"));
+        startButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new GameScreen(game));
+        });
     }
 
     @Override
     protected void draw(Graphics2D g2) {
+
     }
 }

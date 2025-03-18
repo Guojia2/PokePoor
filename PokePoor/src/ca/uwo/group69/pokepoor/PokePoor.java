@@ -7,6 +7,7 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
@@ -35,13 +36,13 @@ public class PokePoor implements Runnable {
      * Constructor for the game
      */
     public PokePoor() {
-        frame = new JFrame("PokePoor V0.01");
+        frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 500);
         frame.setLayout(null);
         frame.setVisible(true);
         currentScreen = new MainMenuScreen(this);
-        frame.setContentPane(currentScreen.getPanel());
+        this.setScreen(currentScreen);
     }
 
 
@@ -85,6 +86,11 @@ public class PokePoor implements Runnable {
 
     public JFrame getFrame() {
         return frame;
+    }
+
+    public void setScreen(Screen screen) {
+        currentScreen = screen;
+        frame.setContentPane(currentScreen.getPanel());
     }
 
     /**

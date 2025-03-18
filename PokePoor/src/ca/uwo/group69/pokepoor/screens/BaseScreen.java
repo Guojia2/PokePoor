@@ -13,6 +13,7 @@ import java.awt.*;
 
 public abstract class BaseScreen extends JPanel implements Screen {
 
+    private final PokePoor game;
     private boolean active = false;
 
     /**
@@ -22,6 +23,8 @@ public abstract class BaseScreen extends JPanel implements Screen {
         // Set any default LayoutManager or other configuration here
         setLayout(null); // or better yet, a LayoutManager
         setDoubleBuffered(true);
+
+        this.game = game;
     }
 
     /**
