@@ -1,13 +1,31 @@
 package ca.uwo.group69.pokepoor.screens;
 
-public class GameScreen implements Screen{
+import ca.uwo.group69.pokepoor.PokePoor;
+
+import java.awt.*;
+
+public class GameScreen extends BaseScreen{
+    /**
+     * Creates a new base screen
+     *
+     * @param game
+     */
+    public GameScreen(PokePoor game) {
+        super(game);
+    }
+
     @Override
     public void display() {
         //TODO
     }
 
     @Override
-    public void exit() {
+    protected void draw(Graphics2D g2) {
+
+    }
+
+    @Override
+    public void dispose() {
         //TODO
     }
 }

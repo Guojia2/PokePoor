@@ -1,22 +1,30 @@
 /**
  * Main class for project. Creates a new JFrame window and threads for use in the project
+ *
  * @author Michael Quick
  * @version V1.0
  */
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
+import ca.uwo.group69.pokepoor.screens.Screen;
+
 import javax.swing.*;
-import java.awt.*;
+//import java.awt.*;
 
 public class PokePoor implements Runnable {
+    private final JFrame frame;
+
     // Threads for game play
     private Thread logicThread, audioThread;
     private boolean running = false;
 
+    private Screen currentScreen;
+
     public static void main(String[] args) {
         // Start the game
-        EventQueue.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
             game.stop();
@@ -27,11 +35,13 @@ public class PokePoor implements Runnable {
      * Constructor for the game
      */
     public PokePoor() {
-        JFrame frame = new JFrame("PokePoor V0.01");
+        frame = new JFrame("PokePoor V0.01");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 500);
         frame.setLayout(null);
         frame.setVisible(true);
+        currentScreen = new MainMenuScreen();
+        frame.setContentPane(currentScreen.getPanel());
     }
 
 
@@ -73,12 +83,32 @@ public class PokePoor implements Runnable {
         }
     }
 
+    public JFrame getFrame() {
+        return frame;
+    }
+
     /**
      * Method for running the game logic, graphics, etc.
      */
     @Override
     public void run() {
-        // Lower thread priority to let the event dispatch decide on what needs to be done first
         Thread.currentThread().setPriority(Thread.MIN_PRIORITY);
+
+        while (running) {
+            // Update game logic here
+            try {
+                // TODO change this (this is only temporary)
+                Thread.sleep(16);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            // Repaint the current screen
+            if (currentScreen != null && currentScreen.getPanel() != null) {
+                SwingUtilities.invokeLater(() -> {
+                    currentScreen.getPanel().repaint();
+                });
+            }
+        }
     }
 }
