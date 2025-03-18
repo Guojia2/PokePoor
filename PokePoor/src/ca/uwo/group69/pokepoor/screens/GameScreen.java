@@ -8,10 +8,9 @@ public class GameScreen extends BaseScreen{
     /**
      * Creates a new base screen
      *
-     * @param game
+     *
      */
-    public GameScreen(PokePoor game) {
-        super(game);
+    public GameScreen() {
     }
 
     @Override

@@ -7,8 +7,7 @@ import java.awt.*;
 
 public class MainMenuScreen extends BaseScreen {
 
-    public MainMenuScreen(PokePoor game) {
-        super(game);
+    public MainMenuScreen() {
 
         setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
 
