@@ -7,7 +7,6 @@
 
 package ca.uwo.group69.pokepoor;
 
-import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
@@ -118,3 +117,4 @@ public class PokePoor implements Runnable {
         }
     }
 }
+
