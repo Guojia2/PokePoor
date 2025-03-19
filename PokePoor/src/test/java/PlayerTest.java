@@ -1,53 +1,53 @@
-package ca.uwo.group69.pokepoor.users;
-
-import static org.junit.jupiter.api.Assertions.*;
+import ca.uwo.group69.pokepoor.users.Player;
+import org.junit.jupiter.api.Test;
 
 class PlayerTest {
 
     // TODO: Test with parent class once parent class is created
     private Player player = new Player(new Object());
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getScore() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getFoodCount() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getGiftCount() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void checkPlayAvailability() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void addScore() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void loseScore() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void addFood() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void addGifts() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void useFood() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void useGift() {
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void savePlayer() {
     }
 }
+

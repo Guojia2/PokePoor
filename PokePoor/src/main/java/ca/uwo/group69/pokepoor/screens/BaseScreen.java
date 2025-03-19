@@ -76,3 +76,4 @@ public abstract class BaseScreen extends JPanel implements Screen {
      */
     protected abstract void draw(Graphics2D g2);
 }
+

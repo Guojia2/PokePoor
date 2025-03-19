@@ -2,7 +2,6 @@ package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
 
-import javax.swing.*;
 import java.awt.*;
 
 public class GameScreen extends BaseScreen {
