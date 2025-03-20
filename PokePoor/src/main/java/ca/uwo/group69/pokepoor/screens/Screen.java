@@ -20,6 +20,11 @@ public interface Screen {
     void display();
 
     /**
+     * Update the game logic
+     */
+    void update();
+
+    /**
      * Clean up the screen on exit
      */
     void dispose();
