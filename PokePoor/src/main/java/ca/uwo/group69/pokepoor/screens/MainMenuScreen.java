@@ -36,5 +36,10 @@ public class MainMenuScreen extends BaseScreen {
     protected void draw(Graphics2D g2) {
 
     }
+
+    @Override
+    public void update() {
+
+    }
 }
 
