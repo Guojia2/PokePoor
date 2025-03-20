@@ -1,3 +1,6 @@
 # Ignore IDE folders
 .idea
 out
+.DS_Store
+.env
+
