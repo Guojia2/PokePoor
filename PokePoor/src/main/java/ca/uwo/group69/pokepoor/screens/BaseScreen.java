@@ -69,6 +69,7 @@ public abstract class BaseScreen extends JPanel implements Screen {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         draw((Graphics2D) g);
+        getToolkit().sync();
     }
 
     /**
