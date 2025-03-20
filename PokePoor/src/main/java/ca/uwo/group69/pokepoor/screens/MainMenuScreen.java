@@ -12,7 +12,7 @@ public class MainMenuScreen extends BaseScreen {
         setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
 
         // Title
-        JLabel titleLabel = new JLabel("PokePoor");
+        JLabel titleLabel = new JLabel("PokePoor - das geileste Spiel in der ganze Welt!");
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
         add(titleLabel);
@@ -20,7 +20,7 @@ public class MainMenuScreen extends BaseScreen {
 
 
         // TODO make start button change screen
-        JButton startButton = new JButton("Start Game");
+        JButton startButton = new JButton("Spiel starten");
         startButton.setSize(120, 30);
         startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(startButton);
@@ -39,6 +39,11 @@ public class MainMenuScreen extends BaseScreen {
 
     @Override
     public void update() {
+
+    }
+
+    @Override
+    public void updateSmooth(double delta) {
 
     }
 }

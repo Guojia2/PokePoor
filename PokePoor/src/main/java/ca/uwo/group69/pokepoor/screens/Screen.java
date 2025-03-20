@@ -24,10 +24,19 @@ public interface Screen {
      */
     void update();
 
+    void updateSmooth (double delta);
     /**
      * Clean up the screen on exit
      */
     void dispose();
+
+    void setSize(int width, int height);
+
+    int getWidth();
+
+    int getHeight();
+
+    void refresh();
 }
 
 

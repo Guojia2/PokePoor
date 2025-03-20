@@ -41,11 +41,14 @@ public class PokePoor {
     public PokePoor() {
         frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(400, 500);
         frame.setLayout(null);
         frame.setVisible(true);
-        currentScreen = new MainMenuScreen(this);
+
+        MainMenuScreen ms = new MainMenuScreen(this);
+        currentScreen = ms;
         this.setScreen(currentScreen);
+        ms.setSize(800, 600);
+        frame.setLocationRelativeTo(null); // center window
     }
 
 
@@ -72,12 +75,12 @@ public class PokePoor {
                 // If the correct amount of time has passed, update the screen
                 if (delta.get() >= 1) {
                     if (currentScreen != null) {
-                        currentScreen.update();
+                        currentScreen.updateSmooth(delta.get());
                     }
                     // Schedule a repaint on the EDT
                     SwingUtilities.invokeLater(() -> {
                         if (currentScreen != null && currentScreen.getPanel() != null) {
-                            currentScreen.getPanel().repaint();
+                            currentScreen.refresh();
                         }
                     });
 
