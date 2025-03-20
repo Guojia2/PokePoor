@@ -88,5 +88,15 @@ public abstract class BaseScreen extends JPanel implements Screen {
      * Subclasses can implement their own drawing logic
      */
     protected abstract void draw(Graphics2D g2);
+
+    public void setSize(int width, int height) {
+        this.setPreferredSize(new Dimension(width, height));
+        game.getFrame().pack();
+    }
+
+    public void refresh() {
+        this.paintImmediately(0, 0, getWidth(), getHeight());
+    }
+
 }
 
