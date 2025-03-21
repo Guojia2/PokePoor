@@ -13,7 +13,7 @@ import java.awt.*;
 
 public abstract class BaseScreen extends JPanel implements Screen {
 
-    private final PokePoor game;
+    protected final PokePoor game;
     private boolean active = false;
 
     /**

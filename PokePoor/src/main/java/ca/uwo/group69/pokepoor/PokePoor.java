@@ -1,7 +1,7 @@
 /**
  * Main class for project. Creates a new JFrame window and threads for use in the project
  *
- * @author Michael Quick
+ * @author Michael Quick, Josh Muszka
  * @version V1.0
  */
 
@@ -14,18 +14,18 @@ import javax.swing.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-//import java.awt.*;
 
 public class PokePoor {
+    private static final int FPS = 60;
     private final JFrame frame;
 
     // Threads for game play
     private Thread logicThread, audioThread;
+
     // Volatile for thread safety
     private volatile boolean running = false;
 
     private Screen currentScreen;
-    private static final int FPS = 60;
 
     public static void main(String[] args) {
         // Start the game
@@ -151,31 +151,5 @@ public class PokePoor {
         frame.revalidate();
         frame.repaint();
     }
-
-    /**
-     * Method for running the game logic, graphics, etc.
-     */
-    /*
-    @Override
-    public void run() {
-        Thread.currentThread().setPriority(Thread.MIN_PRIORITY);
-
-        while (running) {
-            // Update game logic here
-            try {
-                // TODO change this (this is only temporary)
-                Thread.sleep(16);
-            } catch (InterruptedException e) {
-                System.err.println("Error while sleeping thread: " + e.getMessage());
-            }
-
-            // Repaint the current screen
-            if (currentScreen != null && currentScreen.getPanel() != null) {
-                SwingUtilities.invokeLater(() -> {
-                    currentScreen.getPanel().repaint();
-                });
-            }
-        }
-    }*/
 }
 
