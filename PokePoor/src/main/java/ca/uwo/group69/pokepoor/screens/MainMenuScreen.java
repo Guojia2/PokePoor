@@ -76,7 +76,7 @@ public class MainMenuScreen extends BaseScreen {
         title.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
         textPanel.add(title);
 
-        JLabel authors = new JLabel("Michael Quick, Mihn Nguyen, Eunsung Kim, Guojia La, Joshua Muszka");
+        JLabel authors = new JLabel("Michael Quick, Mihn Nguyen, Eunsung Kim, Guokia La, Joshua Muszka");
         authors.setHorizontalAlignment(SwingConstants.CENTER);
         authors.setAlignmentX(Component.CENTER_ALIGNMENT);
         authors.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
