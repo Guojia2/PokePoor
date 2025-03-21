@@ -1,6 +1,7 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -8,130 +9,42 @@ public class MainMenuScreen extends BaseScreen {
 
     public MainMenuScreen(PokePoor game) {
         super(game);
-        // Global padding around the entire screen so components don't touch the window edges
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        setLayout(new BorderLayout(16, 32));
+        setLayout(new BoxLayout(this.getPanel(), BoxLayout.PAGE_AXIS));
 
-        //Text panel for title and authors
-        JPanel textPanel = createTextPanel();
+        // Title
+        JLabel titleLabel = new JLabel("PokePoor - das geileste Spiel in der ganze Welt!");
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        add(titleLabel);
 
-        // Buttons panel
-        JPanel buttonPanel = createButtonPanel();
 
-        // Left side images: two placeholders at top and bottom
-        JPanel leftImagePanel = new JPanel();
-        leftImagePanel.setLayout(new BoxLayout(leftImagePanel, BoxLayout.Y_AXIS));
-        leftImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel topLeftFiller = new JLabel("Placeholder");
-        topLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
-        leftImagePanel.add(topLeftFiller);
-        leftImagePanel.add(Box.createVerticalGlue());
-        JLabel bottomLeftFiller = new JLabel("Placeholder");
-        bottomLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
-        leftImagePanel.add(bottomLeftFiller);
-        leftImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
-        add(leftImagePanel, BorderLayout.LINE_START);
+        // TODO make start button change screen
+        JButton startButton = new JButton("Spiel starten");
+        startButton.setSize(120, 30);
+        startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(startButton);
 
-        // Right side image: one placeholder that spans the height of the button group
-        JPanel rightImagePanel = new JPanel(new BorderLayout());
-        rightImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
-        JLabel rightFiller = new JLabel("Placeholder", SwingConstants.CENTER);
-        rightImagePanel.add(rightFiller, BorderLayout.CENTER);
-        rightImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
-        add(rightImagePanel, BorderLayout.LINE_END);
+        // Example button
+        startButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new GameScreen(game));
+        });
     }
 
     @Override
     protected void draw(Graphics2D g2) {
-        // Custom drawing code if needed
+
     }
 
     @Override
     public void update() {
-        // Update logic here
+
     }
 
     @Override
     public void updateSmooth(double delta) {
-        // Smooth update logic here
-    }
 
-    /**
-     * Creates a panel containing fields for the title and authors and adds it to the main content panel
-     *
-     * @return
-     */
-    private JPanel createTextPanel() {
-        JPanel textPanel = new JPanel();
-        // Use box layout for the text panel
-        textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.PAGE_AXIS));
-
-        JLabel title = new JLabel("PokePoor");
-        title.setFont(new Font("Arial", Font.BOLD, 32));
-        title.setHorizontalAlignment(SwingConstants.CENTER);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-        // Allow the title to span the entire width, regardless of screen size
-        title.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
-        textPanel.add(title);
-
-        JLabel authors = new JLabel("Michael Quick, Mihn Nguyen, Eunsung Kim, Guokia La, Joshua Muszka");
-        authors.setHorizontalAlignment(SwingConstants.CENTER);
-        authors.setAlignmentX(Component.CENTER_ALIGNMENT);
-        authors.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
-        textPanel.add(authors);
-
-        // Add the panel to the screen's main panel
-        add(textPanel, BorderLayout.PAGE_START);
-        return textPanel;
-    }
-
-    private JPanel createButtonPanel() {
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
-        // Add horizontal padding within the button panel
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 40, 10, 40));
-
-        // Create buttons with fixed height but allow horizontal expansion
-        Dimension buttonDimension = new Dimension(300, 64);
-
-        JButton continueButton = createButton("Continue", buttonDimension);
-        buttonPanel.add(continueButton);
-
-        // Change screen to game screen when pressed
-        continueButton.addActionListener(e -> {
-            dispose();
-            game.setScreen(new GameScreen(game));
-        });
-        buttonPanel.add(Box.createVerticalStrut(20));
-
-        JButton newButton = createButton("New Game", buttonDimension);
-        buttonPanel.add(newButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
-
-        JButton settingsButton = createButton("Settings", buttonDimension);
-        buttonPanel.add(settingsButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
-
-        JButton parentButton = createButton("Parental Control", buttonDimension);
-        buttonPanel.add(parentButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
-
-        JButton tutorialButton = createButton("Tutorial", buttonDimension);
-        tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        buttonPanel.add(tutorialButton);
-
-        add(buttonPanel, BorderLayout.CENTER);
-        return buttonPanel;
-    }
-
-    private JButton createButton(String text, Dimension buttonDimension) {
-        JButton button = new JButton(text);
-        button.setPreferredSize(buttonDimension);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonDimension.height));
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        return button;
     }
 }
+
