@@ -128,8 +128,6 @@ public class MainMenuScreen extends BaseScreen {
 
     private JButton createButton(String text, Dimension buttonDimension) {
         JButton button = new JButton(text);
-        button.setFocusPainted(false);
-        button.setContentAreaFilled(false);
         button.setPreferredSize(buttonDimension);
         button.setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonDimension.height));
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
