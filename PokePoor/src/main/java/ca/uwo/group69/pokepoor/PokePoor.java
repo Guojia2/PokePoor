@@ -1,7 +1,7 @@
 /**
  * Main class for project. Creates a new JFrame window and threads for use in the project
  *
- * @author Michael Quick
+ * @author Michael Quick, Josh Muszka
  * @version V1.0
  */
 
@@ -11,14 +11,19 @@ import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
 import javax.swing.*;
-//import java.awt.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
-public class PokePoor implements Runnable {
+public class PokePoor {
+    private static final int FPS = 60;
     private final JFrame frame;
 
     // Threads for game play
     private Thread logicThread, audioThread;
-    private boolean running = false;
+
+    // Volatile for thread safety
+    private volatile boolean running = false;
 
     private Screen currentScreen;
 
@@ -27,7 +32,6 @@ public class PokePoor implements Runnable {
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
-            game.stop();
         });
     }
 
@@ -37,11 +41,14 @@ public class PokePoor implements Runnable {
     public PokePoor() {
         frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(400, 500);
         frame.setLayout(null);
         frame.setVisible(true);
-        currentScreen = new MainMenuScreen(this);
+
+        MainMenuScreen ms = new MainMenuScreen(this);
+        currentScreen = ms;
         this.setScreen(currentScreen);
+        ms.setSize(800, 600);
+        frame.setLocationRelativeTo(null); // center window
     }
 
 
@@ -51,17 +58,68 @@ public class PokePoor implements Runnable {
      * A start method to initialize the game threads
      */
     public void start() {
-        if (logicThread == null) {
-            logicThread = new Thread(this);
-            logicThread.start();
-        }
-
-        if (audioThread == null) {
-            audioThread = new Thread(this);
-            audioThread.start();
-        }
-
         running = true;
+        final double tickDuration = 1e9 / FPS;
+        AtomicReference<Double> delta = new AtomicReference<>(0.0);
+        AtomicLong lastTime = new AtomicLong(System.nanoTime());
+        AtomicInteger frameCount = new AtomicInteger();
+        AtomicLong lastFPSTime = new AtomicLong(System.nanoTime());
+
+        // Logic thread: updates game state and schedules repaints
+        logicThread = new Thread(() -> {
+            while (running) {
+                long now = System.nanoTime();
+                delta.updateAndGet(v -> (v + (now - lastTime.get()) / tickDuration));
+                lastTime.set(now);
+
+                // If the correct amount of time has passed, update the screen
+                if (delta.get() >= 1) {
+                    if (currentScreen != null) {
+                        currentScreen.updateSmooth(delta.get());
+                    }
+                    // Schedule a repaint on the EDT
+                    SwingUtilities.invokeLater(() -> {
+                        if (currentScreen != null && currentScreen.getPanel() != null) {
+                            currentScreen.refresh();
+                        }
+                    });
+
+                    // Decrement value by 1
+                    delta.getAndUpdate(v -> (v - 1));
+
+                    // Increase frame count by 1
+                    frameCount.getAndIncrement();
+                }
+
+                long elapsedTime = System.nanoTime() - lastFPSTime.get();
+                if (elapsedTime >= 1e9) {
+                    double fps = frameCount.get() / (elapsedTime / 1e9);
+                    System.out.println("FPS: " + fps);
+                    frameCount.set(0);
+                    lastFPSTime.set(System.nanoTime());
+                }
+
+                try {
+                    Thread.sleep(1);
+                } catch (InterruptedException e) {
+                    System.err.println("Error in logic thread while thread was trying to sleep: " + e.getMessage());
+                }
+            }
+        });
+        logicThread.start();
+
+        // Audio thread: placeholder for audio processing logic
+        audioThread = new Thread(() -> {
+            //while (running) {
+                // Implement audio processing here
+                //try {
+                //    Thread.sleep(16);
+                //} catch (InterruptedException e) {
+                //    System.err.println("Error in audio thread: " + e.getMessage());
+                //}
+          //  }
+        });
+        //audioThread.start();
     }
 
     /**
@@ -90,31 +148,8 @@ public class PokePoor implements Runnable {
     public void setScreen(Screen screen) {
         currentScreen = screen;
         frame.setContentPane(currentScreen.getPanel());
-    }
-
-    /**
-     * Method for running the game logic, graphics, etc.
-     */
-    @Override
-    public void run() {
-        Thread.currentThread().setPriority(Thread.MIN_PRIORITY);
-
-        while (running) {
-            // Update game logic here
-            try {
-                // TODO change this (this is only temporary)
-                Thread.sleep(16);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
-            // Repaint the current screen
-            if (currentScreen != null && currentScreen.getPanel() != null) {
-                SwingUtilities.invokeLater(() -> {
-                    currentScreen.getPanel().repaint();
-                });
-            }
-        }
+        frame.revalidate();
+        frame.repaint();
     }
 }
 

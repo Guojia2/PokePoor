@@ -1,29 +1,58 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-
 import java.awt.*;
+import java.awt.geom.Rectangle2D;
 
 public class GameScreen extends BaseScreen {
+    // Fields to store the rectangle's position
+    private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
 
-    /**
-     * Creates a new base screen
-     */
     public GameScreen(PokePoor game) {
         super(game);
+        display();
     }
 
     @Override
     public void display() {
-        //TODO
+        // Any display-specific initialization can go here
+        setVisible(true);
+    }
+
+    @Override
+    public void update() {
+        // Update the rectangle's position by incrementing its x and y values
+        rect.x++;
+        rect.y++;
+    }
+
+    double angle = 0;
+    @Override
+    public void updateSmooth(double delta) {
+        // Diagonal line
+//        rect.x += delta;
+//        rect.y += delta;
+
+        rect.x = 375-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
+        rect.y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
+        angle+=0.03;
     }
 
     @Override
     protected void draw(Graphics2D g2) {
+        // Optionally, clear the background each frame
+        g2.setColor(Color.WHITE);
+        g2.fillRect(0, 0, getWidth(), getHeight());
+
+        // Set the drawing color for the rectangle
+        g2.setColor(Color.RED);
+        // Draw the rectangle at the new position (with width 50 and height 50)
+        g2.fill(rect);
     }
 
     @Override
     public void dispose() {
-        //TODO
+        // Any cleanup logic when disposing of the screen
+        setVisible(false);
     }
 }
