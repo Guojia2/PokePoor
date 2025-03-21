@@ -1,6 +1,6 @@
 
-package ca.uwo.group69.pokepoor.screens;
-import com.fasterxml.jackson.databind.ObjectMapper;
+package ca.uwo.group69.pokepoor.data;
+//import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 
 class GameData {
@@ -69,10 +69,12 @@ class GameData {
     }
 
     // Method to parse JSON into GameData object
+    /*
     public static GameData fromJson(String json) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.readValue(json, GameData.class);
     }
+     */
 
     @Override
     public String toString() {
