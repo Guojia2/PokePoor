@@ -19,16 +19,9 @@ public class GameScreen extends BaseScreen {
         setVisible(true);
     }
 
-    @Override
-    public void update() {
-        // Update the rectangle's position by incrementing its x and y values
-        rect.x++;
-        rect.y++;
-    }
-
     double angle = 0;
     @Override
-    public void updateSmooth(double delta) {
+    public void update(double delta) {
         // Diagonal line
 //        rect.x += delta;
 //        rect.y += delta;

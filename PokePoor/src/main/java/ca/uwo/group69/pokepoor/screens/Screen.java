@@ -19,12 +19,7 @@ public interface Screen {
      */
     void display();
 
-    /**
-     * Update the game logic
-     */
-    void update();
-
-    void updateSmooth (double delta);
+    void update(double delta);
     /**
      * Clean up the screen on exit
      */

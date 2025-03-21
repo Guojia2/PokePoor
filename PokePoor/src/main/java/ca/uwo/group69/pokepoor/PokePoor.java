@@ -75,7 +75,7 @@ public class PokePoor {
                 // If the correct amount of time has passed, update the screen
                 if (delta.get() >= 1) {
                     if (currentScreen != null) {
-                        currentScreen.updateSmooth(delta.get());
+                        currentScreen.update(delta.get());
                     }
                     // Schedule a repaint on the EDT
                     SwingUtilities.invokeLater(() -> {

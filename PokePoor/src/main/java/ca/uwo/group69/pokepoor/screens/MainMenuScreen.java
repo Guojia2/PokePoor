@@ -49,12 +49,7 @@ public class MainMenuScreen extends BaseScreen {
     }
 
     @Override
-    public void update() {
-        // Update logic here
-    }
-
-    @Override
-    public void updateSmooth(double delta) {
+    public void update(double delta) {
         // Smooth update logic here
     }
 
