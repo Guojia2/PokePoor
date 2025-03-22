@@ -4,9 +4,11 @@ import ca.uwo.group69.pokepoor.PokePoor;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class SettingsScreen extends BaseScreen {
     private final MainMenuScreen menuScreen;
+    private final JPanel displayPanel;
 
     public SettingsScreen(PokePoor game, MainMenuScreen menuScreen) {
         super(game);
@@ -21,6 +23,8 @@ public class SettingsScreen extends BaseScreen {
 
         // Buttons panel
         JPanel buttonPanel = createButtonPanel();
+
+        displayPanel = createDisplayPanel();
     }
 
     @Override
@@ -57,54 +61,51 @@ public class SettingsScreen extends BaseScreen {
     }
 
     private JPanel createButtonPanel() {
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
-        // Add horizontal padding within the button panel
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 40, 10, 40));
+        ArrayList<JButton> buttons = new ArrayList<>();
 
         // Create buttons with fixed height but allow horizontal expansion
         Dimension buttonDimension = new Dimension(300, 64);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
 
-        JButton displayButton = createButton("Display", buttonDimension);
-        buttonPanel.add(displayButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        JButton displayButton = UIFactory.createButton("Display", buttonDimension, maxDimension);
+        displayButton.addActionListener(e -> {
+            showSettingPanel(displayPanel);
+        });
+        buttons.add(displayButton);
 
-        JButton audioButton = createButton("Audio", buttonDimension);
-        buttonPanel.add(audioButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        JButton audioButton = UIFactory.createButton("Audio", buttonDimension, maxDimension);
+        buttons.add(audioButton);
+        JButton savesButton = UIFactory.createButton("Manage Saves", buttonDimension, maxDimension);
+        buttons.add(savesButton);
 
-        JButton savesButton = createButton("Manage Saves", buttonDimension);
-        buttonPanel.add(savesButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        JButton creditsButton = UIFactory.createButton("Credits", buttonDimension, maxDimension);
+        buttons.add(creditsButton);
 
-        JButton creditsButton = createButton("Credits", buttonDimension);
-        creditsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        buttonPanel.add(creditsButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
-
-        JButton returnButton = createButton("Return", buttonDimension);
-        returnButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JButton returnButton = UIFactory.createButton("Return", buttonDimension, maxDimension);
         returnButton.addActionListener(e -> {
             dispose();
             game.setScreen(menuScreen);
         });
-        buttonPanel.add(returnButton);
+        buttons.add(returnButton);
 
+
+        JPanel buttonPanel = UIFactory.createButtonPanel(buttons, 20);
         add(buttonPanel, BorderLayout.CENTER);
         return buttonPanel;
     }
 
-    private JButton createButton(String text, Dimension buttonDimension) {
-        JButton button = new JButton(text);
-        button.setFocusPainted(false);
-        button.setContentAreaFilled(false);
-        button.setPreferredSize(buttonDimension);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonDimension.height));
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+    private JPanel createDisplayPanel() {
+        JPanel panel = new JPanel();
 
-        return button;
+        panel.add(new Label("Display"));
+
+        return panel;
     }
 
+    private void showSettingPanel(JPanel settingPanel) {
+        settingPanel.setOpaque(true);
+        getRootPane().setGlassPane(settingPanel);
+        settingPanel.setVisible(true);
+    }
 
 }
