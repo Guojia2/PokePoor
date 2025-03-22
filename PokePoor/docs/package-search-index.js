@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ca.uwo.group69.pokepoor"},{"l":"ca.uwo.group69.pokepoor.screens"},{"l":"ca.uwo.group69.pokepoor.users"}];updateSearchResults();
