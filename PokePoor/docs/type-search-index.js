@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"ca.uwo.group69.pokepoor.screens","l":"GameScreen"},{"p":"ca.uwo.group69.pokepoor.screens","l":"MainMenuScreen"},{"p":"ca.uwo.group69.pokepoor.users","l":"Player"},{"p":"ca.uwo.group69.pokepoor","l":"PokePoor"},{"p":"ca.uwo.group69.pokepoor.screens","l":"Screen"}];updateSearchResults();
