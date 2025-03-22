@@ -53,6 +53,8 @@ public class MainMenuScreen extends BaseScreen {
         // Smooth update logic here
     }
 
+    //TODO possibly move these to a UIUtils or equivalent class for better reuseability (a lot of buttons and such in the UI)
+
     /**
      * Creates a panel containing fields for the title and authors and adds it to the main content panel
      *
@@ -108,6 +110,10 @@ public class MainMenuScreen extends BaseScreen {
         JButton settingsButton = createButton("Settings", buttonDimension);
         buttonPanel.add(settingsButton);
         buttonPanel.add(Box.createVerticalStrut(20));
+        settingsButton.addActionListener(e -> {
+            setVisible(false);
+            game.setScreen(new SettingsScreen(game, this));
+        });
 
         JButton parentButton = createButton("Parental Control", buttonDimension);
         buttonPanel.add(parentButton);

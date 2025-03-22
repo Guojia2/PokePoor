@@ -7,6 +7,7 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
@@ -25,7 +26,7 @@ public class PokePoor {
     // Volatile for thread safety
     private volatile boolean running = false;
 
-    private Screen currentScreen;
+    private BaseScreen currentScreen;
 
     public static void main(String[] args) {
         // Start the game
@@ -145,8 +146,9 @@ public class PokePoor {
         return frame;
     }
 
-    public void setScreen(Screen screen) {
+    public void setScreen(BaseScreen screen) {
         currentScreen = screen;
+        currentScreen.setVisible(true);
         frame.setContentPane(currentScreen.getPanel());
         frame.revalidate();
         frame.repaint();
