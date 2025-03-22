@@ -7,6 +7,7 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
@@ -25,7 +26,7 @@ public class PokePoor {
     // Volatile for thread safety
     private volatile boolean running = false;
 
-    private Screen currentScreen;
+    private BaseScreen currentScreen;
 
     public static void main(String[] args) {
         // Start the game
@@ -75,7 +76,7 @@ public class PokePoor {
                 // If the correct amount of time has passed, update the screen
                 if (delta.get() >= 1) {
                     if (currentScreen != null) {
-                        currentScreen.updateSmooth(delta.get());
+                        currentScreen.update(delta.get());
                     }
                     // Schedule a repaint on the EDT
                     SwingUtilities.invokeLater(() -> {
@@ -145,8 +146,9 @@ public class PokePoor {
         return frame;
     }
 
-    public void setScreen(Screen screen) {
+    public void setScreen(BaseScreen screen) {
         currentScreen = screen;
+        currentScreen.setVisible(true);
         frame.setContentPane(currentScreen.getPanel());
         frame.revalidate();
         frame.repaint();

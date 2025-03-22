@@ -3,6 +3,7 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
 
@@ -49,14 +50,11 @@ public class MainMenuScreen extends BaseScreen {
     }
 
     @Override
-    public void update() {
-        // Update logic here
-    }
-
-    @Override
-    public void updateSmooth(double delta) {
+    public void update(double delta) {
         // Smooth update logic here
     }
+
+    //TODO possibly move these to a UIUtils or equivalent class for better reuseability (a lot of buttons and such in the UI)
 
     /**
      * Creates a panel containing fields for the title and authors and adds it to the main content panel
@@ -88,52 +86,40 @@ public class MainMenuScreen extends BaseScreen {
     }
 
     private JPanel createButtonPanel() {
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
-        // Add horizontal padding within the button panel
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 40, 10, 40));
-
-        // Create buttons with fixed height but allow horizontal expansion
+        ArrayList<JButton> buttons = new ArrayList<>();
         Dimension buttonDimension = new Dimension(300, 64);
+        Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
+        int gap = 20;
 
-        JButton continueButton = createButton("Continue", buttonDimension);
-        buttonPanel.add(continueButton);
-
-        // Change screen to game screen when pressed
+        JButton continueButton = UIFactory.createButton("Continue", buttonDimension, maxDimension);
         continueButton.addActionListener(e -> {
             dispose();
             game.setScreen(new GameScreen(game));
         });
-        buttonPanel.add(Box.createVerticalStrut(20));
 
-        JButton newButton = createButton("New Game", buttonDimension);
-        buttonPanel.add(newButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        buttons.add(continueButton);
 
-        JButton settingsButton = createButton("Settings", buttonDimension);
-        buttonPanel.add(settingsButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
 
-        JButton parentButton = createButton("Parental Control", buttonDimension);
-        buttonPanel.add(parentButton);
-        buttonPanel.add(Box.createVerticalStrut(20));
+        buttons.add(newButton);
 
-        JButton tutorialButton = createButton("Tutorial", buttonDimension);
-        tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        buttonPanel.add(tutorialButton);
+        JButton settingsButton = UIFactory.createButton("Settings", buttonDimension, maxDimension);
+        settingsButton.addActionListener(e -> {
+            game.setScreen(new SettingsScreen(game, this));
+        });
 
+        buttons.add(settingsButton);
+
+        JButton parentButton = UIFactory.createButton("Parental Controls", buttonDimension, maxDimension);
+
+        buttons.add(parentButton);
+
+        JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
+
+        buttons.add(tutorialButton);
+
+        JPanel buttonPanel = UIFactory.createButtonPanel(buttons, gap);
         add(buttonPanel, BorderLayout.CENTER);
         return buttonPanel;
-    }
-
-    private JButton createButton(String text, Dimension buttonDimension) {
-        JButton button = new JButton(text);
-        button.setFocusPainted(false);
-        button.setContentAreaFilled(false);
-        button.setPreferredSize(buttonDimension);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonDimension.height));
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        return button;
     }
 }
