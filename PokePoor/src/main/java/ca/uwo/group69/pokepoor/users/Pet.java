@@ -7,7 +7,10 @@
  */
 package ca.uwo.group69.pokepoor.users;
 
-public class Pet {
+import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
+
+public class Pet extends Rectangle2D.Double {
 
     enum State {
         NORMAL,
@@ -31,14 +34,20 @@ public class Pet {
     private int sleep;
     private final Player player;
     private static final int MAX_STATS = 100;
+    public boolean isMoving = true;
 
-    public Pet(Player player, int health, int happiness, int fullness, int sleep, String type)
+    private BufferedImage sprite;
+
+    public Pet(Player player, String type, BufferedImage sprite)
             throws IllegalArgumentException {
+        super(375, 275, 50.0, 50.0);
+        this.sprite = sprite;
+
         this.player = player;
-        this.health = health;
-        this.happiness = happiness;
-        this.fullness = fullness;
-        this.sleep = sleep;
+        this.health = MAX_STATS;
+        this.happiness = MAX_STATS;
+        this.fullness = MAX_STATS;
+        this.sleep = MAX_STATS;
         this.petType = Type.valueOf(type); // may throw IllegalArgumentException if type is not in enum Type
     }
 
@@ -200,6 +209,10 @@ public class Pet {
 
     public Player getPlayer() {
         return this.player;
+    }
+
+    public BufferedImage getSprite() {
+        return sprite;
     }
 
 }

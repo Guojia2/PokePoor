@@ -10,7 +10,10 @@ package ca.uwo.group69.pokepoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
+import ca.uwo.group69.pokepoor.users.Pet;
+import ca.uwo.group69.pokepoor.users.Player;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import javax.swing.*;
 import java.io.File;
@@ -30,13 +33,18 @@ public class PokePoor {
     private Clip clip;
     String fileName;
 
+    private static Pet pet;
+
     // Volatile for thread safety
     private volatile boolean running = false;
 
     private BaseScreen currentScreen;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         // Start the game
+
+        pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png")));
+
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
@@ -207,6 +215,10 @@ public class PokePoor {
         }
         clip.open(AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile()));
         clip.loop(Clip.LOOP_CONTINUOUSLY);
+    }
+
+    public Pet getPet() {
+        return pet;
     }
 }
 
