@@ -37,11 +37,14 @@ public class MainMenuScreen extends BaseScreen {
         leftImagePanel.setLayout(new BoxLayout(leftImagePanel, BoxLayout.Y_AXIS));
         leftImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel topLeftFiller = new JLabel("Placeholder");
+        ImageIcon sprite1 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png");
+        JLabel topLeftFiller = new JLabel(sprite1);
         topLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(topLeftFiller);
         leftImagePanel.add(Box.createVerticalGlue());
-        JLabel bottomLeftFiller = new JLabel("Placeholder");
+
+        ImageIcon sprite2 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/bulbasaur.png");
+        JLabel bottomLeftFiller = new JLabel(new ImageIcon(sprite2.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)));
         bottomLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(bottomLeftFiller);
         leftImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
@@ -51,7 +54,8 @@ public class MainMenuScreen extends BaseScreen {
         JPanel rightImagePanel = new JPanel(new BorderLayout());
         rightImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel rightFiller = new JLabel("Placeholder", SwingConstants.CENTER);
+        ImageIcon sprite3 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png");
+        JLabel rightFiller = new JLabel(new ImageIcon(sprite3.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)), SwingConstants.CENTER);
         rightImagePanel.add(rightFiller, BorderLayout.CENTER);
         rightImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
         add(rightImagePanel, BorderLayout.LINE_END);
