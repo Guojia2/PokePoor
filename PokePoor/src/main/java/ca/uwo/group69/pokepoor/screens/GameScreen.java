@@ -1,6 +1,9 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.io.GameKeyManager;
+import ca.uwo.group69.pokepoor.io.GameKeys;
+
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
 
@@ -47,5 +50,15 @@ public class GameScreen extends BaseScreen {
     public void dispose() {
         // Any cleanup logic when disposing of the screen
         setVisible(false);
+    }
+
+    @Override
+    public void keyUp(GameKeyManager manager, GameKeys key) {
+
+    }
+
+    @Override
+    public void keyDown(GameKeyManager manager, GameKeys key) {
+
     }
 }

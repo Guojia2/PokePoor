@@ -1,6 +1,8 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.io.GameKeyManager;
+import ca.uwo.group69.pokepoor.io.GameKeys;
 
 import javax.swing.*;
 import java.awt.*;
@@ -108,4 +110,13 @@ public class SettingsScreen extends BaseScreen {
         settingPanel.setVisible(true);
     }
 
+    @Override
+    public void keyUp(GameKeyManager manager, GameKeys key) {
+
+    }
+
+    @Override
+    public void keyDown(GameKeyManager manager, GameKeys key) {
+
+    }
 }
