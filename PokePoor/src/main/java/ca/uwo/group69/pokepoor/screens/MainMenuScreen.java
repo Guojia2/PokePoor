@@ -176,7 +176,6 @@ public class MainMenuScreen extends BaseScreen {
                 break;
             case ENTER:
                 buttons.get(selectedButton).doClick();
-                System.out.println("Pressed!");
                 break;
             default:
                 break;
