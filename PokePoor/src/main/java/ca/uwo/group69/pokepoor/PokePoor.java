@@ -143,7 +143,7 @@ public class PokePoor {
             } catch (LineUnavailableException | IOException e) {
                 throw new RuntimeException(e);
             }
-            clip.start();
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
         });
         audioThread.start();
     }
@@ -206,7 +206,7 @@ public class PokePoor {
             throw new RuntimeException(e);
         }
         clip.open(AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile()));
-        clip.start();
+        clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 }
 
