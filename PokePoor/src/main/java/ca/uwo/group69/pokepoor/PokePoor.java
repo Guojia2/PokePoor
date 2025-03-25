@@ -13,6 +13,7 @@ import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
 
 import javax.swing.*;
+import java.util.Calendar;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
@@ -48,12 +49,12 @@ public class PokePoor {
         frame.setLayout(null);
         frame.setVisible(true);
 
+        inputManager = new GameKeyManager();
         MainMenuScreen ms = new MainMenuScreen(this);
         currentScreen = ms;
         this.setScreen(currentScreen);
         ms.setSize(800, 600);
         frame.setLocationRelativeTo(null); // center window
-        inputManager = new GameKeyManager();
 
         frame.addKeyListener(inputManager);
         frame.setFocusable(true);
@@ -159,6 +160,10 @@ public class PokePoor {
         frame.setContentPane(currentScreen.getPanel());
         frame.revalidate();
         frame.repaint();
+    }
+
+    public GameKeyManager getInputManager() {
+        return inputManager;
     }
 }
 

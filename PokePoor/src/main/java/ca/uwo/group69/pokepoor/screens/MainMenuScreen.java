@@ -1,14 +1,22 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.io.GameKeyListener;
+import ca.uwo.group69.pokepoor.io.GameKeyManager;
+import ca.uwo.group69.pokepoor.io.GameKeys;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
+    private final JPanel buttonPanel;
+    private final ArrayList<JButton> buttons;
+    private int selectedButton = 0;
 
     public MainMenuScreen(PokePoor game) {
         super(game);
+        game.getInputManager().addListener(this);
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -17,7 +25,8 @@ public class MainMenuScreen extends BaseScreen {
         JPanel textPanel = createTextPanel();
 
         // Buttons panel
-        JPanel buttonPanel = createButtonPanel();
+        buttons = new ArrayList<>();
+        buttonPanel = createButtonPanel();
 
         // Left side images: two placeholders at top and bottom
         JPanel leftImagePanel = new JPanel();
@@ -46,7 +55,6 @@ public class MainMenuScreen extends BaseScreen {
 
     @Override
     protected void draw(Graphics2D g2) {
-        // Custom drawing code if needed
     }
 
     @Override
@@ -86,7 +94,6 @@ public class MainMenuScreen extends BaseScreen {
     }
 
     private JPanel createButtonPanel() {
-        ArrayList<JButton> buttons = new ArrayList<>();
         Dimension buttonDimension = new Dimension(300, 64);
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
@@ -119,7 +126,61 @@ public class MainMenuScreen extends BaseScreen {
         buttons.add(tutorialButton);
 
         JPanel buttonPanel = UIFactory.createButtonPanel(buttons, gap);
+
+
+        // Attach a MouseListener to each button to update selectedButton when hovered.
+        for (JButton button : buttons) {
+            button.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseEntered(java.awt.event.MouseEvent e) {
+                    selectedButton = buttons.indexOf(button);
+                    updateButtonFocus();
+                }
+            });
+        }
+
+        // Set initial focus.
+        updateButtonFocus();
+
         add(buttonPanel, BorderLayout.CENTER);
         return buttonPanel;
     }
+
+    // Updates the visual focus on the currently selected button.
+    private void updateButtonFocus() {
+        for (int i = 0; i < buttons.size(); i++) {
+            JButton button = buttons.get(i);
+            // Ensure rollover is enabled.
+            button.setRolloverEnabled(true);
+            // Simulate mouse rollover for the selected button.
+            button.getModel().setRollover(i == selectedButton);
+        }
+    }
+
+
+    @Override
+    public void keyUp(GameKeyManager manager, GameKeys key) {
+
+    }
+
+    @Override
+    public void keyDown(GameKeyManager manager, GameKeys key) {
+        switch(key) {
+            case UP:
+                selectedButton = (selectedButton - 1 + buttons.size()) % buttons.size();
+                updateButtonFocus();
+                break;
+            case DOWN:
+                selectedButton = (selectedButton + 1) % buttons.size();
+                updateButtonFocus();
+                break;
+            case ENTER:
+                buttons.get(selectedButton).doClick();
+                System.out.println("Pressed!");
+                break;
+            default:
+                break;
+        }
+    }
+
 }

@@ -1,3 +1,9 @@
+/**
+ * @author Michael Quick
+ * @version v1.0
+ * The manager class for all key inputs in the game
+ */
+
 package ca.uwo.group69.pokepoor.io;
 
 import java.awt.event.KeyEvent;
@@ -11,6 +17,7 @@ public class GameKeyManager implements KeyListener {
     public GameKeyManager() {
         listeners = new ArrayList<>();
 
+        // We need to map the keys to the 256 possible inputs (even though we only use a small handful)
         this.keyMapping = new GameKeys[256];
         for (GameKeys gameKeys : GameKeys.values()) {
             for (int code : gameKeys.keyCode) {
@@ -26,8 +33,7 @@ public class GameKeyManager implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-
-        System.out.println("Key Pressed: " + keyMapping[e.getKeyCode()]);
+        // Trigger an event for all listeners
         for (GameKeyListener l : listeners) {
             l.keyDown(this, keyMapping[e.getKeyCode()]);
         }
@@ -35,6 +41,15 @@ public class GameKeyManager implements KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-        System.out.println("Key Released: " + keyMapping[e.getKeyCode()]);
+        // Nothing to do here YET
+    }
+
+    /**
+     * Adds a new listener to the manager's list
+     *
+     * @param listener the listener which will now be handled by this manager
+     */
+    public void addListener(GameKeyListener listener) {
+        listeners.add(listener);
     }
 }

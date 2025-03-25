@@ -7,11 +7,12 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.io.GameKeyListener;
 
 import javax.swing.*;
 import java.awt.*;
 
-public abstract class BaseScreen extends JPanel implements Screen {
+public abstract class BaseScreen extends JPanel implements Screen, GameKeyListener {
 
     protected final PokePoor game;
     private boolean active = false;

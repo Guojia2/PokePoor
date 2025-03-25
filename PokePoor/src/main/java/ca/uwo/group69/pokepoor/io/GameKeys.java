@@ -1,3 +1,8 @@
+/**
+ * @author Michael Quick
+ * @version v1.0
+ * The keys used in the game represented as enums
+ */
 package ca.uwo.group69.pokepoor.io;
 
 import java.awt.event.KeyEvent;
@@ -11,9 +16,13 @@ public enum GameKeys {
     ENTER(KeyEvent.VK_ENTER);
 
 
-
     final int[] keyCode;
 
+    /**
+     * Creates a new gamekey with its given keycode
+     *
+     * @param keyCode the keycode of the game key
+     */
     GameKeys(final int... keyCode) {
         this.keyCode = keyCode;
     }
