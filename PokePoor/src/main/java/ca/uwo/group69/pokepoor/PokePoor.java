@@ -10,10 +10,11 @@ package ca.uwo.group69.pokepoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
-import ca.uwo.group69.pokepoor.screens.Screen;
 
+import javax.sound.sampled.*;
 import javax.swing.*;
-import java.util.Calendar;
+import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
@@ -26,6 +27,8 @@ public class PokePoor {
 
     // Threads for game play
     private Thread logicThread, audioThread;
+    private Clip clip;
+    String fileName;
 
     // Volatile for thread safety
     private volatile boolean running = false;
@@ -119,16 +122,30 @@ public class PokePoor {
 
         // Audio thread: placeholder for audio processing logic
         audioThread = new Thread(() -> {
-            //while (running) {
-                // Implement audio processing here
-                //try {
-                //    Thread.sleep(16);
-                //} catch (InterruptedException e) {
-                //    System.err.println("Error in audio thread: " + e.getMessage());
-                //}
-          //  }
+
+            // At the beginning, we start the title screen music
+            fileName = "title.wav";
+            String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/"+fileName;
+
+            AudioInputStream audioInputStream = null;
+            try {
+                audioInputStream = AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile());
+            } catch (UnsupportedAudioFileException | IOException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                clip = AudioSystem.getClip();
+            } catch (LineUnavailableException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                clip.open(audioInputStream);
+            } catch (LineUnavailableException | IOException e) {
+                throw new RuntimeException(e);
+            }
+            clip.start();
         });
-        //audioThread.start();
+        audioThread.start();
     }
 
     /**
@@ -164,6 +181,32 @@ public class PokePoor {
 
     public GameKeyManager getInputManager() {
         return inputManager;
+    }
+
+    /**
+     *
+     * Start the game background music
+     *
+     * @author Josh
+     * @throws UnsupportedAudioFileException
+     * @throws IOException
+     * @throws LineUnavailableException
+     */
+    public void startGameMusic() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+
+        // Stop the background music
+        clip.stop();
+        fileName = "game.wav"; // Change the file
+        String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/"+fileName;
+
+        // Start new music
+        try {
+            clip = AudioSystem.getClip();
+        } catch (LineUnavailableException e) {
+            throw new RuntimeException(e);
+        }
+        clip.open(AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile()));
+        clip.start();
     }
 }
 

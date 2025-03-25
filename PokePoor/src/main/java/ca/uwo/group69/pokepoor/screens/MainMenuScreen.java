@@ -5,9 +5,13 @@ import ca.uwo.group69.pokepoor.io.GameKeyListener;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
+
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.io.IOException;
 
 public class MainMenuScreen extends BaseScreen {
     private final JPanel buttonPanel;
@@ -102,6 +106,15 @@ public class MainMenuScreen extends BaseScreen {
         continueButton.addActionListener(e -> {
             dispose();
             game.setScreen(new GameScreen(game));
+            try {
+                game.startGameMusic(); // To change background music upon starting game
+            } catch (UnsupportedAudioFileException ex) {
+                throw new RuntimeException(ex);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            } catch (LineUnavailableException ex) {
+                throw new RuntimeException(ex);
+            }
         });
 
         buttons.add(continueButton);
