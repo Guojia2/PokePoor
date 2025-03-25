@@ -36,13 +36,16 @@ public class UIFactory {
      * @return a panel that uses a box layout to group buttons
      */
     public static JPanel createButtonPanel(ArrayList<JButton> buttons, int gap) {
+        // Create a new panel with a boxlayout that holds buttons in a vertical stack
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
         panel.add(Box.createVerticalStrut(gap));
 
+        // Add the given buttons to the panel
         for (JButton button : buttons) {
             panel.add(button);
+            // Put a gap/padding between buttons
             panel.add(Box.createVerticalStrut(gap));
         }
 

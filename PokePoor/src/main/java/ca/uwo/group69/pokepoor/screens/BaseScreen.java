@@ -1,6 +1,6 @@
 /**
  * An abstract screen which extends JPanel to be set as the content pane for the JFrame
- * @author Michael Quick
+ * @author Michael Quick, Josh Muszka
  * @version V1.0
  */
 

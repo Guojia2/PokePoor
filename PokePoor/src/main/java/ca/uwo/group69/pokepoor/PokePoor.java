@@ -7,6 +7,7 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.screens.Screen;
@@ -19,6 +20,8 @@ import java.util.concurrent.atomic.AtomicReference;
 public class PokePoor {
     private static final int FPS = 60;
     private final JFrame frame;
+
+    private final GameKeyManager inputManager;
 
     // Threads for game play
     private Thread logicThread, audioThread;
@@ -50,6 +53,10 @@ public class PokePoor {
         this.setScreen(currentScreen);
         ms.setSize(800, 600);
         frame.setLocationRelativeTo(null); // center window
+        inputManager = new GameKeyManager();
+
+        frame.addKeyListener(inputManager);
+        frame.setFocusable(true);
     }
 
 
