@@ -38,7 +38,7 @@ public class Pet extends Rectangle2D.Double {
      */
     public Pet(Player player, Type petType)
             throws IllegalArgumentException {
-        super(375, 275, 50.0, 50.0);
+        super(375, 275, 347.0, 382.0);
 
         // Throw exception if pet type is not valid
         if (petType == null) {
