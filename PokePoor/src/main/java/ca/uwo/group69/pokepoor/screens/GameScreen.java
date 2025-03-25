@@ -30,11 +30,15 @@ public class GameScreen extends BaseScreen {
 //        rect.x += delta;
 //        rect.y += delta;
 
-        rect.x = 375-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
-        rect.y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
+        game.getPet().x = 375-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
+        //game.getPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
         bgRect.x = 370-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
         bgRect.y = 270-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
-        angle+=0.03;
+
+        if (game.getPet().isMoving && Math.random() > 0.99) game.getPet().isMoving = false;
+        else if (!game.getPet().isMoving && Math.random() > 0.99) game.getPet().isMoving = true;
+
+        if (game.getPet().isMoving) angle+=0.01;
     }
 
     @Override
@@ -44,14 +48,16 @@ public class GameScreen extends BaseScreen {
         g2.fillRect(0, 0, getWidth(), getHeight());
 
         // Set the drawing color for the rectangle
-        g2.setColor(Color.decode("#2a2a2a"));
-        // Draw the rectangle at the new position (with width 50 and height 50)
-        g2.fill(bgRect);
+//        g2.setColor(Color.decode("#2a2a2a"));
+//        // Draw the rectangle at the new position (with width 50 and height 50)
+//        g2.fill(bgRect);
 
         // Set the drawing color for the rectangle
         g2.setColor(Color.decode("#a9a9a9"));
         // Draw the rectangle at the new position (with width 50 and height 50)
-        g2.fill(rect);
+        //g2.fill(game.getPet());
+
+        g2.drawImage(game.getPet().getSprite(),(int) (game.getPet().x-game.getPet().width/2), (int)(game.getPet().y-game.getPet().height), null);
     }
 
     @Override
