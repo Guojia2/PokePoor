@@ -14,4 +14,16 @@ public class SaveData {
     public void resetPlayer() {}
 
     public void resetGame() {}
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof SaveData saveData)) {
+            return false;
+        }
+        return playerDataInstance.equals(saveData.playerDataInstance) && gameDataInstance.equals(saveData.gameDataInstance);
+    }
+
 }

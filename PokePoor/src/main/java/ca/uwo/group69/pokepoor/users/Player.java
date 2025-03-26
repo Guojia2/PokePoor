@@ -8,6 +8,8 @@
 package ca.uwo.group69.pokepoor.users;
 
 
+import java.util.Arrays;
+
 public class Player {
 
     private int score;
@@ -151,6 +153,27 @@ public class Player {
         // TODO: Make Exception classes
         if (giftCount <= 0) throw new Exception("No gifts in inventory.");
         giftCount--;
+    }
+
+    /**
+     * Override the equals method to compare two Player objects
+     * @author Minh
+     * @param o - reference to the object to compare
+     * @return if the two player instances are equal
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Player player)) return false;
+
+        if (score != player.score) return false;
+        if (foodCount != player.foodCount) return false;
+        if (giftCount != player.giftCount) return false;
+        return allowedPlay == player.allowedPlay;
+
+        // TODO: skip this for now since we don't have the Parent and Pet classes
+        //if (!parent.equals(player.parent)) return false;
+        //return Arrays.equals(pets, player.pets);
     }
 
     /**

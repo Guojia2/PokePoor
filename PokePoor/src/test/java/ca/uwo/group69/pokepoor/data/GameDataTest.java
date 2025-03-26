@@ -41,14 +41,6 @@ class GameDataTest {
     }
 
     @Test
-    void getGameDifficulty() {
-    }
-
-    @Test
-    void setGameDifficulty() {
-    }
-
-    @Test
     void getNumberSessions() {
     }
 
