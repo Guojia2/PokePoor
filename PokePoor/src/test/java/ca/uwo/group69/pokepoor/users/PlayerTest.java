@@ -1,4 +1,5 @@
-import ca.uwo.group69.pokepoor.users.Player;
+package ca.uwo.group69.pokepoor.users;
+
 import org.junit.jupiter.api.Test;
 
 class PlayerTest {
