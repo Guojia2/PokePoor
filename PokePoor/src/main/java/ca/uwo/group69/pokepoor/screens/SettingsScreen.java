@@ -97,9 +97,64 @@ public class SettingsScreen extends BaseScreen {
     }
 
     private JPanel createDisplayPanel() {
-        JPanel panel = new JPanel();
+        // Define desired sizes.
+        Dimension buttonSize = new Dimension(256, 64);  // for Apply and Cancel
+        Dimension exitButtonDimension = new Dimension(300, 64); // for Return
 
-        panel.add(new Label("Display"));
+        // Main panel with BorderLayout and overall padding.
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Top: Display label with bottom padding.
+        JLabel displayLabel = new JLabel("Display", SwingConstants.CENTER);
+        displayLabel.setFont(new Font("Arial", Font.BOLD, 32));
+        displayLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        panel.add(displayLabel, BorderLayout.PAGE_START);
+
+        // Center row: use BoxLayout to prevent components from expanding vertically.
+        JPanel centerPanel = new JPanel();
+        centerPanel.setLayout(new BoxLayout(centerPanel, BoxLayout.X_AXIS));
+        // Add bottom padding to this row.
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
+
+        // Left: Placeholder label (set a fixed preferred width to simulate 50%).
+        JLabel placeholderLabel = new JLabel("PLACEHOLDER", SwingConstants.CENTER);
+        placeholderLabel.setPreferredSize(new Dimension(300, 64)); // adjust as needed
+        placeholderLabel.setMaximumSize(new Dimension(300, 64));
+        centerPanel.add(placeholderLabel);
+
+
+        // Add space between the display size input and buttons
+        centerPanel.add(Box.createHorizontalStrut(20));
+
+        // Right: Panel for the two buttons.
+        JPanel buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
+        // Ensure the buttons panel doesn’t expand vertically.
+        buttonsPanel.setPreferredSize(new Dimension(300, 64));
+        buttonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
+
+        JButton applyButton = UIFactory.createButton("Apply", buttonSize, buttonSize);
+        applyButton.addActionListener(e -> System.out.println("Display setting applied!"));
+        buttonsPanel.add(applyButton);
+
+        // Add space between the two buttons.
+        buttonsPanel.add(Box.createHorizontalStrut(20));
+
+        JButton cancelButton = UIFactory.createButton("Cancel", buttonSize, buttonSize);
+        cancelButton.addActionListener(e -> System.out.println("Display setting cancelled!"));
+        buttonsPanel.add(cancelButton);
+
+        centerPanel.add(buttonsPanel);
+        panel.add(centerPanel, BorderLayout.CENTER);
+
+        // Bottom: Return button.
+        JButton returnButton = UIFactory.createButton("Return", exitButtonDimension, exitButtonDimension);
+        returnButton.addActionListener(e -> {
+            panel.setOpaque(false);
+            panel.setVisible(false);
+        });
+        panel.add(returnButton, BorderLayout.PAGE_END);
 
         return panel;
     }
@@ -110,6 +165,11 @@ public class SettingsScreen extends BaseScreen {
         settingPanel.setVisible(true);
     }
 
+    private void hideSettingPanel(JPanel settingPanel) {
+        settingPanel.setOpaque(false);
+        settingPanel.setVisible(false);
+    }
+
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
 
@@ -117,6 +177,13 @@ public class SettingsScreen extends BaseScreen {
 
     @Override
     public void keyDown(GameKeyManager manager, GameKeys key) {
-
+        if (key == GameKeys.ESC) {
+            if (getRootPane().getGlassPane().isVisible()) {
+                hideSettingPanel((JPanel) getRootPane().getGlassPane());
+            } else {
+                dispose();
+                game.setScreen(menuScreen);
+            }
+        }
     }
 }

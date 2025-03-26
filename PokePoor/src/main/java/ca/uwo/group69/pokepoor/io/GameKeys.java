@@ -13,7 +13,8 @@ public enum GameKeys {
     LEFT(KeyEvent.VK_A, KeyEvent.VK_LEFT),
     RIGHT(KeyEvent.VK_D, KeyEvent.VK_RIGHT),
     SPACE(KeyEvent.VK_SPACE),
-    ENTER(KeyEvent.VK_ENTER);
+    ENTER(KeyEvent.VK_ENTER),
+    ESC(KeyEvent.VK_ESCAPE);
 
 
     final int[] keyCode;

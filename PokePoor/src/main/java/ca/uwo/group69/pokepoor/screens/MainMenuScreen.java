@@ -20,7 +20,6 @@ public class MainMenuScreen extends BaseScreen {
 
     public MainMenuScreen(PokePoor game) {
         super(game);
-        game.getInputManager().addListener(this);
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));

@@ -25,6 +25,9 @@ public abstract class BaseScreen extends JPanel implements Screen, GameKeyListen
         setLayout(null); // or better yet, a LayoutManager
         setDoubleBuffered(true);
 
+        // Make screen listen for input
+        game.getInputManager().addListener(this);
+
         this.game = game;
     }
 
@@ -51,6 +54,7 @@ public abstract class BaseScreen extends JPanel implements Screen, GameKeyListen
      */
     @Override
     public void dispose() {
+        game.getInputManager().removeListener(this);
         setVisible(false);
         active = false;
     }

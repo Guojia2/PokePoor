@@ -35,7 +35,8 @@ public class GameKeyManager implements KeyListener {
     public void keyPressed(KeyEvent e) {
         // Trigger an event for all listeners
         if (keyMapping[e.getKeyCode()] != null) {
-            for (GameKeyListener l : listeners) {
+            for (int i = 0; i < listeners.size(); i++) {
+                GameKeyListener l = listeners.get(i);
                 l.keyDown(this, keyMapping[e.getKeyCode()]);
             }
         }
@@ -53,5 +54,9 @@ public class GameKeyManager implements KeyListener {
      */
     public void addListener(GameKeyListener listener) {
         listeners.add(listener);
+    }
+
+    public void removeListener(GameKeyListener listener) {
+        listeners.remove(listener);
     }
 }
