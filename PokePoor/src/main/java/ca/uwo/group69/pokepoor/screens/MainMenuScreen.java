@@ -112,12 +112,8 @@ public class MainMenuScreen extends BaseScreen {
             game.setScreen(new GameScreen(game));
             try {
                 game.startGameMusic(); // To change background music upon starting game
-            } catch (UnsupportedAudioFileException ex) {
-                throw new RuntimeException(ex);
-            } catch (IOException ex) {
-                throw new RuntimeException(ex);
-            } catch (LineUnavailableException ex) {
-                throw new RuntimeException(ex);
+            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
+                System.err.println("Error starting game music! " + ex.getMessage());
             }
         });
 
