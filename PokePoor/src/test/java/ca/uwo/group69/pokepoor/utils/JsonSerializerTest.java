@@ -13,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class JsonSerializerTest {
-    private static final String filePathWrite = "saves/jsonTestWrite.json";
-    private static final String filePathRead = "saves/jsonTestRead.json";
+    private static final String filePathWrite = "src/test/saves/jsonTestWrite.json";
+    private static final String filePathRead = "src/test/saves/jsonTestRead.json";
 
     @Test
     public void readFromJson() {
