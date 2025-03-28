@@ -1,13 +1,10 @@
 package ca.uwo.group69.pokepoor.users;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
@@ -29,7 +26,7 @@ class PetTest {
     }
 
     @Test
-    void testAddHealth() throws IOException {
+    void testAddHealth() {
         System.out.println("addHealth()");
         int expected = 100;
         instance.addHealth(500);
@@ -38,7 +35,7 @@ class PetTest {
     }
 
     @Test
-    void useHealth() throws IOException {
+    void useHealth() {
         System.out.println("useHealth()");
         int expected = 80;
         instance.useHealth(20);
@@ -47,7 +44,7 @@ class PetTest {
     }
 
     @Test
-    void addHappiness() throws IOException {
+    void addHappiness() {
         System.out.println("addHappiness()");
         int expected = 100;
         instance.addHappiness(500);
@@ -56,7 +53,7 @@ class PetTest {
     }
 
     @Test
-    void useHappiness() throws IOException {
+    void useHappiness() {
         System.out.println("useHappiness()");
         int expected = 80;
         instance.useHappiness(20);
@@ -65,7 +62,7 @@ class PetTest {
     }
 
     @Test
-    void addFullness() throws IOException {
+    void addFullness() {
         System.out.println("addFullness()");
         int expected = 100;
         instance.addFullness(500);
@@ -74,7 +71,7 @@ class PetTest {
     }
 
     @Test
-    void useFullness() throws IOException {
+    void useFullness() {
         System.out.println("useFullness()");
         int expected = 80;
         instance.useFullness(20);
@@ -83,7 +80,7 @@ class PetTest {
     }
 
     @Test
-    void addSleep() throws IOException {
+    void addSleep() {
         System.out.println("addSleep()");
         int expected = 100;
         instance.addSleep(500);
@@ -92,7 +89,7 @@ class PetTest {
     }
 
     @Test
-    void useSleep() throws IOException {
+    void useSleep() {
         System.out.println("useSleep()");
         int expected = 0;
         instance.useSleep(100);
@@ -106,7 +103,7 @@ class PetTest {
     }
     
     @Test
-    void getHealth() throws IOException {
+    void getHealth() {
         System.out.println("getHealth()");
         int expected = 100;
         int actual = instance.getHealth();
@@ -114,7 +111,7 @@ class PetTest {
     }
 
     @Test
-    void getHappiness() throws IOException {
+    void getHappiness() {
         System.out.println("getHappiness()");
         int expected = 100;
         int actual = instance.getHappiness();
@@ -122,7 +119,7 @@ class PetTest {
     }
 
     @Test
-    void getFullness() throws IOException {
+    void getFullness(){
         System.out.println("getFullness()");
         int expected = 100;
         int actual = instance.getFullness();
