@@ -170,10 +170,28 @@ class PetTest {
         instance.useFullness(110);
         instance.useHappiness(110);
 
+        // Test sleeping
         expected = "SLEEPING";
         actual = instance.getState();
         assertEquals(expected, actual);
 
+        // Sleep restored, test hungry
+        instance.addSleep(100);
+        expected = "HUNGRY";
+        actual = instance.getState();
+        assertEquals(expected, actual);
+
+        // Fullness restored, test angry
+        instance.addFullness(1);
+        expected = "ANGRY";
+        actual = instance.getState();
+        assertEquals(expected, actual);
+
+        // Happiness restored, test normal
+        instance.addHappiness(50);
+        expected = "NORMAL";
+        actual = instance.getState();
+        assertEquals(expected, actual);
 
         // Test Dead State
         instance.useHealth(100);
@@ -184,5 +202,24 @@ class PetTest {
 
     @Test
     void getPlayer() {
+        System.out.println("getPlayer()");
+        Player expected = instance.getPlayer();
+        Player actual = player;
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void checkUnder25() {
+        System.out.println("checkUnder25()");
+        boolean expected = false;
+        boolean actual = instance.healthWarn;
+        assertEquals(expected, actual);
+
+        expected = true;
+        instance.useHealth(80);
+        instance.checkUnder25();
+        actual = instance.healthWarn;
+        assertEquals(expected, actual);
+
     }
 }
