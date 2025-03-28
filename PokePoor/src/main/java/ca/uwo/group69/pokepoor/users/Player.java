@@ -7,9 +7,6 @@
 
 package ca.uwo.group69.pokepoor.users;
 
-
-import java.util.Arrays;
-
 public class Player {
 
     private int score;

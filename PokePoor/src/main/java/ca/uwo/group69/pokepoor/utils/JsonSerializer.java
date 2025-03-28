@@ -55,7 +55,6 @@ public class JsonSerializer {
             loadedData = null;
 
         }
-
         return loadedData;
     }
 }
