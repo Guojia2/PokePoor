@@ -1,0 +1,16 @@
+{
+  "playerDataInstance": {
+    "score": 300,
+    "foodCount": 8,
+    "giftCount": 6,
+    "allowedPlay": false
+  },
+  "gameDataInstance": {
+    "gameName": "testGame",
+    "gameVersion": 0.1,
+    "gameMode": "SINGLEPLAYER",
+    "numberSessions": 0,
+    "startTime": 1743018400,
+    "currentTime": 0
+  }
+}
