@@ -1,5 +1,6 @@
 /**
  * Store and manipulate player information including score, inventory, pets, and its parent.
+ *
  * @author Josh
  * @version 1.0
  * @see "Pet, Parent classes"
@@ -12,7 +13,7 @@ public class Player {
     private int score;
     private int foodCount;
     private int giftCount;
-    protected boolean allowedPlay;
+    protected boolean allowedPlay = true;
 
     // TODO: Change this to Parent and Pet once classes are created
     private Object parent;
@@ -85,7 +86,8 @@ public class Player {
      */
     public void addScore(int score) throws Exception {
         // TODO: Make Exception classes
-        if (score < 0) throw new Exception("Cannot add negative score.");
+        if (score < 0)
+            throw new Exception("Cannot add negative score.");
         this.score += score;
     }
 
@@ -97,11 +99,16 @@ public class Player {
      */
     public void loseScore(int score) throws Exception {
         // TODO: Make Exception classes
-        if (score < 0) throw new Exception("Cannot lose negative score.");
+        if (score < 0)
+            throw new Exception("Cannot lose negative score.");
         this.score -= score;
+        if (this.score < 0)
+            this.score = 0;
+
     }
 
     // Note: I changed this from getFood to addFood, because we need to differentiate from the getter
+
     /**
      * Give the player more food.
      * @author Josh
@@ -110,11 +117,13 @@ public class Player {
      */
     public void addFood(int foodCount) throws Exception {
         // TODO: Make Exception classes
-        if (foodCount < 0) throw new Exception("Cannot acquire negative food.");
+        if (foodCount < 0)
+            throw new Exception("Cannot acquire negative food.");
         this.foodCount += foodCount;
     }
 
     // Note: I changed this from getGift to addGifts, because we need to differentiate from the getter
+
     /**
      * Give the player more gifts
      * @author Josh
@@ -123,7 +132,8 @@ public class Player {
      */
     public void addGifts(int giftCount) throws Exception {
         // TODO: Make Exception classes
-        if (giftCount < 0) throw new Exception("Cannot acquire negative gifts.");
+        if (giftCount < 0)
+            throw new Exception("Cannot acquire negative gifts.");
         this.giftCount += giftCount;
     }
 
@@ -136,8 +146,10 @@ public class Player {
      */
     public void useFood(int foodCount) throws Exception {
         // TODO: Make Exception classes
-        if (foodCount < 0) throw new Exception("Cannot consume negative food.");
-        if (this.foodCount - foodCount < 0) throw new Exception("Not enough food.");
+        if (foodCount < 0)
+            throw new Exception("Cannot consume negative food.");
+        if (this.foodCount - foodCount < 0)
+            throw new Exception("Not enough food.");
         this.foodCount -= foodCount;
     }
 
@@ -148,7 +160,8 @@ public class Player {
      */
     public void useGift() throws Exception {
         // TODO: Make Exception classes
-        if (giftCount <= 0) throw new Exception("No gifts in inventory.");
+        if (giftCount <= 0)
+            throw new Exception("No gifts in inventory.");
         giftCount--;
     }
 
@@ -160,7 +173,8 @@ public class Player {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o)
+            return true;
         if (!(o instanceof Player player)) return false;
 
         if (score != player.score) return false;

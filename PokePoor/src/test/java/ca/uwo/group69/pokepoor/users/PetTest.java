@@ -1,6 +1,5 @@
 package ca.uwo.group69.pokepoor.users;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,16 +12,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class PetTest {
 
     // owner player of the pet
-    public Player player = new Player(new Object()); // Parent class is a stub
+    private final Player player = new Player(new Object()); // Parent class is a stub
     public Pet instance;
 
     @BeforeEach
     void setUp() throws IOException {
         instance = new Pet(player,"SQUIRTLE", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png")));
-    }
-
-    @AfterEach
-    void tearDown() {
     }
 
     @Test
