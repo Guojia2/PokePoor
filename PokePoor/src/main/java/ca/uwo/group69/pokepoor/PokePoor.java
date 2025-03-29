@@ -41,6 +41,7 @@ public class PokePoor {
 
     private BaseScreen currentScreen;
     private BaseScreen lastScreen;
+    private boolean audioEnabled;
 
     public static void main(String[] args) throws IOException {
         // Start the game
@@ -62,6 +63,8 @@ public class PokePoor {
         frame.setSize(800, 600);
         frame.setLayout(null);
         frame.setVisible(true);
+
+        audioEnabled = true;
 
         inputManager = new GameKeyManager();
         currentScreen = null;
@@ -137,22 +140,24 @@ public class PokePoor {
             String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/" + fileName;
 
             AudioInputStream audioInputStream = null;
-            try {
-                audioInputStream = AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile());
-            } catch (UnsupportedAudioFileException | IOException e) {
-                throw new RuntimeException(e);
+            if (audioEnabled) {
+                try {
+                    audioInputStream = AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile());
+                } catch (UnsupportedAudioFileException | IOException e) {
+                    throw new RuntimeException(e);
+                }
+                try {
+                    clip = AudioSystem.getClip();
+                } catch (LineUnavailableException e) {
+                    throw new RuntimeException(e);
+                }
+                try {
+                    clip.open(audioInputStream);
+                } catch (LineUnavailableException | IOException e) {
+                    throw new RuntimeException(e);
+                }
+                clip.loop(Clip.LOOP_CONTINUOUSLY);
             }
-            try {
-                clip = AudioSystem.getClip();
-            } catch (LineUnavailableException e) {
-                throw new RuntimeException(e);
-            }
-            try {
-                clip.open(audioInputStream);
-            } catch (LineUnavailableException | IOException e) {
-                throw new RuntimeException(e);
-            }
-            clip.loop(Clip.LOOP_CONTINUOUSLY);
         });
         audioThread.start();
     }
@@ -236,6 +241,45 @@ public class PokePoor {
         frame.setSize(width, height);
         frame.validate(); // Ensures the layout is updated
         frame.repaint();  // Repaints the frame with the new size
+    }
+
+    public boolean isAudioEnabled() {
+        return audioEnabled;
+    }
+
+    public void setAudioEnabled(boolean enabled) {
+        audioEnabled = enabled;
+        if (!enabled && clip != null && clip.isRunning()) {
+            clip.stop();
+        } else if (enabled && clip != null && !clip.isRunning()) {
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
+    public void setVolume(int volume) {
+        if (clip != null) {
+            FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            // Avoid log10(0) issues. When volume is 0, set the control to its minimum.
+            if (volume <= 0) {
+                control.setValue(control.getMinimum());
+            } else {
+                // Map the slider value (0-100) to decibels.
+                // When volume is 100, we want 0 dB gain (i.e. full volume).
+                float dB = (float) (20 * Math.log10(volume / 100.0));
+                control.setValue(dB);
+            }
+        }
+    }
+
+    public int getVolume() {
+        if (clip != null) {
+            FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            // Convert the current dB value back into a percentage.
+            // If the control is at its minimum, we interpret that as 0.
+            double linearVolume = Math.pow(10, control.getValue() / 20.0);
+            return (int) (linearVolume * 100);
+        }
+        return 0;
     }
 }
 
