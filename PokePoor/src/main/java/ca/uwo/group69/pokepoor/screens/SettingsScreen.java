@@ -121,35 +121,57 @@ public class SettingsScreen extends BaseScreen {
         // Center row: use BoxLayout to prevent components from expanding vertically.
         JPanel centerPanel = new JPanel();
         centerPanel.setLayout(new BoxLayout(centerPanel, BoxLayout.X_AXIS));
-        // Add bottom padding to this row.
         centerPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
 
-        // Left: Placeholder label (set a fixed preferred width to simulate 50%).
-        JLabel placeholderLabel = new JLabel("PLACEHOLDER", SwingConstants.CENTER);
-        placeholderLabel.setPreferredSize(new Dimension(300, 64)); // adjust as needed
-        placeholderLabel.setMaximumSize(new Dimension(300, 64));
-        centerPanel.add(placeholderLabel);
+        // Left: Use JSpinner components for width and height input.
+        JPanel dimensionPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        int currentWidth = game.getFrame().getWidth();
+        int currentHeight = game.getFrame().getHeight();
+        // Create models with a minimum value (e.g., 100), a maximum (e.g., 5000), and a step size.
+        SpinnerNumberModel widthModel = new SpinnerNumberModel(currentWidth, 100, 5000, 1);
+        SpinnerNumberModel heightModel = new SpinnerNumberModel(currentHeight, 100, 5000, 1);
+        JSpinner widthSpinner = new JSpinner(widthModel);
+        JSpinner heightSpinner = new JSpinner(heightModel);
 
+        // Add labels and spinners.
+        dimensionPanel.add(new JLabel("Width:"));
+        dimensionPanel.add(widthSpinner);
+        dimensionPanel.add(new JLabel("Height:"));
+        dimensionPanel.add(heightSpinner);
+        dimensionPanel.setPreferredSize(new Dimension(300, 64));
+        dimensionPanel.setMaximumSize(new Dimension(300, 64));
+        centerPanel.add(dimensionPanel);
 
-        // Add space between the display size input and buttons
+        // Add space between the dimension inputs and the buttons.
         centerPanel.add(Box.createHorizontalStrut(20));
 
         // Right: Panel for the two buttons.
         JPanel buttonsPanel = new JPanel();
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-        // Ensure the buttons panel doesn’t expand vertically.
         buttonsPanel.setPreferredSize(new Dimension(300, 64));
         buttonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
 
         JButton applyButton = UIFactory.createButton("Apply", buttonSize, buttonSize);
-        applyButton.addActionListener(e -> System.out.println("Display setting applied!"));
+        applyButton.addActionListener(e -> {
+            int w = (Integer) widthSpinner.getValue();
+            int h = (Integer) heightSpinner.getValue();
+            game.resize(w, h);
+            System.out.println("Display setting applied: " + w + "x" + h);
+        });
         buttonsPanel.add(applyButton);
 
         // Add space between the two buttons.
         buttonsPanel.add(Box.createHorizontalStrut(20));
 
         JButton cancelButton = UIFactory.createButton("Cancel", buttonSize, buttonSize);
-        cancelButton.addActionListener(e -> System.out.println("Display setting cancelled!"));
+        cancelButton.addActionListener(e -> {
+            // Reset spinner values to the current frame dimensions.
+            int currentW = game.getFrame().getWidth();
+            int currentH = game.getFrame().getHeight();
+            widthSpinner.setValue(currentW);
+            heightSpinner.setValue(currentH);
+            System.out.println("Display setting cancelled. Reverted to: " + currentW + "x" + currentH);
+        });
         buttonsPanel.add(cancelButton);
 
         centerPanel.add(buttonsPanel);

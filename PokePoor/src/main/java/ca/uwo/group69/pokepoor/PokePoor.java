@@ -231,5 +231,11 @@ public class PokePoor {
     public Pet getPet() {
         return pet;
     }
+
+    public void resize(int width, int height) {
+        frame.setSize(width, height);
+        frame.validate(); // Ensures the layout is updated
+        frame.repaint();  // Repaints the frame with the new size
+    }
 }
 

@@ -198,5 +198,4 @@ public class MainMenuScreen extends BaseScreen {
                 break;
         }
     }
-
 }
