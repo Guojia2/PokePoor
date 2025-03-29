@@ -24,21 +24,22 @@ public class GameScreen extends BaseScreen {
     }
 
     double angle = 0;
+
     @Override
     public void update(double delta) {
         // Diagonal line
 //        rect.x += delta;
 //        rect.y += delta;
 
-        game.getPet().x = 375-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
+        game.getPet().x = 375 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
         //game.getPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
-        bgRect.x = 370-10*16*Math.sin(angle)*Math.sin(angle)*Math.sin(angle);
-        bgRect.y = 270-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
+        bgRect.x = 370 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
+        bgRect.y = 270 - 10 * (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
 
         if (game.getPet().isMoving && Math.random() > 0.99) game.getPet().isMoving = false;
         else if (!game.getPet().isMoving && Math.random() > 0.99) game.getPet().isMoving = true;
 
-        if (game.getPet().isMoving) angle+=0.01;
+        if (game.getPet().isMoving) angle += 0.01;
     }
 
     @Override
@@ -57,7 +58,7 @@ public class GameScreen extends BaseScreen {
         // Draw the rectangle at the new position (with width 50 and height 50)
         //g2.fill(game.getPet());
 
-        g2.drawImage(game.getPet().getSprite(),(int) (game.getPet().x-game.getPet().width/2), (int)(game.getPet().y-game.getPet().height), null);
+        g2.drawImage(game.getPet().getSprite(), (int) (game.getPet().x - game.getPet().width / 2), (int) (game.getPet().y - game.getPet().height), null);
     }
 
     @Override
@@ -68,7 +69,9 @@ public class GameScreen extends BaseScreen {
 
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
-
+        if (key.equals(GameKeys.ESC)) {
+            game.setScreen(new MainMenuScreen(game, this));
+        }
     }
 
     @Override

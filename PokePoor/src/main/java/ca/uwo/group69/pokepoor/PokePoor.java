@@ -9,6 +9,7 @@ package ca.uwo.group69.pokepoor;
 
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
+import ca.uwo.group69.pokepoor.screens.GameScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.users.Pet;
 import ca.uwo.group69.pokepoor.users.Player;
@@ -68,7 +69,7 @@ public class PokePoor {
 
         inputManager = new GameKeyManager();
         currentScreen = null;
-        this.setScreen(new MainMenuScreen(this));
+        this.setScreen(new MainMenuScreen(this, new GameScreen(this)));
         frame.setLocationRelativeTo(null); // center window
 
         frame.addKeyListener(inputManager);

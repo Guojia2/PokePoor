@@ -168,6 +168,7 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
 
         JButton applyButton = UIFactory.createButton("Apply", buttonSize, buttonSize);
+        applyButton.setFocusable(false);
         applyButton.addActionListener(e -> {
             int w = (Integer) widthSpinner.getValue();
             int h = (Integer) heightSpinner.getValue();
@@ -180,6 +181,7 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.add(Box.createHorizontalStrut(20));
 
         JButton cancelButton = UIFactory.createButton("Cancel", buttonSize, buttonSize);
+        cancelButton.setFocusable(false);
         cancelButton.addActionListener(e -> {
             // Reset spinner values to the current frame dimensions.
             int currentW = game.getFrame().getWidth();
@@ -267,6 +269,7 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 128));
 
         JButton applyButton = UIFactory.createButton("Apply", buttonSize, buttonSize);
+        applyButton.setFocusable(false);
         applyButton.addActionListener(e -> {
             boolean enabled = enableAudioCheckBox.isSelected();
             int volume = volumeSlider.getValue();
@@ -281,6 +284,8 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.add(Box.createVerticalStrut(20));
 
         JButton cancelButton = UIFactory.createButton("Cancel", buttonSize, buttonSize);
+        cancelButton.setFocusable(false);
+
         cancelButton.addActionListener(e -> {
             // Revert the controls to the current game settings.
             enableAudioCheckBox.setSelected(game.isAudioEnabled());
