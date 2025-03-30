@@ -1,12 +1,15 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.GameData;
+import ca.uwo.group69.pokepoor.data.SaveData;
+import ca.uwo.group69.pokepoor.data.enums.GameModes;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
+import ca.uwo.group69.pokepoor.users.Player;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
 public class SettingsScreen extends BaseScreen {
@@ -38,6 +41,7 @@ public class SettingsScreen extends BaseScreen {
         cardPanel.add(createDisplayPanel(), "display");
         cardPanel.add(createAudioPanel(), "audio");
         cardPanel.add(createCreditsPanel(), "credits");
+        cardPanel.add(createManageSavesPanel(), "saves");
 
         // Add cardPanel to your SettingsScreen.
         add(cardPanel, BorderLayout.CENTER);
@@ -95,9 +99,15 @@ public class SettingsScreen extends BaseScreen {
         });
         buttons.add(audioButton);
         JButton savesButton = UIFactory.createButton("Manage Saves", buttonDimension, maxDimension);
+        savesButton.addActionListener(e -> {
+            showSettingPanel("saves");
+        });
         buttons.add(savesButton);
 
         JButton parentButton = UIFactory.createButton("Parental Controls", buttonDimension, maxDimension);
+        parentButton.addActionListener(e -> {
+            game.setScreen(new ParentScreen(game, this));
+        });
         buttons.add(parentButton);
 
         JButton creditsButton = UIFactory.createButton("Credits", buttonDimension, maxDimension);
@@ -355,6 +365,94 @@ public class SettingsScreen extends BaseScreen {
         panel.add(returnButton, BorderLayout.PAGE_END);
 
         return panel;
+    }
+
+    // In your SettingsScreen class, add this method:
+    private JPanel createManageSavesPanel() {
+        // Main panel with BorderLayout
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Title at the top
+        JLabel title = new JLabel("Manage Saves", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 32));
+        title.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
+        panel.add(title, BorderLayout.PAGE_START);
+
+        // For demonstration, simulate three save slots.
+        // In a real application, these would come from your save manager.
+        SaveData[] saves = new SaveData[3];
+        // For example, first two slots have data and the third is empty.
+        saves[0] = new SaveData(new Player("Alice"), new GameData("Game1", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
+        saves[1] = new SaveData(new Player("Bob"), new GameData("Game2", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
+        saves[2] = null; // empty slot
+
+        // Panel to hold the three slots side by side.
+        JPanel slotsPanel = new JPanel(new GridLayout(1, 3, 10, 10));
+        for (int i = 0; i < 3; i++) {
+            slotsPanel.add(createSaveSlotPanel(i, saves));
+        }
+        panel.add(slotsPanel, BorderLayout.CENTER);
+
+        // Bottom: Return button to go back to the main settings card.
+        Dimension returnButtonDim = new Dimension(300, 64);
+        JButton returnButton = UIFactory.createButton("Return", returnButtonDim, returnButtonDim);
+        returnButton.addActionListener(e -> {
+            showSettingPanel("main");
+        });
+        JPanel bottomPanel = new JPanel();
+        bottomPanel.add(returnButton);
+        panel.add(bottomPanel, BorderLayout.PAGE_END);
+
+        return panel;
+    }
+
+    // Helper method to create an individual save slot panel.
+    private JPanel createSaveSlotPanel(int slot, SaveData[] saves) {
+        JPanel slotPanel = new JPanel();
+        slotPanel.setLayout(new BoxLayout(slotPanel, BoxLayout.PAGE_AXIS));
+        slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slot + 1)));
+
+        // Display save information or indicate an empty slot.
+        if (saves[slot] == null) {
+            JLabel emptyLabel = new JLabel("Empty Slot");
+            emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            slotPanel.add(emptyLabel);
+        } else {
+            // For demonstration we use GameData's toString; in your application you might show more details.
+            JLabel infoLabel = new JLabel(saves[slot].toString());
+            infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            slotPanel.add(infoLabel);
+        }
+
+        // Add some vertical space before the delete button.
+        slotPanel.add(Box.createVerticalStrut(10));
+
+        // Delete button to clear this save slot.
+        Dimension buttonSize = new Dimension(120, 32);
+        JButton deleteButton = UIFactory.createButton("Delete", buttonSize, buttonSize);
+        deleteButton.setFocusable(false);
+        deleteButton.addActionListener(e -> {
+            int confirmed = JOptionPane.showConfirmDialog(null,
+                    "Are you sure you want to delete this save?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
+            if (confirmed == JOptionPane.YES_OPTION) {
+                saves[slot] = null;
+                // Update the slot panel UI
+                slotPanel.removeAll();
+                slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slot + 1)));
+                JLabel emptyLabel = new JLabel("Empty Slot");
+                emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                slotPanel.add(emptyLabel);
+                slotPanel.add(Box.createVerticalStrut(10));
+                slotPanel.add(deleteButton);
+                slotPanel.revalidate();
+                slotPanel.repaint();
+                System.out.println("Save slot " + (slot + 1) + " deleted.");
+            }
+        });
+        slotPanel.add(deleteButton);
+
+        return slotPanel;
     }
 
     private void showSettingPanel(String panelName) {
