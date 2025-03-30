@@ -43,7 +43,7 @@ public class MainMenuScreen extends BaseScreen {
         leftImagePanel.add(Box.createVerticalGlue());
 
         ImageIcon sprite2 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/bulbasaur.png");
-        JLabel bottomLeftFiller = new JLabel(new ImageIcon(sprite2.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)));
+        JLabel bottomLeftFiller = new JLabel(new ImageIcon(sprite2.getImage().getScaledInstance(120, 120, java.awt.Image.SCALE_SMOOTH)));
         bottomLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(bottomLeftFiller);
         leftImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
@@ -54,7 +54,7 @@ public class MainMenuScreen extends BaseScreen {
         rightImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         ImageIcon sprite3 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png");
-        JLabel rightFiller = new JLabel(new ImageIcon(sprite3.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)), SwingConstants.CENTER);
+        JLabel rightFiller = new JLabel(new ImageIcon(sprite3.getImage().getScaledInstance(120, 120, java.awt.Image.SCALE_SMOOTH)), SwingConstants.CENTER);
         rightImagePanel.add(rightFiller, BorderLayout.CENTER);
         rightImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
         add(rightImagePanel, BorderLayout.LINE_END);
@@ -129,13 +129,19 @@ public class MainMenuScreen extends BaseScreen {
 
         buttons.add(settingsButton);
 
-        JButton parentButton = UIFactory.createButton("Parental Controls", buttonDimension, maxDimension);
 
-        buttons.add(parentButton);
 
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
 
         buttons.add(tutorialButton);
+
+        JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);
+        exitButton.addActionListener(e -> {
+            dispose();
+            game.stop();
+        });
+
+        buttons.add(exitButton);
 
         JPanel buttonPanel = UIFactory.createButtonPanel(buttons, gap);
 
@@ -172,12 +178,14 @@ public class MainMenuScreen extends BaseScreen {
 
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
-
+        // Enter should be done on keyUp to avoid misclicks
+        if (key.equals(GameKeys.ENTER))
+            buttons.get(selectedButton).doClick();
     }
 
     @Override
     public void keyDown(GameKeyManager manager, GameKeys key) {
-        switch(key) {
+        switch (key) {
             case UP:
                 selectedButton = (selectedButton - 1 + buttons.size()) % buttons.size();
                 updateButtonFocus();
@@ -185,9 +193,6 @@ public class MainMenuScreen extends BaseScreen {
             case DOWN:
                 selectedButton = (selectedButton + 1) % buttons.size();
                 updateButtonFocus();
-                break;
-            case ENTER:
-                buttons.get(selectedButton).doClick();
                 break;
             default:
                 break;

@@ -11,10 +11,15 @@ import java.util.ArrayList;
 public class SettingsScreen extends BaseScreen {
     private final MainMenuScreen menuScreen;
     private final JPanel displayPanel;
+    private final ArrayList<JButton> buttons;
+    private int selectedButton;
 
     public SettingsScreen(PokePoor game, MainMenuScreen menuScreen) {
         super(game);
         this.menuScreen = menuScreen;
+
+        buttons = new ArrayList<>();
+        selectedButton = 0;
 
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -63,7 +68,6 @@ public class SettingsScreen extends BaseScreen {
     }
 
     private JPanel createButtonPanel() {
-        ArrayList<JButton> buttons = new ArrayList<>();
 
         // Create buttons with fixed height but allow horizontal expansion
         Dimension buttonDimension = new Dimension(300, 64);
@@ -79,6 +83,9 @@ public class SettingsScreen extends BaseScreen {
         buttons.add(audioButton);
         JButton savesButton = UIFactory.createButton("Manage Saves", buttonDimension, maxDimension);
         buttons.add(savesButton);
+
+        JButton parentButton = UIFactory.createButton("Parental Controls", buttonDimension, maxDimension);
+        buttons.add(parentButton);
 
         JButton creditsButton = UIFactory.createButton("Credits", buttonDimension, maxDimension);
         buttons.add(creditsButton);
@@ -170,20 +177,44 @@ public class SettingsScreen extends BaseScreen {
         settingPanel.setVisible(false);
     }
 
+    // Updates the visual focus on the currently selected button.
+    private void updateButtonFocus() {
+        for (int i = 0; i < buttons.size(); i++) {
+            JButton button = buttons.get(i);
+            // Ensure rollover is enabled.
+            button.setRolloverEnabled(true);
+            // Simulate mouse rollover for the selected button.
+            button.getModel().setRollover(i == selectedButton);
+        }
+    }
+
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
-
+        // Enter should be done on keyUp to avoid misclicks
+        switch (key) {
+            case ENTER:
+                buttons.get(selectedButton).doClick();
+                break;
+            case ESC:
+                dispose();
+                game.setScreen(menuScreen);
+                break;
+        }
     }
 
     @Override
     public void keyDown(GameKeyManager manager, GameKeys key) {
-        if (key == GameKeys.ESC) {
-            if (getRootPane().getGlassPane().isVisible()) {
-                hideSettingPanel((JPanel) getRootPane().getGlassPane());
-            } else {
-                dispose();
-                game.setScreen(menuScreen);
-            }
+        switch (key) {
+            case UP:
+                selectedButton = (selectedButton - 1 + buttons.size()) % buttons.size();
+                updateButtonFocus();
+                break;
+            case DOWN:
+                selectedButton = (selectedButton + 1) % buttons.size();
+                updateButtonFocus();
+                break;
+            default:
+                break;
         }
     }
 }

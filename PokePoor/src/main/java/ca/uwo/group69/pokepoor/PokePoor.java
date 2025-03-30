@@ -16,6 +16,7 @@ import ca.uwo.group69.pokepoor.users.Player;
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import javax.swing.*;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -39,6 +40,7 @@ public class PokePoor {
     private volatile boolean running = false;
 
     private BaseScreen currentScreen;
+    private BaseScreen lastScreen;
 
     public static void main(String[] args) throws IOException {
         // Start the game
@@ -57,14 +59,13 @@ public class PokePoor {
     public PokePoor() {
         frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(800, 600);
         frame.setLayout(null);
         frame.setVisible(true);
 
         inputManager = new GameKeyManager();
-        MainMenuScreen ms = new MainMenuScreen(this);
-        currentScreen = ms;
-        this.setScreen(currentScreen);
-        ms.setSize(800, 600);
+        currentScreen = null;
+        this.setScreen(new MainMenuScreen(this));
         frame.setLocationRelativeTo(null); // center window
 
         frame.addKeyListener(inputManager);
@@ -133,7 +134,7 @@ public class PokePoor {
 
             // At the beginning, we start the title screen music
             fileName = "title.wav";
-            String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/"+fileName;
+            String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/" + fileName;
 
             AudioInputStream audioInputStream = null;
             try {
@@ -167,12 +168,16 @@ public class PokePoor {
 
         running = false;
 
+        // Close the frame
+        frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+
         try {
             logicThread.join();
             audioThread.join();
         } catch (InterruptedException e) {
             System.err.println("Error stopping the game threads: " + e.getMessage());
         }
+
     }
 
     public JFrame getFrame() {
@@ -180,8 +185,15 @@ public class PokePoor {
     }
 
     public void setScreen(BaseScreen screen) {
+        lastScreen = currentScreen;
+        inputManager.removeListener(lastScreen);
+
         currentScreen = screen;
         currentScreen.setVisible(true);
+
+        // Make screen listen for input
+        inputManager.addListener(currentScreen);
+
         frame.setContentPane(currentScreen.getPanel());
         frame.revalidate();
         frame.repaint();
@@ -192,20 +204,19 @@ public class PokePoor {
     }
 
     /**
-     *
      * Start the game background music
      *
-     * @author Josh
      * @throws UnsupportedAudioFileException
      * @throws IOException
      * @throws LineUnavailableException
+     * @author Josh
      */
     public void startGameMusic() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
 
         // Stop the background music
         clip.stop();
         fileName = "game.wav"; // Change the file
-        String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/"+fileName;
+        String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/" + fileName;
 
         // Start new music
         try {

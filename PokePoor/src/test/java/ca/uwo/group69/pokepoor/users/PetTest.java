@@ -1,13 +1,9 @@
 package ca.uwo.group69.pokepoor.users;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
@@ -16,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class PetTest {
 
     // owner player of the pet
-    public Player player = new Player(new Object()); // Parent class is a stub
+    private final Player player = new Player(new Object()); // Parent class is a stub
     public Pet instance;
 
     @BeforeEach
@@ -24,12 +20,8 @@ class PetTest {
         instance = new Pet(player,"SQUIRTLE", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png")));
     }
 
-    @AfterEach
-    void tearDown() {
-    }
-
     @Test
-    void testAddHealth() throws IOException {
+    void testAddHealth() {
         System.out.println("addHealth()");
         int expected = 100;
         instance.addHealth(500);
@@ -38,7 +30,7 @@ class PetTest {
     }
 
     @Test
-    void useHealth() throws IOException {
+    void useHealth() {
         System.out.println("useHealth()");
         int expected = 80;
         instance.useHealth(20);
@@ -47,7 +39,7 @@ class PetTest {
     }
 
     @Test
-    void addHappiness() throws IOException {
+    void addHappiness() {
         System.out.println("addHappiness()");
         int expected = 100;
         instance.addHappiness(500);
@@ -56,7 +48,7 @@ class PetTest {
     }
 
     @Test
-    void useHappiness() throws IOException {
+    void useHappiness() {
         System.out.println("useHappiness()");
         int expected = 80;
         instance.useHappiness(20);
@@ -65,7 +57,7 @@ class PetTest {
     }
 
     @Test
-    void addFullness() throws IOException {
+    void addFullness() {
         System.out.println("addFullness()");
         int expected = 100;
         instance.addFullness(500);
@@ -74,7 +66,7 @@ class PetTest {
     }
 
     @Test
-    void useFullness() throws IOException {
+    void useFullness() {
         System.out.println("useFullness()");
         int expected = 80;
         instance.useFullness(20);
@@ -83,7 +75,7 @@ class PetTest {
     }
 
     @Test
-    void addSleep() throws IOException {
+    void addSleep() {
         System.out.println("addSleep()");
         int expected = 100;
         instance.addSleep(500);
@@ -92,7 +84,7 @@ class PetTest {
     }
 
     @Test
-    void useSleep() throws IOException {
+    void useSleep() {
         System.out.println("useSleep()");
         int expected = 0;
         instance.useSleep(100);
@@ -106,7 +98,7 @@ class PetTest {
     }
     
     @Test
-    void getHealth() throws IOException {
+    void getHealth() {
         System.out.println("getHealth()");
         int expected = 100;
         int actual = instance.getHealth();
@@ -114,7 +106,7 @@ class PetTest {
     }
 
     @Test
-    void getHappiness() throws IOException {
+    void getHappiness() {
         System.out.println("getHappiness()");
         int expected = 100;
         int actual = instance.getHappiness();
@@ -122,7 +114,7 @@ class PetTest {
     }
 
     @Test
-    void getFullness() throws IOException {
+    void getFullness(){
         System.out.println("getFullness()");
         int expected = 100;
         int actual = instance.getFullness();
@@ -170,10 +162,28 @@ class PetTest {
         instance.useFullness(110);
         instance.useHappiness(110);
 
+        // Test sleeping
         expected = "SLEEPING";
         actual = instance.getState();
         assertEquals(expected, actual);
 
+        // Sleep restored, test hungry
+        instance.addSleep(100);
+        expected = "HUNGRY";
+        actual = instance.getState();
+        assertEquals(expected, actual);
+
+        // Fullness restored, test angry
+        instance.addFullness(1);
+        expected = "ANGRY";
+        actual = instance.getState();
+        assertEquals(expected, actual);
+
+        // Happiness restored, test normal
+        instance.addHappiness(50);
+        expected = "NORMAL";
+        actual = instance.getState();
+        assertEquals(expected, actual);
 
         // Test Dead State
         instance.useHealth(100);
@@ -184,5 +194,24 @@ class PetTest {
 
     @Test
     void getPlayer() {
+        System.out.println("getPlayer()");
+        Player expected = instance.getPlayer();
+        Player actual = player;
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void checkUnder25() {
+        System.out.println("checkUnder25()");
+        boolean expected = false;
+        boolean actual = instance.healthWarn;
+        assertEquals(expected, actual);
+
+        expected = true;
+        instance.useHealth(80);
+        instance.checkUnder25();
+        actual = instance.healthWarn;
+        assertEquals(expected, actual);
+
     }
 }
