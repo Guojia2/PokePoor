@@ -363,11 +363,6 @@ public class SettingsScreen extends BaseScreen {
         currentCard = panelName;
     }
 
-    private void hideSettingPanel(JPanel settingPanel) {
-        settingPanel.setOpaque(false);
-        settingPanel.setVisible(false);
-    }
-
     // Updates the visual focus on the currently selected button.
     private void updateButtonFocus() {
         for (int i = 0; i < buttons.size(); i++) {
