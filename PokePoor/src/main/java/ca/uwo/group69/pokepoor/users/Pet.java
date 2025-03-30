@@ -42,6 +42,13 @@ public class Pet extends Rectangle2D.Double {
 
     private BufferedImage sprite;
 
+    /**
+     * Constructor for Pet creation
+     * @param player owner Player
+     * @param type Pet type (Bulbasaur, Squirtle, Charmander)
+     * @param sprite BufferedImage spirte
+     * @throws IllegalArgumentException exception thrown if pet type is not valid.
+     */
     public Pet(Player player, String type, BufferedImage sprite)
             throws IllegalArgumentException {
         super(375, 275, 50.0, 50.0);
@@ -149,24 +156,33 @@ public class Pet extends Rectangle2D.Double {
     }
 
     /**
-     * Display all Pet statistics.
+     * Get Pet health.
+     * @return Pet health
      */
-    public void displayPetStatistics() {
-
-    }
-
     public int getHealth() {
         return this.health;
     }
 
+    /**
+     * Get Pet happiness.
+     * @return Pet happiness
+     */
     public int getHappiness() {
         return this.happiness;
     }
 
+    /**
+     * Get Pet fullness.
+     * @return Pet fullness
+     */
     public int getFullness() {
         return this.fullness;
     }
 
+    /**
+     * Get Pet sleep.
+     * @return Pet sleep
+     */
     public int getSleep() {
         return this.sleep;
     }
@@ -228,10 +244,18 @@ public class Pet extends Rectangle2D.Double {
         this.checkState();
     }
 
+    /**
+     * Get owner Player of the Pet
+     * @return owner Player
+     */
     public Player getPlayer() {
         return this.player;
     }
 
+    /**
+     * Get BufferedImage Icon of the Pet
+     * @return BufferedImage icon
+     */
     public BufferedImage getSprite() {
         return sprite;
     }
