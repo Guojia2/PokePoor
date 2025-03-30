@@ -1,7 +1,5 @@
 package ca.uwo.group69.pokepoor.utils;
 
-import ca.uwo.group69.pokepoor.data.GameData;
-import ca.uwo.group69.pokepoor.data.SaveData;
 import ca.uwo.group69.pokepoor.data.enums.GameModes;
 import ca.uwo.group69.pokepoor.users.Player;
 
@@ -18,7 +16,7 @@ public class JsonSerializerTest {
 
     @Test
     public void readFromJson() {
-        // Mock the SaveData object
+        // Mock the Parent object
         // Start with the mockup of the player object
         Player player = new Player(null);
 
@@ -33,15 +31,15 @@ public class JsonSerializerTest {
 
         GameData gameData = new GameData("testGame", GameModes.SINGLEPLAYER, 1743018400);
 
-        SaveData saveData = new SaveData(player, gameData);
+        Parent Parent = new Parent(player, gameData);
 
-        // Check if the SaveData object is the same as the one read from the JSON file
-        assertEquals(saveData, JsonSerializer.readFromJson(filePathRead));
+        // Check if the Parent object is the same as the one read from the JSON file
+        assertEquals(Parent, JsonSerializer.readFromJson(filePathRead));
     }
 
     @Test
     public void combinedReadWrite() {
-        // Mock the SaveData object
+        // Mock the Parent object
         // Start with the mockup of the player object
         Player player = new Player(null);
 
@@ -56,18 +54,18 @@ public class JsonSerializerTest {
 
         GameData gameData = new GameData("testGame", GameModes.SINGLEPLAYER, Instant.now().getEpochSecond());
 
-        SaveData saveData = new SaveData(player, gameData);
+        Parent Parent = new Parent(player, gameData);
 
-        // Write the SaveData object to a JSON file
-        JsonSerializer.writeToJson(saveData, filePathWrite);
+        // Write the Parent object to a JSON file
+        JsonSerializer.writeToJson(Parent, filePathWrite);
 
-        // Read the JSON file and check if the SaveData object is the same as the one written to the file
-        assertEquals(saveData, JsonSerializer.readFromJson(filePathWrite));
+        // Read the JSON file and check if the Parent object is the same as the one written to the file
+        assertEquals(Parent, JsonSerializer.readFromJson(filePathWrite));
     }
 
     @Test
     public void writeToJson() {
-        // Mock the SaveData object
+        // Mock the Parent object
         Player player = new Player(null);
 
         try {
@@ -80,19 +78,19 @@ public class JsonSerializerTest {
 
         GameData gameData = new GameData("testGame", GameModes.SINGLEPLAYER, Instant.now().getEpochSecond());
 
-        SaveData saveData = new SaveData(player, gameData);
+        Parent Parent = new Parent(player, gameData);
 
-        // Write the SaveData object to a JSON file
-        JsonSerializer.writeToJson(saveData, filePathWrite);
+        // Write the Parent object to a JSON file
+        JsonSerializer.writeToJson(Parent, filePathWrite);
 
-        // Read the JSON file and check if the SaveData object is the same as the one written to the file
-        SaveData readData = JsonSerializer.readFromJson(filePathWrite);
-        assertEquals(saveData, readData);
+        // Read the JSON file and check if the Parent object is the same as the one written to the file
+        Parent readData = JsonSerializer.readFromJson(filePathWrite);
+        assertEquals(Parent, readData);
     }
 
     @Test
     public void readFromJsonInvalidFile() {
-        SaveData saveData = JsonSerializer.readFromJson("invalid/path/to/file.json");
-        assertNull(saveData);
+        Parent Parent = JsonSerializer.readFromJson("invalid/path/to/file.json");
+        assertNull(Parent);
     }
 }

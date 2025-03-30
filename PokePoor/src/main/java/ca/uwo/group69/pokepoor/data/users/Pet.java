@@ -5,34 +5,22 @@
  * @version 1.0
  * @see "Player class"
  */
-package ca.uwo.group69.pokepoor.users;
+package ca.uwo.group69.pokepoor.data.users;
 
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
+import java.util.Objects;
+
+import ca.uwo.group69.pokepoor.data.enums.pet.State;
+import ca.uwo.group69.pokepoor.data.enums.pet.Type;
 
 public class Pet extends Rectangle2D.Double {
-
-    enum State {
-        NORMAL,
-        SLEEPING,
-        HUNGRY,
-        ANGRY,
-        DEAD
-    }
-
-    enum Type {
-        BULBASAUR,
-        SQUIRTLE,
-        CHARMANDER
-    }
-
     private final Type petType;
     private State petState = State.NORMAL;
     private int health;
     private int happiness;
     private int fullness;
     private int sleep;
-    private final Player player;
     private static final int MAX_STATS = 100;
     public boolean isMoving = true;
     public boolean healthWarn = false;
@@ -40,26 +28,44 @@ public class Pet extends Rectangle2D.Double {
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
 
-    private BufferedImage sprite;
+    private final BufferedImage sprite;
 
     /**
      * Constructor for Pet creation
      * @param player owner Player
-     * @param type Pet type (Bulbasaur, Squirtle, Charmander)
-     * @param sprite BufferedImage spirte
+     * @param petType Pet type (Bulbasaur, Squirtle, Charmander)
      * @throws IllegalArgumentException exception thrown if pet type is not valid.
      */
-    public Pet(Player player, String type, BufferedImage sprite)
+    public Pet(Player player, Type petType)
             throws IllegalArgumentException {
         super(375, 275, 50.0, 50.0);
-        this.sprite = sprite;
 
-        this.player = player;
+        // Throw exception if pet type is not valid
+        if (petType == null) {
+            throw new IllegalArgumentException("Invalid pet type");
+        }
+        this.petType = petType;
+
+        // Load the sprite image based on the pet type
+        // TODO: Load actual images instead of creating empty BufferedImages
+        switch (petType) {
+            case BULBASAUR:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                break;
+            case SQUIRTLE:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                break;
+            case CHARMANDER:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid pet type");
+        }
+
         this.health = MAX_STATS;
         this.happiness = MAX_STATS;
         this.fullness = MAX_STATS;
         this.sleep = MAX_STATS;
-        this.petType = Type.valueOf(type); // may throw IllegalArgumentException if type is not in enum Type
     }
 
     /**
@@ -245,14 +251,6 @@ public class Pet extends Rectangle2D.Double {
     }
 
     /**
-     * Get owner Player of the Pet
-     * @return owner Player
-     */
-    public Player getPlayer() {
-        return this.player;
-    }
-
-    /**
      * Get BufferedImage Icon of the Pet
      * @return BufferedImage icon
      */
@@ -270,5 +268,49 @@ public class Pet extends Rectangle2D.Double {
         happinessWarn = this.happiness < MAX_STATS / 4;
         fullnessWarn = this.fullness < MAX_STATS / 4;
         sleepWarn = this.fullness < MAX_STATS / 4;
+    }
+    @Override
+     public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Pet pet = (Pet) obj;
+        if (this.health != pet.health) {
+            return false;
+        }
+        if (this.happiness != pet.happiness) {
+            return false;
+        }
+        if (this.fullness != pet.fullness) {
+            return false;
+        }
+        if (this.sleep != pet.sleep) {
+            return false;
+        }
+        if (this.isMoving != pet.isMoving) {
+            return false;
+        }
+        if (this.healthWarn != pet.healthWarn) {
+            return false;
+        }
+        if (this.happinessWarn != pet.happinessWarn) {
+            return false;
+        }
+        if (this.fullnessWarn != pet.fullnessWarn) {
+            return false;
+        }
+        if (this.sleepWarn != pet.sleepWarn) {
+            return false;
+        }
+        if (this.petType != pet.petType) {
+            return false;
+        }
+        if (this.petState != pet.petState) {
+            return false;
+        }
+        return Objects.equals(this.sprite, pet.sprite);
     }
 }

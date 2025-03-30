@@ -1,5 +1,6 @@
 package ca.uwo.group69.pokepoor.users;
 
+import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

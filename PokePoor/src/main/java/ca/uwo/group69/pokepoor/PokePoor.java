@@ -10,8 +10,8 @@ package ca.uwo.group69.pokepoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
-import ca.uwo.group69.pokepoor.users.Pet;
-import ca.uwo.group69.pokepoor.users.Player;
+import ca.uwo.group69.pokepoor.data.users.Pet;
+
 
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
@@ -232,4 +232,3 @@ public class PokePoor {
         return pet;
     }
 }
-
