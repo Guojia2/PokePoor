@@ -145,7 +145,7 @@ public class MainMenuScreen extends BaseScreen {
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
         tutorialButton.addActionListener(e -> {
             dispose();
-            game.setScreen(new TutorialScreen(game));
+            game.setScreen(new TutorialScreen(game, this));
         });
         buttons.add(tutorialButton);
 
