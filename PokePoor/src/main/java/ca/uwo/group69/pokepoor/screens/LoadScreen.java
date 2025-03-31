@@ -18,10 +18,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class LoadScreen extends BaseScreen {
-
     // For demonstration, we'll simulate three save slots.
     // In a real application these would be loaded from your save manager.
-    private Player[] players;
     private final GameScreen gameScreen;
     private final ArrayList<JButton> buttons;
     private int selectedButton;
@@ -37,9 +35,6 @@ public class LoadScreen extends BaseScreen {
         this.gameScreen = new GameScreen(game);
         buttons = new ArrayList<>();
         selectedButton = 0;
-
-        // Point the players array to the loaded players
-        players = game.getParent().getPlayers();
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -83,13 +78,13 @@ public class LoadScreen extends BaseScreen {
         slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slotIndex + 1)));
 
         // Display save information or an "Empty Slot" message
-        if (players[slotIndex] == null) {
+        if (game.getParent().getPlayers()[slotIndex] == null) {
             JLabel emptyLabel = new JLabel("Empty Slot");
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(emptyLabel);
         } else {
             // For demonstration, we use GameData's toString. Adjust to show desired info.
-            JLabel infoLabel = new JLabel(players[slotIndex].toString());
+            JLabel infoLabel = new JLabel(game.getParent().getPlayers()[slotIndex].toString());
             infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(infoLabel);
         }
@@ -103,9 +98,9 @@ public class LoadScreen extends BaseScreen {
         loadButton.setFocusable(false);
         loadButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         loadButton.addActionListener(e -> {
-            if (players[slotIndex] != null) {
+            if (game.getParent().getPlayers()[slotIndex] != null) {
                 System.out.println("Loading save slot " + (slotIndex + 1));
-                game.setCurrentlySelectedPlayer(players[slotIndex]);
+                game.setCurrentlySelectedPlayer(game.getParent().getPlayers()[slotIndex]);
                 dispose();
                 game.setScreen(new GameScreen(game)); // TODO add save logic
                 try {

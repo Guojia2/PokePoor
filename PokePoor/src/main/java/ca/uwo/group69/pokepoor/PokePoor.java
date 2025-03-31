@@ -69,6 +69,13 @@ public class PokePoor {
      * Constructor for the game
      */
     public PokePoor() {
+        // Point the parent to the player object
+        parent = JsonSerializer.readFromJson(saveFileLocation);
+
+        if (parent == null) {
+            parent = new Parent("verysecure");
+        }
+
         frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 600);
@@ -84,16 +91,6 @@ public class PokePoor {
 
         frame.addKeyListener(inputManager);
         frame.setFocusable(true);
-
-        // Point the parent to the player object
-        parent = JsonSerializer.readFromJson(saveFileLocation);
-
-        // If the deserialization returns null, make a new parent object!
-        // TODO: Actually make this password not hardcoded
-        if (parent == null) {
-            parent = new Parent("verysecurepassword");
-        }
-
     }
 
     // TODO Likely we will want to move thread and other management style methods to a separate game manager class

@@ -3,7 +3,7 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-import ca.uwo.group69.pokepoor.users.Pet;
+import ca.uwo.group69.pokepoor.data.users.Pet;
 
 import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
@@ -52,7 +52,7 @@ public class GameScreen extends BaseScreen {
 
         JButton playButton = new JButton("Play");
         playButton.addActionListener(e -> {
-            game.getCurrentlySelectedPlayer().getPet().addHappiness(30);
+            game.getCurrentPet().addHappiness(30);
             playButton.setEnabled(false); // disable button
             playButton.setToolTipText("Must wait 30 seconds between play sessions");
 
@@ -71,7 +71,7 @@ public class GameScreen extends BaseScreen {
 
         JButton feedButton = new JButton("Feed");
         feedButton.addActionListener(e -> {
-            game.getPet().addFullness(100 - game.getPet().getFullness());
+            game.getCurrentPet().addFullness(100 - game.getCurrentPet().getFullness());
             feedButton.setEnabled(false); // disable button
             feedButton.setToolTipText("Must wait 3 minutes between feeding sessions");
             Thread thread = new Thread(() -> {
@@ -89,7 +89,7 @@ public class GameScreen extends BaseScreen {
 
         JButton exerciseButton = new JButton("Exercise");
         exerciseButton.addActionListener(e -> {
-            game.getCurrentlySelectedPlayer().getPet().addHealth(10);
+            game.getCurrentPet().addHealth(10);
             game.getCurrentPet().useFullness(5);
             game.getCurrentPet().useSleep(5);
             exerciseButton.setEnabled(false); // disable button
@@ -173,7 +173,7 @@ public class GameScreen extends BaseScreen {
         }
 
         game.getCurrentPet().x = 375 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
-        //game.getPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
+        //game.getCurrentPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
         bgRect.x = 370 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
         bgRect.y = 270 - 10 * (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
 
@@ -198,7 +198,7 @@ public class GameScreen extends BaseScreen {
         // Set the drawing color for the rectangle
         g2.setColor(Color.decode("#a9a9a9"));
         // Draw the rectangle at the new position (with width 50 and height 50)
-        //g2.fill(game.getPet());
+        //g2.fill(game.getCurrentPet());
 
         g2.drawImage(game.getCurrentPet().getSprite(), (int) (game.getCurrentPet().x - game.getCurrentPet().width / 2), (int) (game.getCurrentPet().y - game.getCurrentPet().height), null);
 
@@ -216,7 +216,7 @@ public class GameScreen extends BaseScreen {
         g2.setFont(littleFont);
 
         g2.setColor(Color.RED);
-        g2.fillRect(10, 10, (int) ((game.getCurrentPet().getHealth() / (float) game.getCurrentPet().MAX_STATS) * barWidth), barHeight);
+        g2.fillRect(10, 10, (int) ((game.getCurrentPet().getHealth() / (float) game.getCurrentPet().max_health) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 10, barWidth, barHeight);
         g2.drawString("Health", 2 * 10, 3 * 10 + 2);
@@ -225,7 +225,7 @@ public class GameScreen extends BaseScreen {
 
         // Draw happiness bar
         g2.setColor(Color.ORANGE);
-        g2.fillRect(10, (barHeight + 10) + 10, (int) ((game.getCurrentPet().getHappiness() / (float) game.getCurrentPet().MAX_STATS) * barWidth), barHeight);
+        g2.fillRect(10, (barHeight + 10) + 10, (int) ((game.getCurrentPet().getHappiness() / (float) game.getCurrentPet().max_happiness) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
         g2.drawRect(10, (barHeight + 10) + 10, barWidth, barHeight);
         g2.drawString("Happiness", 2 * 10, 7 * 10 + 2);
@@ -233,7 +233,7 @@ public class GameScreen extends BaseScreen {
 
         // Draw hunger bar
         g2.setColor(Color.GREEN);
-        g2.fillRect(10, 2 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getFullness() / (float) game.getCurrentPet().MAX_STATS) * barWidth), barHeight);
+        g2.fillRect(10, 2 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getFullness() / (float) game.getCurrentPet().max_fullness) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 2 * (barHeight + 10) + 10, barWidth, barHeight);
         g2.drawString("Hunger", 2 * 10, 11 * 10 + 2);
@@ -241,7 +241,7 @@ public class GameScreen extends BaseScreen {
 
         // Draw sleep bar
         g2.setColor(Color.BLUE);
-        g2.fillRect(10, 3 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getSleep() / (float) game.getCurrentPet().MAX_STATS) * barWidth), barHeight);
+        g2.fillRect(10, 3 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getSleep() / (float) game.getCurrentPet().max_sleep) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
         g2.drawString("Sleep", 2*10, 15*10+2);

@@ -114,6 +114,8 @@ public class MainMenuScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
 
+
+
         JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
         newButton.addActionListener(e -> {
             dispose();
@@ -126,7 +128,17 @@ public class MainMenuScreen extends BaseScreen {
 
         buttons.add(newButton);
 
+        // If the player list is empty or null, grey out the load game button (disable the JButton)
         JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+
+        if (game.getParent().getPlayers() == null || game.getParent().getPlayers().length == 0) {
+            loadButton.setEnabled(false);
+            loadButton.setForeground(Color.GRAY);
+        } else {
+            loadButton.setEnabled(true);
+            loadButton.setForeground(Color.BLACK);
+        }
+
         loadButton.addActionListener(e -> {
             dispose();
             game.setScreen(new LoadScreen(game));
