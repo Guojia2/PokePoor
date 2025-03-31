@@ -342,7 +342,7 @@ public class SettingsScreen extends BaseScreen {
         String[] names = {
                 "Michael Quick",
                 "Josh Muszka",
-                "Mihn Nguyen",
+                "Minh Nguyen",
                 "Eunsung Kim",
                 "Guojia La"
         };
