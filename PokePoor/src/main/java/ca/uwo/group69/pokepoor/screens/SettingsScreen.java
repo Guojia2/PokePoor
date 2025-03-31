@@ -37,7 +37,7 @@ public class SettingsScreen extends BaseScreen {
     public SettingsScreen(PokePoor game, MainMenuScreen menuScreen) {
         super(game);
         this.menuScreen = menuScreen;
-        cardPanel = new JPanel(new CardLayout());
+        cardPanel  = new JPanel(new CardLayout());
 
         // Initialize the button lists and indices
         mainButtons = new ArrayList<>();
