@@ -179,7 +179,9 @@ public class SettingsScreen extends BaseScreen {
         SpinnerNumberModel widthModel = new SpinnerNumberModel(currentWidth, 100, 5000, 1);
         SpinnerNumberModel heightModel = new SpinnerNumberModel(currentHeight, 100, 5000, 1);
         JSpinner widthSpinner = new JSpinner(widthModel);
+        widthSpinner.setFocusable(false);
         JSpinner heightSpinner = new JSpinner(heightModel);
+        heightSpinner.setFocusable(false);
         dimensionPanel.add(new JLabel("Width:"));
         dimensionPanel.add(widthSpinner);
         dimensionPanel.add(new JLabel("Height:"));
@@ -197,6 +199,7 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
 
         JButton applyButton = UIFactory.createButton("Apply", buttonSize, buttonSize);
+        applyButton.setFocusable(false);
         applyButton.addActionListener(e -> {
             int w = (Integer) widthSpinner.getValue();
             int h = (Integer) heightSpinner.getValue();
@@ -209,6 +212,7 @@ public class SettingsScreen extends BaseScreen {
         buttonsPanel.add(Box.createHorizontalStrut(20));
 
         JButton cancelButton = UIFactory.createButton("Cancel", buttonSize, buttonSize);
+        cancelButton.setFocusable(false);
         cancelButton.addActionListener(e -> {
             int currentW = game.getFrame().getWidth();
             int currentH = game.getFrame().getHeight();
@@ -228,6 +232,7 @@ public class SettingsScreen extends BaseScreen {
             showSettingPanel("main");
         });
         panel.add(returnButton, BorderLayout.PAGE_END);
+        returnButton.setFocusable(false);
         displayButtons.add(returnButton);
 
         return panel;
@@ -257,6 +262,7 @@ public class SettingsScreen extends BaseScreen {
         JCheckBox enableAudioCheckBox = new JCheckBox("Enable Audio");
         enableAudioCheckBox.setSelected(game.isAudioEnabled());
         enableAudioCheckBox.setAlignmentX(Component.CENTER_ALIGNMENT);
+        enableAudioCheckBox.setFocusable(false);
         audioSettingsPanel.add(enableAudioCheckBox);
         audioSettingsPanel.add(Box.createVerticalStrut(20));
         JLabel volumeLabel = new JLabel("Volume", SwingConstants.CENTER);
@@ -268,6 +274,7 @@ public class SettingsScreen extends BaseScreen {
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(true);
         volumeSlider.setAlignmentX(Component.CENTER_ALIGNMENT);
+        volumeLabel.setFocusable(false);
         audioSettingsPanel.add(volumeSlider);
         audioSettingsPanel.setPreferredSize(new Dimension(300, 128));
         audioSettingsPanel.setMaximumSize(new Dimension(300, 128));
@@ -289,6 +296,7 @@ public class SettingsScreen extends BaseScreen {
             System.out.println("Audio settings applied: Enabled=" + enabled + ", Volume=" + volume);
         });
         buttonsPanel.add(applyAudioButton);
+        applyAudioButton.setFocusable(false);
         audioButtons.add(applyAudioButton);
 
         buttonsPanel.add(Box.createVerticalStrut(20));
@@ -300,6 +308,7 @@ public class SettingsScreen extends BaseScreen {
             System.out.println("Audio settings cancelled. Reverted.");
         });
         buttonsPanel.add(cancelAudioButton);
+        cancelAudioButton.setFocusable(false);
         audioButtons.add(cancelAudioButton);
 
         centerPanel.add(buttonsPanel);
@@ -346,6 +355,7 @@ public class SettingsScreen extends BaseScreen {
             showSettingPanel("main");
         });
         panel.add(returnCreditsButton, BorderLayout.PAGE_END);
+        returnCreditsButton.setFocusable(false);
         creditsButtons.add(returnCreditsButton);
         return panel;
     }
@@ -377,6 +387,7 @@ public class SettingsScreen extends BaseScreen {
         returnSavesButton.addActionListener(e -> {
             showSettingPanel("main");
         });
+        returnSavesButton.setFocusable(false);
         JPanel bottomPanel = new JPanel();
         bottomPanel.add(returnSavesButton);
         panel.add(bottomPanel, BorderLayout.PAGE_END);
@@ -403,9 +414,9 @@ public class SettingsScreen extends BaseScreen {
         slotPanel.add(Box.createVerticalStrut(10));
         Dimension buttonSize = new Dimension(120, 32);
         JButton deleteButton = UIFactory.createButton("Delete", buttonSize, buttonSize);
+        deleteButton.setFocusable(false);
         deleteButton.addActionListener(e -> {
-            int confirmed = JOptionPane.showConfirmDialog(null,
-                    "Are you sure you want to delete this save?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
+            int confirmed = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete this save?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
             if (confirmed == JOptionPane.YES_OPTION) {
                 saves[slot] = null;
                 slotPanel.removeAll();
@@ -415,6 +426,7 @@ public class SettingsScreen extends BaseScreen {
                 slotPanel.add(emptyLabel);
                 slotPanel.add(Box.createVerticalStrut(10));
                 slotPanel.add(deleteButton);
+                deleteButton.setFocusable(false);
                 slotPanel.revalidate();
                 slotPanel.repaint();
                 System.out.println("Save slot " + (slot + 1) + " deleted.");
