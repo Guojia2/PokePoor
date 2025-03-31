@@ -451,7 +451,7 @@ public class SettingsScreen extends BaseScreen {
 
     @Override
     public void update(double delta) {
-
+    
     }
 
     // Methods to update visual focus (simulate rollover) for each panel.
