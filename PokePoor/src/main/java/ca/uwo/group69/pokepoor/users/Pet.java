@@ -34,6 +34,7 @@ public class Pet extends Rectangle2D.Double {
     private int sleep;
     private final Player player;
     private static final int MAX_STATS = 100;
+    private String name;
     public boolean isMoving = true;
     public boolean healthWarn = false;
     public boolean happinessWarn = false;
@@ -261,6 +262,14 @@ public class Pet extends Rectangle2D.Double {
     }
 
     /**
+     * Update the sprite icon of the pet
+     * Used in pet selection menu
+     */
+    public void setSprite(BufferedImage sprite) {
+        this.sprite = sprite;
+    }
+
+    /**
      * Check whether any statistics dropped under 25% of maximum.
      * If one already warned, set warn for each statistics to true
      *
@@ -270,5 +279,21 @@ public class Pet extends Rectangle2D.Double {
         happinessWarn = this.happiness < MAX_STATS / 4;
         fullnessWarn = this.fullness < MAX_STATS / 4;
         sleepWarn = this.fullness < MAX_STATS / 4;
+    }
+
+    /**
+     * Get the name of the pet
+     * @return
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Set the name of the pet
+     * @param name
+     */
+    public void setName(String name) {
+        this.name = name;
     }
 }
