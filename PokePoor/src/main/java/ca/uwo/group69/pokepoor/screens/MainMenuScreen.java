@@ -118,7 +118,7 @@ public class MainMenuScreen extends BaseScreen {
         newButton.addActionListener(e -> {
             dispose();
             try {
-                game.setScreen(new NewScreen(game));
+                game.setScreen(new NewScreen(game, this));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
