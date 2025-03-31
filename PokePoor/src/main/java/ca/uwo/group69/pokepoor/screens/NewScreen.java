@@ -10,15 +10,19 @@ import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
 public class NewScreen extends BaseScreen {
     private static final int CHARIZARD = 0;
+    private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
     private final ArrayList<JButton> buttons;
     private int selectedButton;
     private ImageIcon spritePreview;
@@ -34,7 +38,7 @@ public class NewScreen extends BaseScreen {
         buttons = new ArrayList<>();
         selectedButton = 0;
         // Load your image (make sure the path is correct)
-        spritePreview = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png");
+        spritePreview = new ImageIcon(FILEPATH+"charizard.png");
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -75,6 +79,11 @@ public class NewScreen extends BaseScreen {
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
             System.out.println("charizard");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
         buttons.add(charButton);
 
@@ -82,6 +91,13 @@ public class NewScreen extends BaseScreen {
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
             System.out.println("hatsume miku");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"hatsune.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+
+
         });
         buttons.add(mikuButton);
 
@@ -89,6 +105,11 @@ public class NewScreen extends BaseScreen {
         cerbButton.setFocusable(false);
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"cerebrus.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
         buttons.add(cerbButton);
 
@@ -96,6 +117,11 @@ public class NewScreen extends BaseScreen {
         squirrelButton.setFocusable(false);
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"alvin.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
         buttons.add(squirrelButton);
 
@@ -103,6 +129,11 @@ public class NewScreen extends BaseScreen {
         pantsButton.setFocusable(false);
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"pants.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
         buttons.add(pantsButton);
 
@@ -110,6 +141,11 @@ public class NewScreen extends BaseScreen {
         walletButton.setFocusable(false);
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"wallet.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
         buttons.add(walletButton);
 
