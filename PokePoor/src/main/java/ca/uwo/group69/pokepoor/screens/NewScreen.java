@@ -94,6 +94,7 @@ public class NewScreen extends BaseScreen {
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
             System.out.println("charizard");
+            game.setCurrentPet(Type.CHARIZARD);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
             } catch (IOException ex) {
@@ -106,6 +107,7 @@ public class NewScreen extends BaseScreen {
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
             System.out.println("hatsune miku");
+            game.setCurrentPet(Type.MIKU);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
             } catch (IOException ex) {
@@ -120,6 +122,7 @@ public class NewScreen extends BaseScreen {
         cerbButton.setFocusable(false);
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
+            game.setCurrentPet(Type.CERBERUS);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
             } catch (IOException ex) {
@@ -132,6 +135,7 @@ public class NewScreen extends BaseScreen {
         squirrelButton.setFocusable(false);
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
+            game.setCurrentPet(Type.SQUIRREL);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
             } catch (IOException ex) {
@@ -144,6 +148,7 @@ public class NewScreen extends BaseScreen {
         pantsButton.setFocusable(false);
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
+            game.setCurrentPet(Type.FANCY);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
             } catch (IOException ex) {
@@ -156,6 +161,7 @@ public class NewScreen extends BaseScreen {
         walletButton.setFocusable(false);
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
+            game.setCurrentPet(Type.WALLET);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
             } catch (IOException ex) {

@@ -115,8 +115,24 @@ public class MainMenuScreen extends BaseScreen {
         int gap = 20;
 
 
-
+        // If the player list is all valid players, grey out the new game button (disable the JButton)
         JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
+
+        // By default, the button is disabled for new game.
+        newButton.setEnabled(false);
+        newButton.setForeground(Color.GRAY);
+
+        // Check if there are any players inside the player list. If there are, enable the button
+        if (game.getParent().getPlayers() != null) {
+            for (int i = 0; i < game.getParent().getPlayers().length; i++) {
+                if (game.getParent().getPlayers()[i] == null) {
+                    newButton.setEnabled(true);
+                    newButton.setForeground(Color.BLACK);
+                    break;
+                }
+            }
+        }
+
         newButton.addActionListener(e -> {
             dispose();
             try {
@@ -131,12 +147,19 @@ public class MainMenuScreen extends BaseScreen {
         // If the player list is empty or null, grey out the load game button (disable the JButton)
         JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
 
-        if (game.getParent().getPlayers() == null || game.getParent().getPlayers().length == 0) {
-            loadButton.setEnabled(false);
-            loadButton.setForeground(Color.GRAY);
-        } else {
-            loadButton.setEnabled(true);
-            loadButton.setForeground(Color.BLACK);
+        // By default, the button is disabled for load game.
+        loadButton.setEnabled(false);
+        loadButton.setForeground(Color.GRAY);
+
+        // Check if there are any players inside the player list. If there are, enable the button
+        if (game.getParent().getPlayers() != null) {
+            for (int i = 0; i < game.getParent().getPlayers().length; i++) {
+                if (game.getParent().getPlayers()[i] != null) {
+                    loadButton.setEnabled(true);
+                    loadButton.setForeground(Color.BLACK);
+                    break;
+                }
+            }
         }
 
         loadButton.addActionListener(e -> {

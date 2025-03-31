@@ -341,6 +341,7 @@ public class PokePoor {
      */
     public void setCurrentlySelectedPlayer(Player playerRef) {
         this.currentlySelectedPlayer = playerRef;
+        this.currentPet = playerRef.getPet();
     }
 
     /**
@@ -356,5 +357,6 @@ public class PokePoor {
      */
     public void setCurrentPet(Type petType) {
         currentlySelectedPlayer.addPet(petType);
+        currentPet = currentlySelectedPlayer.getPet();
     }
 }
