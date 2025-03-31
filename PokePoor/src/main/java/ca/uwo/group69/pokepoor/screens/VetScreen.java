@@ -65,7 +65,7 @@ public class VetScreen extends BaseScreen {
         JPanel topPanel = new JPanel(new BorderLayout());
 
         // For now, a dummy score.
-        JLabel scoreLabel = new JLabel("Score: 12301");
+        JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
         scoreLabel.setFont(new Font("Arial", Font.PLAIN, 18));
         topPanel.add(scoreLabel, BorderLayout.LINE_START);
 
