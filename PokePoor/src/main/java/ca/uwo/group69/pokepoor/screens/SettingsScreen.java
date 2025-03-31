@@ -36,7 +36,7 @@ public class SettingsScreen extends BaseScreen {
 
     @Override
     public void update(double delta) {
-
+    
     }
 
     /**
