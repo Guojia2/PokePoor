@@ -28,7 +28,7 @@ public class GiftItem extends InventoryItem {
         }
     }
 
-    public int getHealthBonus() {
+    public int getHappinessBonus() {
         return happinessBonus;
     }
 

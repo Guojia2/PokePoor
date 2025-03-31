@@ -21,7 +21,15 @@ public class Pet extends Rectangle2D.Double {
     private int happiness;
     private int fullness;
     private int sleep;
-    private static final int MAX_STATS = 100;
+
+    private static final int LOW_STATS = 80;
+    private static final int MID_STATS = 100;
+    private static final int HIGH_STATS = 120;
+    private static int max_health;
+    private static int max_happiness;
+    private static int max_fullness;
+    private static int max_sleep;
+
     public boolean isMoving = true;
     public boolean healthWarn = false;
     public boolean happinessWarn = false;
@@ -51,21 +59,34 @@ public class Pet extends Rectangle2D.Double {
         switch (petType) {
             case BULBASAUR:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = LOW_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = HIGH_STATS;
+                this.sleep = MID_STATS;
                 break;
             case SQUIRTLE:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = MID_STATS;
+                this.happiness = HIGH_STATS;
+                this.fullness = LOW_STATS;
+                this.sleep = MID_STATS;
                 break;
             case CHARMANDER:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = HIGH_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = HIGH_STATS;
+                this.sleep = LOW_STATS;
                 break;
             default:
                 throw new IllegalArgumentException("Invalid pet type");
-        }
 
-        this.health = MAX_STATS;
-        this.happiness = MAX_STATS;
-        this.fullness = MAX_STATS;
-        this.sleep = MAX_STATS;
+        }
+        max_health = this.health;
+        max_happiness = this.happiness;
+        max_fullness = this.fullness;
+        max_sleep = this.sleep;
+
     }
 
     /**
@@ -75,8 +96,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addHealth(int health) {
         this.health += health;
-        if (this.health > MAX_STATS) {
-            this.health = MAX_STATS;
+        if (this.health > max_health) {
+            this.health = max_health;
         }
         this.checkRestoreNormal();
     }
@@ -98,8 +119,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addHappiness(int happiness) {
         this.happiness += happiness;
-        if (this.happiness > MAX_STATS) {
-            this.happiness = MAX_STATS;
+        if (this.happiness > max_happiness) {
+            this.happiness = max_happiness;
         }
         this.checkRestoreNormal();
 
@@ -122,8 +143,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addFullness(int fullness) {
         this.fullness += fullness;
-        if (this.fullness > MAX_STATS) {
-            this.fullness = MAX_STATS;
+        if (this.fullness > max_fullness) {
+            this.fullness = max_fullness;
         }
         this.checkRestoreNormal();
     }
@@ -145,8 +166,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addSleep(int sleep) {
         this.sleep += sleep;
-        if (this.sleep > MAX_STATS) {
-            this.sleep = MAX_STATS;
+        if (this.sleep > max_sleep) {
+            this.sleep = max_sleep;
         }
         this.checkRestoreNormal();
     }
@@ -264,10 +285,10 @@ public class Pet extends Rectangle2D.Double {
      *
      */
     public void checkUnder25() {
-        healthWarn = this.health < MAX_STATS / 4;
-        happinessWarn = this.happiness < MAX_STATS / 4;
-        fullnessWarn = this.fullness < MAX_STATS / 4;
-        sleepWarn = this.fullness < MAX_STATS / 4;
+        healthWarn = this.health < max_health / 4;
+        happinessWarn = this.happiness < max_happiness / 4;
+        fullnessWarn = this.fullness < max_fullness / 4;
+        sleepWarn = this.fullness < max_sleep / 4;
     }
     @Override
      public boolean equals(Object obj) {

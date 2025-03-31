@@ -27,7 +27,7 @@ public class FoodItem extends InventoryItem {
         }
     }
 
-    public int getHungerPoints() {
+    public int getFullnessBonus() {
         return fullnessBonus;
     }
 
