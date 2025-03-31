@@ -52,7 +52,7 @@ public class GameScreen extends BaseScreen {
         JButton vetButton = new JButton("Go to vet");
         vetButton.addActionListener(e -> {
             dispose();
-//            game.setScreen();
+            game.setScreen(new VetScreen(game, this));
         });
         buttonPanel.add(scoreLabel);
         buttonPanel.add(playButton);

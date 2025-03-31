@@ -14,6 +14,7 @@ import java.util.ArrayList;
 public class VetScreen extends BaseScreen {
     private final ArrayList<JButton> buttons;
     private int selectedButton;
+    private GameScreen screen;
 
     // Use ImageIcons (will be scaled)
     private final ImageIcon doctorIcon;
@@ -24,9 +25,10 @@ public class VetScreen extends BaseScreen {
      *
      * @param game the main game object
      */
-    public VetScreen(PokePoor game) {
+    public VetScreen(PokePoor game, GameScreen screen) {
         super(game);
 
+        this.screen = screen;
         buttons = new ArrayList<>();
         selectedButton = 0;
 
@@ -117,6 +119,10 @@ public class VetScreen extends BaseScreen {
 
         JButton returnButton = UIFactory.createButton("Return", buttonDimension, maxDimension);
         returnButton.setFocusable(false);
+        returnButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(screen);
+        });
         buttons.add(returnButton);
 
         leftSide.add(UIFactory.createButtonPanel(buttons, 20));
