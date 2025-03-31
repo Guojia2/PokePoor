@@ -52,11 +52,12 @@ public class GameScreen extends BaseScreen {
             game.getPet().addHappiness(30);
             playButton.setEnabled(false); // disable button
             playButton.setToolTipText("Must wait 30 seconds between play sessions");
-            game.getPet().lastPlayed = System.currentTimeMillis();
 
             Thread thread = new Thread(() ->{
 
-                while (System.currentTimeMillis() - game.getPet().lastPlayed < 30000) {}
+                long start = System.currentTimeMillis();
+
+                while (System.currentTimeMillis() - start < 3000) {}
                 playButton.setEnabled(true); // re-enable button
                 playButton.setToolTipText(null); // remove tool tip
 
@@ -72,6 +73,20 @@ public class GameScreen extends BaseScreen {
         vetButton.addActionListener(e -> {
             dispose();
             game.setScreen(new VetScreen(game, this));
+
+            vetButton.setEnabled(false); // disable button
+            vetButton.setToolTipText("Must wait 10 minutes between vet visits");
+
+            Thread thread = new Thread(() ->{
+
+                long start = System.currentTimeMillis();
+
+                while (System.currentTimeMillis() - start < 10*60000) {}
+                vetButton.setEnabled(true); // re-enable button
+                vetButton.setToolTipText(null); // remove tool tip
+
+            });
+            thread.start();
         });
 
         buttonPanel.add(scoreLabel);
@@ -140,8 +155,8 @@ public class GameScreen extends BaseScreen {
 
         // Draw pet's name
         g2.drawString(game.getPet().getName(),
-                    this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
-                      font.getSize()+5);
+                this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
+                font.getSize()+5);
 
         // Draw health bar
         int barWidth = 300;
