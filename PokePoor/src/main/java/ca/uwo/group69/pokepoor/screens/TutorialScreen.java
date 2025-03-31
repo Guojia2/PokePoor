@@ -19,7 +19,7 @@ public class TutorialScreen extends BaseScreen{
             "Spend time playing with your Pokémon to boost their happiness and loyalty. You can also increase their happiness by giving them gifts! " +
             "Don't forget to feed your pets with food" +
             "If you pet gets too hungry for too long, they may perish and become DEAD." +
-            "Parents can use Parental Controls to limit playtime, view playtime statistics, and revive dead pets.";
+            "Parents can go to Setting and select Parental Controls to limit playtime, view playtime statistics, and revive dead pets.";
 
     public TutorialScreen(PokePoor game) {
         super(game);
