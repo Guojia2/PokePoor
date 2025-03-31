@@ -8,19 +8,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class TutorialScreen extends BaseScreen{
-    /**
-     * Creates a new base screen
-     *
-     * @param game a game object
-     */
-    private String TutorialText = "Welcome to Pokémon for Poors, or PokéPoor for short! Before starting your journey, choose a save slot so you can keep track of multiple adventures. " +
-            "You can create, load, and delete save files at any time. " +
-            "If your pet gets sick or injured, take them to the vet for healing. " +
-            "Spend time playing with your Pokémon to boost their happiness and loyalty. You can also increase their happiness by giving them gifts! " +
-            "Don't forget to feed your pets with food. " +
-            "If you pet gets too hungry for too long, they may perish and become DEAD. " +
-            "Parents can go to Setting and select Parental Controls to limit playtime, view playtime statistics, and revive dead pets.";
-
     public TutorialScreen(PokePoor game, MainMenuScreen menuScreen ) {
         super(game);
         setLayout(new BorderLayout()); // Ensure layout is set
@@ -64,23 +51,30 @@ public class TutorialScreen extends BaseScreen{
         return titlePanel;
     }
     private JPanel createTextPanel() {
-        JTextArea textArea = new JTextArea(TutorialText);
-        textArea.setWrapStyleWord(true);
-        textArea.setLineWrap(true);
-        textArea.setEditable(false); // Make sure the user can't edit the text
-        textArea.setOpaque(false); // Makes it blend with the background
 
-        JScrollPane scrollPane = new JScrollPane(textArea);
+        String tutorialText = "<html><div style='text-align: center; width: 400px;'>" +
+                "Welcome to Pokémon for Poors, or PokéPoor for short!<br>" +
+                "Before starting your journey, choose a save slot so you can keep track of multiple adventures.<br>" +
+                "You can create, load, and delete save files at any time.<br>" +
+                "If your pet gets sick or injured, take them to the vet for healing.<br>" +
+                "Spend time playing with your Pokémon to boost their happiness and loyalty.<br>" +
+                "You can also increase their happiness by giving them gifts!<br>" +
+                "Don't forget to feed your pets with food.<br>" +
+                "If your pet gets too hungry for too long, they may perish and become DEAD.<br>" +
+                "Parents can go to Settings and select Parental Controls to limit playtime, view playtime statistics, and revive dead pets." +
+                "</div></html>";
+
+        JLabel textLabel = new JLabel(tutorialText, SwingConstants.CENTER);
+        textLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JScrollPane scrollPane = new JScrollPane(textLabel);
         scrollPane.setPreferredSize(new Dimension(400, 200));
 
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(scrollPane, BorderLayout.CENTER);
-
         return panel;
     }
-
-
-    /**
+    /*
      * Method to allow the screen to be displayed
      */
 
