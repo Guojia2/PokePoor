@@ -6,10 +6,10 @@ You can do various activities with the pet: feeding, playing, exercise, sleep, g
 Keep your eye on the pet statistics and inventory to keep your pet alive!
 
 ## Building the software
-No third-party libraries are required other than default libraries included in jdk 23.
-1. Install jdk 23 or above.
+No third-party libraries are required other than default libraries included in JDK 23.
+1. Install JDK 23 or above.
 2. Have a Java IDE ready to run the software (IntelliJ recommended)
-3. Select Java version in the IDE (jdk 23 or above).
+3. Select Java version in the IDE (JDK 23 or above).
 4. Configure and open the PokePoor folder inside group69,  parent java project directory, from the .zip file based on your IDE.
 5. Use Gradle to open the Java project
 
