@@ -3,6 +3,7 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
+import ca.uwo.group69.pokepoor.users.Pet;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -67,9 +68,19 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.black);
         g2.setFont(font);
 
+        // Draw pet's name
         g2.drawString(game.getPet().getName(),
                     this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
                       font.getSize()+5);
+
+        // Draw health bar
+        int barWidth = 300;
+        int barHeight = 30;
+
+        g2.setColor(Color.RED);
+        g2.fillRect(10, 10, (int)game.getPet().getHealth()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 10, barWidth, barHeight);
     }
 
     @Override
