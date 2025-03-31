@@ -1,25 +1,34 @@
+/**
+ * @author Michael Quick
+ * @version V1.0
+ * The main menu of the game
+ */
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-import ca.uwo.group69.pokepoor.io.GameKeyListener;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
     private final JPanel buttonPanel;
     private final ArrayList<JButton> buttons;
     private int selectedButton = 0;
 
+    /**
+     * Creates a new main menu screen
+     *
+     * @param game the main class object of the game
+     */
     public MainMenuScreen(PokePoor game) {
         super(game);
+
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -43,7 +52,7 @@ public class MainMenuScreen extends BaseScreen {
         leftImagePanel.add(Box.createVerticalGlue());
 
         ImageIcon sprite2 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/bulbasaur.png");
-        JLabel bottomLeftFiller = new JLabel(new ImageIcon(sprite2.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)));
+        JLabel bottomLeftFiller = new JLabel(new ImageIcon(sprite2.getImage().getScaledInstance(120, 120, java.awt.Image.SCALE_SMOOTH)));
         bottomLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(bottomLeftFiller);
         leftImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
@@ -54,7 +63,7 @@ public class MainMenuScreen extends BaseScreen {
         rightImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         ImageIcon sprite3 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png");
-        JLabel rightFiller = new JLabel(new ImageIcon(sprite3.getImage().getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH)), SwingConstants.CENTER);
+        JLabel rightFiller = new JLabel(new ImageIcon(sprite3.getImage().getScaledInstance(120, 120, java.awt.Image.SCALE_SMOOTH)), SwingConstants.CENTER);
         rightImagePanel.add(rightFiller, BorderLayout.CENTER);
         rightImagePanel.setPreferredSize(new Dimension(100, buttonPanel.getPreferredSize().height));
         add(rightImagePanel, BorderLayout.LINE_END);
@@ -89,7 +98,7 @@ public class MainMenuScreen extends BaseScreen {
         title.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
         textPanel.add(title);
 
-        JLabel authors = new JLabel("Michael Quick, Mihn Nguyen, Eunsung Kim, Guojia La, Joshua Muszka");
+        JLabel authors = new JLabel("Michael Quick, Minh Nguyen, Eunsung Kim, Guojia La, Joshua Muszka");
         authors.setHorizontalAlignment(SwingConstants.CENTER);
         authors.setAlignmentX(Component.CENTER_ALIGNMENT);
         authors.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
@@ -105,22 +114,21 @@ public class MainMenuScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
 
-        JButton continueButton = UIFactory.createButton("Continue", buttonDimension, maxDimension);
-        continueButton.addActionListener(e -> {
+        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
+        newButton.addActionListener(e -> {
             dispose();
-            game.setScreen(new GameScreen(game));
-            try {
-                game.startGameMusic(); // To change background music upon starting game
-            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
-                System.err.println("Error starting game music! " + ex.getMessage());
-            }
+            game.setScreen(new NewScreen(game));
         });
 
-        buttons.add(continueButton);
-
-        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
-
         buttons.add(newButton);
+
+        JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+        loadButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new LoadScreen(game));
+        });
+
+        buttons.add(loadButton);
 
         JButton settingsButton = UIFactory.createButton("Settings", buttonDimension, maxDimension);
         settingsButton.addActionListener(e -> {
@@ -129,13 +137,18 @@ public class MainMenuScreen extends BaseScreen {
 
         buttons.add(settingsButton);
 
-        JButton parentButton = UIFactory.createButton("Parental Controls", buttonDimension, maxDimension);
-
-        buttons.add(parentButton);
 
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
 
         buttons.add(tutorialButton);
+
+        JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);
+        exitButton.addActionListener(e -> {
+            dispose();
+            game.stop();
+        });
+
+        buttons.add(exitButton);
 
         JPanel buttonPanel = UIFactory.createButtonPanel(buttons, gap);
 
@@ -172,12 +185,14 @@ public class MainMenuScreen extends BaseScreen {
 
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
-
+        // Enter should be done on keyUp to avoid misclicks
+        if (key.equals(GameKeys.ENTER))
+            buttons.get(selectedButton).doClick();
     }
 
     @Override
     public void keyDown(GameKeyManager manager, GameKeys key) {
-        switch(key) {
+        switch (key) {
             case UP:
                 selectedButton = (selectedButton - 1 + buttons.size()) % buttons.size();
                 updateButtonFocus();
@@ -186,12 +201,8 @@ public class MainMenuScreen extends BaseScreen {
                 selectedButton = (selectedButton + 1) % buttons.size();
                 updateButtonFocus();
                 break;
-            case ENTER:
-                buttons.get(selectedButton).doClick();
-                break;
             default:
                 break;
         }
     }
-
 }

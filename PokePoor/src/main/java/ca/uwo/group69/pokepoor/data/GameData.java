@@ -1,47 +1,46 @@
-
 package ca.uwo.group69.pokepoor.data;
-//import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.IOException;
 
-class GameData {
+import ca.uwo.group69.pokepoor.data.enums.GameModes;
+import java.time.LocalDateTime;
+
+
+public class GameData {
     private String gameName;
-    private String gameVersion;
-    private String gameMode;
-    private String gameDifficulty;
-    private int numberSessions;
-    private String gameStartTime;
-    private String currentGameTime;
+    private float gameVersion = 0.1f;
+    private GameModes gameMode;
+    private int numberSessions = 0;
+    private long startTime;
+    private long currentTime;
+
+    public GameData(String gameName, GameModes gameMode, long startTime) {
+        this.gameName = gameName;
+        this.gameMode = gameMode;
+        this.startTime = startTime;
+    }
 
     // Getters and setters
     public String getGameName() {
         return gameName;
     }
+
     public void setGameName(String gameName) {
         this.gameName = gameName;
     }
 
-    public String getGameVersion() {
+    public float getGameVersion() {
         return gameVersion;
     }
 
-    public void setGameVersion(String gameVersion) {
+    public void setGameVersion(float gameVersion) {
         this.gameVersion = gameVersion;
     }
 
-    public String getGameMode() {
+    public GameModes getGameMode() {
         return gameMode;
     }
 
-    public void setGameMode(String gameMode) {
+    public void setGameMode(GameModes gameMode) {
         this.gameMode = gameMode;
-    }
-
-    public String getGameDifficulty() {
-        return gameDifficulty;
-    }
-
-    public void setGameDifficulty(String gameDifficulty) {
-        this.gameDifficulty = gameDifficulty;
     }
 
     public int getNumberSessions() {
@@ -52,29 +51,34 @@ class GameData {
         this.numberSessions = numberSessions;
     }
 
-    public String getGameStartTime() {
-        return gameStartTime;
+    public long getGameStartTime() {
+        return startTime;
     }
 
-    public void setGameStartTime(String gameStartTime) {
-        this.gameStartTime = gameStartTime;
+    public void setGameStartTime(long newStartTime) {
+        this.startTime = newStartTime;
     }
 
-    public String getCurrentGameTime() {
-        return currentGameTime;
+    public long getCurrentTime() {
+        return currentTime;
     }
 
-    public void setCurrentGameTime(String currentGameTime) {
-        this.currentGameTime = currentGameTime;
+    public void setCurrentTime(long newCurrentTime) {
+        this.currentTime = newCurrentTime;
     }
 
-    // Method to parse JSON into GameData object
-    /*
-    public static GameData fromJson(String json) throws IOException {
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.readValue(json, GameData.class);
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof GameData gameData)) return false;
+
+        if (Float.compare(gameData.gameVersion, gameVersion) != 0) return false;
+        if (numberSessions != gameData.numberSessions) return false;
+        if (startTime != gameData.startTime) return false;
+        if (currentTime != gameData.currentTime) return false;
+        if (!gameName.equals(gameData.gameName)) return false;
+        return gameMode == gameData.gameMode;
     }
-     */
 
     @Override
     public String toString() {
@@ -82,10 +86,9 @@ class GameData {
                 "gameName='" + gameName + '\'' +
                 ", gameVersion='" + gameVersion + '\'' +
                 ", gameMode='" + gameMode + '\'' +
-                ", gameDifficulty='" + gameDifficulty + '\'' +
                 ", numberSessions=" + numberSessions +
-                ", gameStartTime='" + gameStartTime + '\'' +
-                ", currentGameTime='" + currentGameTime + '\'' +
+                ", gameStartTime='" + startTime + '\'' +
+                ", currentGameTime='" + currentTime + '\'' +
                 '}';
     }
 }

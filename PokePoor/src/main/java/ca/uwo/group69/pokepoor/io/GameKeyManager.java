@@ -44,7 +44,13 @@ public class GameKeyManager implements KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-        // Nothing to do here YET
+        // Trigger an event for all listeners
+        if (keyMapping[e.getKeyCode()] != null) {
+            for (int i = 0; i < listeners.size(); i++) {
+                GameKeyListener l = listeners.get(i);
+                l.keyUp(this, keyMapping[e.getKeyCode()]);
+            }
+        }
     }
 
     /**
