@@ -33,7 +33,7 @@ public class Pet extends Rectangle2D.Double {
     private int fullness;
     private int sleep;
     private final Player player;
-    private static final int MAX_STATS = 100;
+    public static final int MAX_STATS = 100;
     private String name;
     public boolean isMoving = true;
     public boolean healthWarn = false;
