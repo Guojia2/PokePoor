@@ -25,7 +25,7 @@ public class NewScreen extends BaseScreen {
 
     /**
      * Creates a new game creation screen
-     *
+     * @author Josh, Michael
      * @param game the main game object
      */
     public NewScreen(PokePoor game) {
@@ -73,26 +73,44 @@ public class NewScreen extends BaseScreen {
 
         JButton charButton = UIFactory.createButton("Charizard", buttonDimension, maxDimension);
         charButton.setFocusable(false);
+        charButton.addActionListener(e -> {
+            System.out.println("charizard");
+        });
         buttons.add(charButton);
 
         JButton mikuButton = UIFactory.createButton("Hatsune Miku", buttonDimension, maxDimension);
         mikuButton.setFocusable(false);
+        mikuButton.addActionListener(e -> {
+            System.out.println("hatsume miku");
+        });
         buttons.add(mikuButton);
 
         JButton cerbButton = UIFactory.createButton("Cerberus", buttonDimension, maxDimension);
         cerbButton.setFocusable(false);
+        cerbButton.addActionListener(e -> {
+            System.out.println("cerb");
+        });
         buttons.add(cerbButton);
 
         JButton squirrelButton = UIFactory.createButton("Squirrel", buttonDimension, maxDimension);
         squirrelButton.setFocusable(false);
+        squirrelButton.addActionListener(e -> {
+            System.out.println("squirrel");
+        });
         buttons.add(squirrelButton);
 
         JButton pantsButton = UIFactory.createButton("Fancy Pants", buttonDimension, maxDimension);
         pantsButton.setFocusable(false);
+        pantsButton.addActionListener(e -> {
+            System.out.println("pants");
+        });
         buttons.add(pantsButton);
 
         JButton walletButton = UIFactory.createButton("Wallet", buttonDimension, maxDimension);
         walletButton.setFocusable(false);
+        walletButton.addActionListener(e -> {
+            System.out.println("wallet");
+        });
         buttons.add(walletButton);
 
         panel.add(UIFactory.createButtonPanel(buttons, 20));
