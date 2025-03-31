@@ -15,6 +15,8 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -175,7 +177,21 @@ public class NewScreen extends BaseScreen {
         controlPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField petName = new JTextField("Enter Your Pet's Name!");
         petName.setEnabled(true);
-        petName.setFocusable(false);
+        petName.setFocusable(true);
+
+        // This will remove default text when user clicks on it
+        petName.addFocusListener(new FocusListener() {
+            @Override
+            public void focusGained(FocusEvent focusEvent) {
+                petName.setText("");
+            }
+
+            @Override
+            public void focusLost(FocusEvent focusEvent) {
+
+            }
+        });
+
         petName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
         controlPanel.add(petName);
         controlPanel.add(Box.createVerticalStrut(20));
@@ -191,8 +207,15 @@ public class NewScreen extends BaseScreen {
                 throw new RuntimeException(ex);
             }
             dispose();
+
+            if (petName.getText().equals("Enter Your Pet's Name!") || petName.getText().isEmpty())
+                game.getPet().setName("Unnamed pet");
+            else
+                game.getPet().setName(petName.getText());
             game.getPet().setSprite((BufferedImage)(spritePreview.getImage()));
             game.setScreen(new GameScreen(game));
+            System.out.println(game.getPet().getName());
+
         });
         buttons.add(confirmButton);
         controlPanel.add(confirmButton);
