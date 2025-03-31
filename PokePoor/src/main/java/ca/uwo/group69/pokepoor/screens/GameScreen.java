@@ -67,8 +67,8 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.black);
         g2.setFont(font);
 
-        g2.drawString("Name: " + game.getPet().getName(),
-                    this.getWidth() - (int)(0.55*font.getSize()*("Name: ".length() + game.getPet().getName().length()))-5,
+        g2.drawString(game.getPet().getName(),
+                    this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
                       font.getSize()+5);
     }
 
