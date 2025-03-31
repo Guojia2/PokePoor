@@ -46,14 +46,49 @@ public class GameScreen extends BaseScreen {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
         JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
+
         JButton playButton = new JButton("Play");
+        playButton.addActionListener(e -> {
+            game.getPet().addHappiness(30);
+            playButton.setEnabled(false); // disable button
+            playButton.setToolTipText("Must wait 30 seconds between play sessions");
+
+            Thread thread = new Thread(() ->{
+
+                long start = System.currentTimeMillis();
+
+                while (System.currentTimeMillis() - start < 3000) {}
+                playButton.setEnabled(true); // re-enable button
+                playButton.setToolTipText(null); // remove tool tip
+
+            });
+            thread.start();
+        });
+
         JButton feedButton = new JButton("Feed");
+
         JButton petButton = new JButton("Pet");
+
         JButton vetButton = new JButton("Go to vet");
         vetButton.addActionListener(e -> {
             dispose();
             game.setScreen(new VetScreen(game, this));
+
+            vetButton.setEnabled(false); // disable button
+            vetButton.setToolTipText("Must wait 10 minutes between vet visits");
+
+            Thread thread = new Thread(() ->{
+
+                long start = System.currentTimeMillis();
+
+                while (System.currentTimeMillis() - start < 10*60000) {}
+                vetButton.setEnabled(true); // re-enable button
+                vetButton.setToolTipText(null); // remove tool tip
+
+            });
+            thread.start();
         });
+
         buttonPanel.add(scoreLabel);
         buttonPanel.add(playButton);
         buttonPanel.add(feedButton);
@@ -120,8 +155,8 @@ public class GameScreen extends BaseScreen {
 
         // Draw pet's name
         g2.drawString(game.getPet().getName(),
-                    this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
-                      font.getSize()+5);
+                this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
+                font.getSize()+5);
 
         // Draw health bar
         int barWidth = 300;
