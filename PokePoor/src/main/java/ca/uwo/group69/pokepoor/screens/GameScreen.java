@@ -8,6 +8,7 @@ import ca.uwo.group69.pokepoor.users.Pet;
 import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
@@ -28,6 +29,9 @@ public class GameScreen extends BaseScreen {
 
     public GameScreen(PokePoor game) {
         super(game);
+
+        setLayout(new BorderLayout());
+
         display();
 
         try {
@@ -38,6 +42,20 @@ public class GameScreen extends BaseScreen {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+        buttonPanel.add(new JLabel("Score: " + game.getPlayer().getScore()));
+        buttonPanel.add(new JButton("Play"));
+        buttonPanel.add(new JButton("Feed"));
+        buttonPanel.add(new JButton("Pet"));
+        buttonPanel.add(new JButton("Go to vet"));
+        add(buttonPanel, BorderLayout.PAGE_END);
+
+//        add(UIFactory.createButton("Play", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Feed", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Pet", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Go to vet", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
     }
 
     @Override
