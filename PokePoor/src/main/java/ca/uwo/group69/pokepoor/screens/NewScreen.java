@@ -28,14 +28,16 @@ public class NewScreen extends BaseScreen {
     private final ArrayList<JButton> buttons;
     private int selectedButton;
     private ImageIcon spritePreview = new ImageIcon();
+    private final MainMenuScreen menuScreen;
 
     /**
      * Creates a new game creation screen
      * @author Josh, Michael
      * @param game the main game object
      */
-    public NewScreen(PokePoor game) throws IOException {
+    public NewScreen(PokePoor game, MainMenuScreen menuScreen) throws IOException {
         super(game);
+        this.menuScreen = menuScreen;
 
         buttons = new ArrayList<>();
         selectedButton = 0;
@@ -62,7 +64,8 @@ public class NewScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         JButton returnButton = UIFactory.createButton("Return", buttonDimension, maxDimension);
         returnButton.addActionListener(e -> {
-            game.setScreen(new MainMenuScreen(game));
+            dispose();
+            game.setScreen(menuScreen);
         });
         buttons.add(returnButton);
         add(returnButton, BorderLayout.PAGE_END);

@@ -37,6 +37,7 @@ public class PokePoor {
     String fileName;
 
     private static Pet pet;
+    private static Player player;
 
     // Volatile for thread safety
     private volatile boolean running = false;
@@ -49,6 +50,7 @@ public class PokePoor {
         // Start the game
 
         pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png")));
+        player = new Player(null); //TODO: add parent
 
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
@@ -307,6 +309,10 @@ public class PokePoor {
             return (int) (linearVolume * 100);
         }
         return 0;
+    }
+
+    public Player getPlayer() {
+        return player;
     }
 }
 

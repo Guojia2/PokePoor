@@ -118,7 +118,7 @@ public class MainMenuScreen extends BaseScreen {
         newButton.addActionListener(e -> {
             dispose();
             try {
-                game.setScreen(new NewScreen(game));
+                game.setScreen(new NewScreen(game, this));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -143,7 +143,10 @@ public class MainMenuScreen extends BaseScreen {
 
 
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
-
+        tutorialButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new TutorialScreen(game));
+        });
         buttons.add(tutorialButton);
 
         JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);

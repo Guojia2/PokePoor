@@ -8,6 +8,7 @@ import ca.uwo.group69.pokepoor.users.Pet;
 import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
@@ -28,6 +29,9 @@ public class GameScreen extends BaseScreen {
 
     public GameScreen(PokePoor game) {
         super(game);
+
+        setLayout(new BorderLayout());
+
         display();
 
         try {
@@ -38,12 +42,40 @@ public class GameScreen extends BaseScreen {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+        JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
+        JButton playButton = new JButton("Play");
+        JButton feedButton = new JButton("Feed");
+        JButton petButton = new JButton("Pet");
+        JButton vetButton = new JButton("Go to vet");
+        vetButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new VetScreen(game, this));
+        });
+        buttonPanel.add(scoreLabel);
+        buttonPanel.add(playButton);
+        buttonPanel.add(feedButton);
+        buttonPanel.add(petButton);
+        buttonPanel.add(vetButton);
+        add(buttonPanel, BorderLayout.PAGE_END);
+
+//        add(UIFactory.createButton("Play", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Feed", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Pet", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
+//        add(UIFactory.createButton("Go to vet", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
     }
 
     @Override
     public void display() {
         // Any display-specific initialization can go here
         setVisible(true);
+//        try {
+//            game.setScreen(new VetScreen(game, this));
+//        } catch (IOException ex) {
+//            throw new RuntimeException(ex);
+//        }
     }
 
     double angle = 0;
