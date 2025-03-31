@@ -117,7 +117,11 @@ public class MainMenuScreen extends BaseScreen {
         JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
         newButton.addActionListener(e -> {
             dispose();
-            game.setScreen(new NewScreen(game));
+            try {
+                game.setScreen(new NewScreen(game));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
 
         buttons.add(newButton);

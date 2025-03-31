@@ -25,20 +25,20 @@ public class NewScreen extends BaseScreen {
     private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
     private final ArrayList<JButton> buttons;
     private int selectedButton;
-    private ImageIcon spritePreview;
+    private ImageIcon spritePreview = new ImageIcon();
 
     /**
      * Creates a new game creation screen
      * @author Josh, Michael
      * @param game the main game object
      */
-    public NewScreen(PokePoor game) {
+    public NewScreen(PokePoor game) throws IOException {
         super(game);
 
         buttons = new ArrayList<>();
         selectedButton = 0;
         // Load your image (make sure the path is correct)
-        spritePreview = new ImageIcon(FILEPATH+"charizard.png");
+        spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -174,6 +174,7 @@ public class NewScreen extends BaseScreen {
         controlPanel.setLayout(new BoxLayout(controlPanel, BoxLayout.Y_AXIS));
         controlPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField petName = new JTextField("Enter Your Pet's Name!");
+        petName.setEnabled(true);
         petName.setFocusable(false);
         petName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
         controlPanel.add(petName);
@@ -190,6 +191,7 @@ public class NewScreen extends BaseScreen {
                 throw new RuntimeException(ex);
             }
             dispose();
+            game.getPet().setSprite((BufferedImage)(spritePreview.getImage()));
             game.setScreen(new GameScreen(game));
         });
         buttons.add(confirmButton);
