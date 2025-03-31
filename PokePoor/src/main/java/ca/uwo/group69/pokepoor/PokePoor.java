@@ -111,12 +111,13 @@ public class PokePoor {
 
         // Logic thread: updates game state and schedules repaints
         logicThread = new Thread(() -> {
+
             while (running) {
                 long now = System.nanoTime();
                 delta.updateAndGet(v -> (v + (now - lastTime.get()) / tickDuration));
                 lastTime.set(now);
 
-                // If the correct amount of time has passed, update the screen
+                // If the correct amount of time has passed, update the screen and stats
                 if (delta.get() >= 1) {
                     if (currentScreen != null) {
                         currentScreen.update(delta.get());

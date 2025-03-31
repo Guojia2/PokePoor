@@ -280,6 +280,7 @@ public class Pet extends Rectangle2D.Double {
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;
+            this.health -= 3;
         } else if (this.happiness <= 0) {
             this.happiness = 0;
             this.petState = State.ANGRY;
