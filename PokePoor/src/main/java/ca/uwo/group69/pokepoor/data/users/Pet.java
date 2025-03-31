@@ -13,6 +13,14 @@ import java.awt.image.BufferedImage;
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
 import ca.uwo.group69.pokepoor.data.enums.pet.Type;
 
+/**
+ * Class for each Pet of the PokePoor game.
+ *
+ * <p>Containing pet statistics (health, happiness, fullness, happiness),
+ * its type (Normal, Angry, Hungry, Sleeping, Dead), and its type
+ * (Charizard, Miku, Cerberus, Squirrel, Fancy, Wallet).</p>
+ *
+ */
 public class Pet extends Rectangle2D.Double {
     private final Type petType;
     private State petState = State.NORMAL;
@@ -60,23 +68,44 @@ public class Pet extends Rectangle2D.Double {
         // Load the sprite image based on the pet type
         // TODO: Load actual images instead of creating empty BufferedImages
         switch (petType) {
-            case BULBASAUR:
+            case CHARIZARD:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = HIGH_STATS;
                 break;
-            case SQUIRTLE:
+            case MIKU:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;
                 this.fullness = LOW_STATS;
                 this.sleep = MID_STATS;
                 break;
-            case CHARMANDER:
+            case CERBERUS:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
                 this.health = HIGH_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = LOW_STATS;
+                break;
+            case SQUIRREL:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = LOW_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = HIGH_STATS;
+                this.sleep = MID_STATS;
+                break;
+            case FANCY:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = MID_STATS;
+                this.happiness = HIGH_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = LOW_STATS;
+                break;
+            case WALLET:
+                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.health = MID_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = HIGH_STATS;
                 this.sleep = LOW_STATS;

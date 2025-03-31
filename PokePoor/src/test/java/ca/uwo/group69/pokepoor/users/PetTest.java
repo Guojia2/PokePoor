@@ -18,7 +18,7 @@ class PetTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        instance = new Pet(player, Type.BULBASAUR);
+        instance = new Pet(player, Type.CHARIZARD);
     }
 
     @Test
@@ -134,18 +134,18 @@ class PetTest {
     void getType() throws IOException {
         System.out.println("getType()");
         // check Bulbasaur type
-        instance = new Pet(player, Type.BULBASAUR);
-        String expected = "BULBASAUR";
+        instance = new Pet(player, Type.CHARIZARD);
+        String expected = "CHARIZARD";
         String actual = instance.getType();
         assertEquals(expected, actual);
         // check Squirtle type
-        instance = new Pet(player, Type.SQUIRTLE);
-        expected = "SQUIRTLE";
+        instance = new Pet(player, Type.MIKU);
+        expected = "MIKU";
         actual = instance.getType();
         assertEquals(expected, actual);
         // check Charmander type
-        instance = new Pet(player, Type.CHARMANDER);
-        expected = "CHARMANDER";
+        instance = new Pet(player, Type.CERBERUS);
+        expected = "CERBERUS";
         actual = instance.getType();
         assertEquals(expected, actual);
 
