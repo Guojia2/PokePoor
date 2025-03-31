@@ -16,6 +16,7 @@ public class GameScreen extends BaseScreen {
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
     private Rectangle2D.Double bgRect = new Rectangle2D.Double(370, 270, 60.0, 60.0);
     final private Font font = new Font("Arial", Font.PLAIN, 24);
+    final private Font litteFont = new Font("Arial", Font.PLAIN, 16);
 
     public GameScreen(PokePoor game) {
         super(game);
@@ -81,7 +82,27 @@ public class GameScreen extends BaseScreen {
         g2.fillRect(10, 10, (int)game.getPet().getHealth()/ Pet.MAX_STATS * barWidth, barHeight);
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 10, barWidth, barHeight);
+
+
+        // Draw happiness bar
+        g2.setColor(Color.ORANGE);
+        g2.fillRect(10, (barHeight+10)+10, (int)game.getPet().getHappiness()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, (barHeight+10)+10, barWidth, barHeight);
+
+        // Draw hunger bar
+        g2.setColor(Color.GREEN);
+        g2.fillRect(10, 2*(barHeight+10)+10, (int)game.getPet().getFullness()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 2*(barHeight+10)+10, barWidth, barHeight);
+
+        // Draw sleep bar
+        g2.setColor(Color.BLUE);
+        g2.fillRect(10, 3*(barHeight+10)+10, (int)game.getPet().getSleep()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
     }
+
 
     @Override
     public void dispose() {
