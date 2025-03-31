@@ -46,7 +46,7 @@ public class NewScreen extends BaseScreen {
         setLayout(new BorderLayout(16, 32));
 
         // Title at the top
-        JLabel title = new JLabel("Manage Saves", SwingConstants.CENTER);
+        JLabel title = new JLabel("Create New Game", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
         title.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
         add(title, BorderLayout.PAGE_START);
