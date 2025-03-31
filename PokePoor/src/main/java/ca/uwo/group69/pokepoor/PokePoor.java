@@ -47,7 +47,7 @@ public class PokePoor {
     public static void main(String[] args) throws IOException {
         // Start the game
 
-        pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png")));
+        pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png")));
 
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
