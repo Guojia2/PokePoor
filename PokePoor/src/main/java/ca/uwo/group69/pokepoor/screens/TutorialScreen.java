@@ -21,12 +21,21 @@ public class TutorialScreen extends BaseScreen{
             "If you pet gets too hungry for too long, they may perish and become DEAD. " +
             "Parents can go to Setting and select Parental Controls to limit playtime, view playtime statistics, and revive dead pets.";
 
-    public TutorialScreen(PokePoor game) {
+    public TutorialScreen(PokePoor game, MainMenuScreen menuScreen ) {
         super(game);
         setLayout(new BorderLayout()); // Ensure layout is set
 
         add(createTitlePanel(), BorderLayout.NORTH);
         add(createTextPanel(), BorderLayout.CENTER);
+        // Return button at the bottom spanning full width
+        Dimension buttonDimension = new Dimension(300, 64);
+        Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
+        JButton returnButton = UIFactory.createButton("Return", buttonDimension, maxDimension);
+        returnButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(menuScreen);
+        });
+        add(returnButton, BorderLayout.PAGE_END);
 
     }
 
