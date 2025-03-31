@@ -5,10 +5,13 @@ import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 import ca.uwo.group69.pokepoor.users.Pet;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
@@ -18,9 +21,23 @@ public class GameScreen extends BaseScreen {
     final private Font font = new Font("Arial", Font.PLAIN, 24);
     final private Font littleFont = new Font("Arial", Font.BOLD, 20);
 
+    BufferedImage health;
+    BufferedImage hunger;
+    BufferedImage happiness;
+    BufferedImage sleep;
+
     public GameScreen(PokePoor game) {
         super(game);
         display();
+
+        try {
+            health = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/health.png"));
+            hunger = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/hunger.png"));
+            happiness = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/happiness.png"));
+            sleep = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/sleep.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -84,6 +101,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 10, barWidth, barHeight);
         g2.drawString("Health", 2*10, 3*10+2);
+        g2.drawImage(health, barWidth+15, 10, null);
 
 
         // Draw happiness bar
@@ -92,6 +110,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLACK);
         g2.drawRect(10, (barHeight+10)+10, barWidth, barHeight);
         g2.drawString("Happiness", 2*10, 7*10+2);
+        g2.drawImage(happiness, barWidth+15, (barHeight+10)+10, null);
 
         // Draw hunger bar
         g2.setColor(Color.GREEN);
@@ -99,6 +118,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 2*(barHeight+10)+10, barWidth, barHeight);
         g2.drawString("Hunger", 2*10, 11*10+2);
+        g2.drawImage(hunger, barWidth+15, 2*(barHeight+10)+10, null);
 
         // Draw sleep bar
         g2.setColor(Color.BLUE);
@@ -106,6 +126,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLACK);
         g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
         g2.drawString("Sleep", 2*10, 15*10+2);
+        g2.drawImage(sleep, barWidth+15, 3*(barHeight+10)+10, null);
     }
 
 
