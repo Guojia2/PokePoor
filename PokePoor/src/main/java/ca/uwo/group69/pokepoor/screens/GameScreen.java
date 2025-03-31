@@ -14,6 +14,7 @@ public class GameScreen extends BaseScreen {
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
     private Rectangle2D.Double bgRect = new Rectangle2D.Double(370, 270, 60.0, 60.0);
+    final private Font font = new Font("Arial", Font.PLAIN, 24);
 
     public GameScreen(PokePoor game) {
         super(game);
@@ -62,6 +63,13 @@ public class GameScreen extends BaseScreen {
         //g2.fill(game.getPet());
 
         g2.drawImage(game.getPet().getSprite(), (int) (game.getPet().x - game.getPet().width / 2), (int) (game.getPet().y - game.getPet().height), null);
+
+        g2.setColor(Color.black);
+        g2.setFont(font);
+
+        g2.drawString("Name: " + game.getPet().getName(),
+                    this.getWidth() - (int)(0.55*font.getSize()*("Name: ".length() + game.getPet().getName().length()))-5,
+                      font.getSize()+5);
     }
 
     @Override
