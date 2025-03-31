@@ -61,6 +61,9 @@ public class NewScreen extends BaseScreen {
         Dimension buttonDimension = new Dimension(300, 64);
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         JButton returnButton = UIFactory.createButton("Return", buttonDimension, maxDimension);
+        returnButton.addActionListener(e -> {
+            game.setScreen(new MainMenuScreen(game));
+        });
         buttons.add(returnButton);
         add(returnButton, BorderLayout.PAGE_END);
     }
