@@ -32,8 +32,9 @@ public class NewScreen extends BaseScreen {
 
     /**
      * Creates a new game creation screen
-     * @author Josh, Michael
+     *
      * @param game the main game object
+     * @author Josh, Michael
      */
     public NewScreen(PokePoor game, MainMenuScreen menuScreen) throws IOException {
         super(game);
@@ -42,7 +43,7 @@ public class NewScreen extends BaseScreen {
         buttons = new ArrayList<>();
         selectedButton = 0;
         // Load your image (make sure the path is correct)
-        spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
+        spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -88,7 +89,7 @@ public class NewScreen extends BaseScreen {
         charButton.addActionListener(e -> {
             System.out.println("charizard");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -100,7 +101,7 @@ public class NewScreen extends BaseScreen {
         mikuButton.addActionListener(e -> {
             System.out.println("hatsune miku");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"miku.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -114,7 +115,7 @@ public class NewScreen extends BaseScreen {
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"cerberus.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -126,7 +127,7 @@ public class NewScreen extends BaseScreen {
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+ "Alvin_big.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -138,7 +139,7 @@ public class NewScreen extends BaseScreen {
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"scraggy_big.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -150,7 +151,7 @@ public class NewScreen extends BaseScreen {
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"Wallet_big.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -207,10 +208,12 @@ public class NewScreen extends BaseScreen {
         confirmButton.setFocusable(false);
         confirmButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         confirmButton.addActionListener(e -> {
-            try {
-                game.startGameMusic();
-            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
-                throw new RuntimeException(ex);
+            if (game.isAudioEnabled()) {
+                try {
+                    game.startGameMusic();
+                } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
+                    throw new RuntimeException(ex);
+                }
             }
             dispose();
 
@@ -218,7 +221,7 @@ public class NewScreen extends BaseScreen {
                 game.getPet().setName("Unnamed pet");
             else
                 game.getPet().setName(petName.getText());
-            game.getPet().setSprite((BufferedImage)(spritePreview.getImage()));
+            game.getPet().setSprite((BufferedImage) (spritePreview.getImage()));
             game.setScreen(new GameScreen(game));
             System.out.println(game.getPet().getName());
 
