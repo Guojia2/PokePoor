@@ -69,7 +69,7 @@ public class PokePoor {
 
         inputManager = new GameKeyManager();
         currentScreen = null;
-        this.setScreen(new MainMenuScreen(this, new GameScreen(this)));
+        this.setScreen(new MainMenuScreen(this));
         frame.setLocationRelativeTo(null); // center window
 
         frame.addKeyListener(inputManager);
@@ -207,6 +207,31 @@ public class PokePoor {
 
     public GameKeyManager getInputManager() {
         return inputManager;
+    }
+
+    /**
+     * Start the game background music
+     *
+     * @throws UnsupportedAudioFileException
+     * @throws IOException
+     * @throws LineUnavailableException
+     * @author Michael Quick
+     */
+    public void startMenuMusic() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+
+        // Stop the background music
+        clip.stop();
+        fileName = "title.wav"; // Change the file
+        String filePath = "./src/main/java/ca/uwo/group69/pokepoor/res/" + fileName;
+
+        // Start new music
+        try {
+            clip = AudioSystem.getClip();
+        } catch (LineUnavailableException e) {
+            throw new RuntimeException(e);
+        }
+        clip.open(AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile()));
+        clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
     /**

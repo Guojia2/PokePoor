@@ -13,8 +13,11 @@ import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 import ca.uwo.group69.pokepoor.users.Player;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class LoadScreen extends BaseScreen {
@@ -110,6 +113,11 @@ public class LoadScreen extends BaseScreen {
                 System.out.println("Loading save slot " + (slotIndex + 1));
                 dispose();
                 game.setScreen(new GameScreen(game)); // TODO add save logic
+                try {
+                    game.startGameMusic(); // To change background music upon starting game
+                } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
+                    System.err.println("Error starting game music! " + ex.getMessage());
+                }
                 // Implement your load functionality here:
                 // For example, pass the SaveData instance to your game load method.
             } else {
@@ -130,7 +138,7 @@ public class LoadScreen extends BaseScreen {
         returnButton.addActionListener(e -> {
             // Return to the previous screen (for example, the main menu)
             // Adjust this to the appropriate screen in your application.
-            game.setScreen(new MainMenuScreen(game, gameScreen));
+            game.setScreen(new MainMenuScreen(game));
         });
         buttons.add(returnButton);
         bottomPanel.add(returnButton);
@@ -168,7 +176,7 @@ public class LoadScreen extends BaseScreen {
                 buttons.get(selectedButton).doClick();
                 break;
             case ESC:
-                game.setScreen(new MainMenuScreen(game, gameScreen));
+                game.setScreen(new MainMenuScreen(game));
                 break;
         }
     }

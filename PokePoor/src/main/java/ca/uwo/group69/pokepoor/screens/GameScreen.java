@@ -4,8 +4,11 @@ import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
+import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
     // Fields to store the rectangle's position
@@ -70,7 +73,12 @@ public class GameScreen extends BaseScreen {
     @Override
     public void keyUp(GameKeyManager manager, GameKeys key) {
         if (key.equals(GameKeys.ESC)) {
-            game.setScreen(new MainMenuScreen(game, this));
+            game.setScreen(new MainMenuScreen(game));
+            try {
+                game.startMenuMusic();
+            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 

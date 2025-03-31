@@ -17,7 +17,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
-    private final GameScreen gameScreen;
     private final JPanel buttonPanel;
     private final ArrayList<JButton> buttons;
     private int selectedButton = 0;
@@ -25,13 +24,10 @@ public class MainMenuScreen extends BaseScreen {
     /**
      * Creates a new main menu screen
      *
-     * @param game       the main class object of the game
-     * @param gameScreen the game screen object used in the game
+     * @param game the main class object of the game
      */
-    public MainMenuScreen(PokePoor game, GameScreen gameScreen) {
+    public MainMenuScreen(PokePoor game) {
         super(game);
-
-        this.gameScreen = gameScreen;
 
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -121,12 +117,7 @@ public class MainMenuScreen extends BaseScreen {
         JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
         newButton.addActionListener(e -> {
             dispose();
-            game.setScreen(gameScreen);
-            try {
-                game.startGameMusic(); // To change background music upon starting game
-            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
-                System.err.println("Error starting game music! " + ex.getMessage());
-            }
+            game.setScreen(new NewScreen(game));
         });
 
         buttons.add(newButton);
