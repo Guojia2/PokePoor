@@ -3,21 +3,41 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
+import ca.uwo.group69.pokepoor.users.Pet;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
     private Rectangle2D.Double bgRect = new Rectangle2D.Double(370, 270, 60.0, 60.0);
+    final private Font font = new Font("Arial", Font.PLAIN, 24);
+    final private Font littleFont = new Font("Arial", Font.BOLD, 20);
+
+    BufferedImage health;
+    BufferedImage hunger;
+    BufferedImage happiness;
+    BufferedImage sleep;
 
     public GameScreen(PokePoor game) {
         super(game);
         display();
+
+        try {
+            health = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/health.png"));
+            hunger = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/hunger.png"));
+            happiness = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/happiness.png"));
+            sleep = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/sleep.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -62,7 +82,53 @@ public class GameScreen extends BaseScreen {
         //g2.fill(game.getPet());
 
         g2.drawImage(game.getPet().getSprite(), (int) (game.getPet().x - game.getPet().width / 2), (int) (game.getPet().y - game.getPet().height), null);
+
+        g2.setColor(Color.black);
+        g2.setFont(font);
+
+        // Draw pet's name
+        g2.drawString(game.getPet().getName(),
+                    this.getWidth() - (int)(0.55*font.getSize()*(game.getPet().getName().length()))-10,
+                      font.getSize()+5);
+
+        // Draw health bar
+        int barWidth = 300;
+        int barHeight = 30;
+        g2.setFont(littleFont);
+
+        g2.setColor(Color.RED);
+        g2.fillRect(10, 10, (int)game.getPet().getHealth()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 10, barWidth, barHeight);
+        g2.drawString("Health", 2*10, 3*10+2);
+        g2.drawImage(health, barWidth+15, 10, null);
+
+
+        // Draw happiness bar
+        g2.setColor(Color.ORANGE);
+        g2.fillRect(10, (barHeight+10)+10, (int)game.getPet().getHappiness()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, (barHeight+10)+10, barWidth, barHeight);
+        g2.drawString("Happiness", 2*10, 7*10+2);
+        g2.drawImage(happiness, barWidth+15, (barHeight+10)+10, null);
+
+        // Draw hunger bar
+        g2.setColor(Color.GREEN);
+        g2.fillRect(10, 2*(barHeight+10)+10, (int)game.getPet().getFullness()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 2*(barHeight+10)+10, barWidth, barHeight);
+        g2.drawString("Hunger", 2*10, 11*10+2);
+        g2.drawImage(hunger, barWidth+15, 2*(barHeight+10)+10, null);
+
+        // Draw sleep bar
+        g2.setColor(Color.BLUE);
+        g2.fillRect(10, 3*(barHeight+10)+10, (int)game.getPet().getSleep()/ Pet.MAX_STATS * barWidth, barHeight);
+        g2.setColor(Color.BLACK);
+        g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
+        g2.drawString("Sleep", 2*10, 15*10+2);
+        g2.drawImage(sleep, barWidth+15, 3*(barHeight+10)+10, null);
     }
+
 
     @Override
     public void dispose() {
