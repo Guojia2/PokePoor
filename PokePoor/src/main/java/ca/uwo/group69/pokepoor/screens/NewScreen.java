@@ -10,37 +10,43 @@ import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
 public class NewScreen extends BaseScreen {
     private static final int CHARIZARD = 0;
+    private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
     private final ArrayList<JButton> buttons;
     private int selectedButton;
-    private ImageIcon spritePreview;
+    private ImageIcon spritePreview = new ImageIcon();
 
     /**
      * Creates a new game creation screen
-     *
+     * @author Josh, Michael
      * @param game the main game object
      */
-    public NewScreen(PokePoor game) {
+    public NewScreen(PokePoor game) throws IOException {
         super(game);
 
         buttons = new ArrayList<>();
         selectedButton = 0;
         // Load your image (make sure the path is correct)
-        spritePreview = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png");
+        spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
 
         // Title at the top
-        JLabel title = new JLabel("Manage Saves", SwingConstants.CENTER);
+        JLabel title = new JLabel("Create New Game", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
         title.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
         add(title, BorderLayout.PAGE_START);
@@ -73,26 +79,76 @@ public class NewScreen extends BaseScreen {
 
         JButton charButton = UIFactory.createButton("Charizard", buttonDimension, maxDimension);
         charButton.setFocusable(false);
+        charButton.addActionListener(e -> {
+            System.out.println("charizard");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"charizard.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         buttons.add(charButton);
 
         JButton mikuButton = UIFactory.createButton("Hatsune Miku", buttonDimension, maxDimension);
         mikuButton.setFocusable(false);
+        mikuButton.addActionListener(e -> {
+            System.out.println("hatsume miku");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"hatsune.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+
+
+        });
         buttons.add(mikuButton);
 
         JButton cerbButton = UIFactory.createButton("Cerberus", buttonDimension, maxDimension);
         cerbButton.setFocusable(false);
+        cerbButton.addActionListener(e -> {
+            System.out.println("cerb");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"cerebrus.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         buttons.add(cerbButton);
 
         JButton squirrelButton = UIFactory.createButton("Squirrel", buttonDimension, maxDimension);
         squirrelButton.setFocusable(false);
+        squirrelButton.addActionListener(e -> {
+            System.out.println("squirrel");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"alvin.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         buttons.add(squirrelButton);
 
         JButton pantsButton = UIFactory.createButton("Fancy Pants", buttonDimension, maxDimension);
         pantsButton.setFocusable(false);
+        pantsButton.addActionListener(e -> {
+            System.out.println("pants");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"pants.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         buttons.add(pantsButton);
 
         JButton walletButton = UIFactory.createButton("Wallet", buttonDimension, maxDimension);
         walletButton.setFocusable(false);
+        walletButton.addActionListener(e -> {
+            System.out.println("wallet");
+            try {
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"wallet.png")));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         buttons.add(walletButton);
 
         panel.add(UIFactory.createButtonPanel(buttons, 20));
@@ -120,7 +176,22 @@ public class NewScreen extends BaseScreen {
         controlPanel.setLayout(new BoxLayout(controlPanel, BoxLayout.Y_AXIS));
         controlPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField petName = new JTextField("Enter Your Pet's Name!");
-        petName.setFocusable(false);
+        petName.setEnabled(true);
+        petName.setFocusable(true);
+
+        // This will remove default text when user clicks on it
+        petName.addFocusListener(new FocusListener() {
+            @Override
+            public void focusGained(FocusEvent focusEvent) {
+                petName.setText("");
+            }
+
+            @Override
+            public void focusLost(FocusEvent focusEvent) {
+
+            }
+        });
+
         petName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
         controlPanel.add(petName);
         controlPanel.add(Box.createVerticalStrut(20));
@@ -136,7 +207,15 @@ public class NewScreen extends BaseScreen {
                 throw new RuntimeException(ex);
             }
             dispose();
+
+            if (petName.getText().equals("Enter Your Pet's Name!") || petName.getText().isEmpty())
+                game.getPet().setName("Unnamed pet");
+            else
+                game.getPet().setName(petName.getText());
+            game.getPet().setSprite((BufferedImage)(spritePreview.getImage()));
             game.setScreen(new GameScreen(game));
+            System.out.println(game.getPet().getName());
+
         });
         buttons.add(confirmButton);
         controlPanel.add(confirmButton);
