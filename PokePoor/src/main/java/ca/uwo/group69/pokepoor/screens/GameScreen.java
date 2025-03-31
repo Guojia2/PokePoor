@@ -45,11 +45,20 @@ public class GameScreen extends BaseScreen {
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
-        buttonPanel.add(new JLabel("Score: " + game.getPlayer().getScore()));
-        buttonPanel.add(new JButton("Play"));
-        buttonPanel.add(new JButton("Feed"));
-        buttonPanel.add(new JButton("Pet"));
-        buttonPanel.add(new JButton("Go to vet"));
+        JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
+        JButton playButton = new JButton("Play");
+        JButton feedButton = new JButton("Feed");
+        JButton petButton = new JButton("Pet");
+        JButton vetButton = new JButton("Go to vet");
+        vetButton.addActionListener(e -> {
+            dispose();
+//            game.setScreen();
+        });
+        buttonPanel.add(scoreLabel);
+        buttonPanel.add(playButton);
+        buttonPanel.add(feedButton);
+        buttonPanel.add(petButton);
+        buttonPanel.add(vetButton);
         add(buttonPanel, BorderLayout.PAGE_END);
 
 //        add(UIFactory.createButton("Play", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
@@ -62,6 +71,11 @@ public class GameScreen extends BaseScreen {
     public void display() {
         // Any display-specific initialization can go here
         setVisible(true);
+//        try {
+//            game.setScreen(new VetScreen(game, this));
+//        } catch (IOException ex) {
+//            throw new RuntimeException(ex);
+//        }
     }
 
     double angle = 0;
