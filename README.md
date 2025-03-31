@@ -14,8 +14,8 @@ No third-party libraries are required other than default libraries included in j
 5. Use Gradle to open the Java project
 
 ## Run the built software
-1. Set the run configuration for PokePoor.java main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
-2. Run the file PokePoor.java
+1. Set the run configuration for `PokePoor.java` main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
+2. Run the file `PokePoor.java`
 
 ## How to use the software
 1. Choose a save slot so you can keep track of multiple adventures. You can create, load, and delete save files at any time.
