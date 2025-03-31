@@ -98,9 +98,9 @@ public class NewScreen extends BaseScreen {
         JButton mikuButton = UIFactory.createButton("Hatsune Miku", buttonDimension, maxDimension);
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
-            System.out.println("hatsume miku");
+            System.out.println("hatsune miku");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"hatsune.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"miku.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -114,7 +114,7 @@ public class NewScreen extends BaseScreen {
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"cerebrus.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"cerberus.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -126,7 +126,7 @@ public class NewScreen extends BaseScreen {
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"alvin.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+ "Alvin_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -138,7 +138,7 @@ public class NewScreen extends BaseScreen {
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"pants.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"scraggy_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -150,7 +150,7 @@ public class NewScreen extends BaseScreen {
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"wallet.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH+"Wallet_big.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
