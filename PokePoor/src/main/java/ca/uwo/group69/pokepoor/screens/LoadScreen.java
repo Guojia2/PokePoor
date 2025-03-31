@@ -6,12 +6,9 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-import ca.uwo.group69.pokepoor.data.GameData;
-import ca.uwo.group69.pokepoor.data.SaveData;
-import ca.uwo.group69.pokepoor.data.enums.GameModes;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-import ca.uwo.group69.pokepoor.users.Player;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -24,7 +21,7 @@ public class LoadScreen extends BaseScreen {
 
     // For demonstration, we'll simulate three save slots.
     // In a real application these would be loaded from your save manager.
-    private SaveData[] saves;
+    private Player[] players;
     private final GameScreen gameScreen;
     private final ArrayList<JButton> buttons;
     private int selectedButton;
@@ -41,11 +38,8 @@ public class LoadScreen extends BaseScreen {
         buttons = new ArrayList<>();
         selectedButton = 0;
 
-        // For demonstration, create dummy save data
-        saves = new SaveData[3];
-        saves[0] = new SaveData(new Player("Alice"), new GameData("Game1", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
-        saves[1] = new SaveData(new Player("Bob"), new GameData("Game2", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
-        saves[2] = null; // empty slot
+        // Point the players array to the loaded players
+        players = game.getParent().getPlayers();
 
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -89,13 +83,13 @@ public class LoadScreen extends BaseScreen {
         slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slotIndex + 1)));
 
         // Display save information or an "Empty Slot" message
-        if (saves[slotIndex] == null) {
+        if (players[slotIndex] == null) {
             JLabel emptyLabel = new JLabel("Empty Slot");
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(emptyLabel);
         } else {
             // For demonstration, we use GameData's toString. Adjust to show desired info.
-            JLabel infoLabel = new JLabel(saves[slotIndex].toString());
+            JLabel infoLabel = new JLabel(players[slotIndex].toString());
             infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(infoLabel);
         }
@@ -109,8 +103,9 @@ public class LoadScreen extends BaseScreen {
         loadButton.setFocusable(false);
         loadButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         loadButton.addActionListener(e -> {
-            if (saves[slotIndex] != null) {
+            if (players[slotIndex] != null) {
                 System.out.println("Loading save slot " + (slotIndex + 1));
+                game.setCurrentlySelectedPlayer(players[slotIndex]);
                 dispose();
                 game.setScreen(new GameScreen(game)); // TODO add save logic
                 try {

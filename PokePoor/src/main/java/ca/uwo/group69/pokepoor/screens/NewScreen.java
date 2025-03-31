@@ -7,6 +7,9 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.users.Pet;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
@@ -39,6 +42,9 @@ public class NewScreen extends BaseScreen {
     public NewScreen(PokePoor game, MainMenuScreen menuScreen) throws IOException {
         super(game);
         this.menuScreen = menuScreen;
+
+        // Make a new player!
+        game.setCurrentlySelectedPlayer(new Player());
 
         buttons = new ArrayList<>();
         selectedButton = 0;
@@ -218,12 +224,12 @@ public class NewScreen extends BaseScreen {
             dispose();
 
             if (petName.getText().equals("Enter Your Pet's Name!") || petName.getText().isEmpty())
-                game.getPet().setName("Unnamed pet");
+                game.getCurrentPet().setName("Unnamed pet");
             else
-                game.getPet().setName(petName.getText());
-            game.getPet().setSprite((BufferedImage) (spritePreview.getImage()));
+                game.getCurrentPet().setName(petName.getText());
+            //currentPet.setSprite((BufferedImage) (spritePreview.getImage()));
             game.setScreen(new GameScreen(game));
-            System.out.println(game.getPet().getName());
+            System.out.println(game.getCurrentPet().getName());
 
         });
         buttons.add(confirmButton);

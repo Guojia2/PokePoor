@@ -8,7 +8,7 @@ public class Parent {
     private boolean limitSet;
     private int[] timeLimit = new int[2];
     private int playerCount;
-    private final List<Player> players;
+    private final Player[] players;
     private long totalTimePlayed;
     private boolean allowedPlay;
 
@@ -22,7 +22,7 @@ public class Parent {
         this.limitSet = false;
         this.totalTimePlayed = 0;
         this.playerCount = 0;
-        players = new java.util.ArrayList<>();
+        players = new Player[3];
         this.allowedPlay = true;
 
         // move this to MainMenu
@@ -118,7 +118,7 @@ public class Parent {
      * Set the player count.
      */
     public void updatePlayerCount() {
-        playerCount = players.size();
+        playerCount = players.length;
     }
 
     /**
@@ -126,10 +126,24 @@ public class Parent {
      * @param player - player to be added
      */
     public void addPlayer(Player player) {
-        players.add(player);
-        updatePlayerCount();
-        updateTotalTimePlayed();
-        player.parent = this;
+        // Check if the player already exists
+        for (Player p : players) {
+            if (p.equals(player)) {
+                System.out.println("Player already exists.");
+                return;
+            }
+        }
+
+        // Check if there is space for a new player
+        for (int i = 0; i < players.length; i++) {
+            if (players[i] == null) {
+                players[i] = player;
+                updatePlayerCount();
+                updateTotalTimePlayed();
+                System.out.println("Player added successfully.");
+                return;
+            }
+        }
     }
 
     /**
@@ -137,13 +151,15 @@ public class Parent {
      * @param player - player to be removed
      */
     public void removePlayer(Player player) {
-        if (players.remove(player)) {
-            updatePlayerCount();
-            updateTotalTimePlayed();
-            System.out.println("Player removed successfully.");
-        }
-        else {
-            System.out.println("Player not found.");
+        // Iterate through the players array and check if the player exists. If so, remove it.
+        for (int i = 0; i < players.length; i++) {
+            if (players[i] != null && players[i].equals(player)) {
+                players[i] = null;
+                updatePlayerCount();
+                updateTotalTimePlayed();
+                System.out.println("Player removed successfully.");
+                return;
+            }
         }
     }
 
@@ -164,7 +180,7 @@ public class Parent {
      * Get the list of players.
      * @return list of players
      */
-    public List<Player> getPlayers() {
+    public Player[] getPlayers() {
         return players;
     }
 }

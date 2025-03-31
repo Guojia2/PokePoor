@@ -7,6 +7,7 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.data.users.Parent;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.GameScreen;
@@ -15,6 +16,7 @@ import ca.uwo.group69.pokepoor.screens.VetScreen;
 import ca.uwo.group69.pokepoor.data.users.Pet;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.utils.JsonSerializer;
 
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
@@ -37,7 +39,7 @@ public class PokePoor {
     private Clip clip;
     String fileName;
 
-    private static Pet pet;
+    private String saveFileLocation = "src/main/saves/jsonTestWrite.json";
 
     // Volatile for thread safety
     private volatile boolean running = false;
@@ -46,11 +48,17 @@ public class PokePoor {
     private BaseScreen lastScreen;
     private boolean audioEnabled;
 
+    // Parent class for parental controls
+    private Parent parent;
+
+    // Field for currently selected player
+    private Player currentlySelectedPlayer;
+
+    // Field for currently selected pet
+    private Pet currentPet;
+
     public static void main(String[] args) throws IOException {
         // Start the game
-
-        pet = new Pet(null, Type.BULBASAUR);
-
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
@@ -76,8 +84,17 @@ public class PokePoor {
 
         frame.addKeyListener(inputManager);
         frame.setFocusable(true);
-    }
 
+        // Point the parent to the player object
+        parent = JsonSerializer.readFromJson(saveFileLocation);
+
+        // If the deserialization returns null, make a new parent object!
+        // TODO: Actually make this password not hardcoded
+        if (parent == null) {
+            parent = new Parent("verysecurepassword");
+        }
+
+    }
 
     // TODO Likely we will want to move thread and other management style methods to a separate game manager class
 
@@ -261,10 +278,6 @@ public class PokePoor {
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
-    public Pet getPet() {
-        return pet;
-    }
-
     public void resize(int width, int height) {
         frame.setSize(width, height);
         frame.validate(); // Ensures the layout is updated
@@ -308,5 +321,43 @@ public class PokePoor {
             return (int) (linearVolume * 100);
         }
         return 0;
+    }
+
+    /**
+     * Get the parent object
+     * @return parent object
+     */
+    public Parent getParent() {
+        return parent;
+    }
+
+    /**
+     * Get the currently selected player
+     * @return currently selected player
+     */
+    public Player getCurrentlySelectedPlayer() {
+        return currentlySelectedPlayer;
+    }
+
+    /**
+     * Set the currently selected player
+     */
+    public void setCurrentlySelectedPlayer(Player playerRef) {
+        this.currentlySelectedPlayer = playerRef;
+    }
+
+    /**
+     * Get the current pet
+     */
+    public Pet getCurrentPet() {
+        currentPet = currentlySelectedPlayer.getPet();
+        return currentPet;
+    }
+
+    /**
+     * Set the current pet
+     */
+    public void setCurrentPet(Type petType) {
+        currentlySelectedPlayer.addPet(petType);
     }
 }
