@@ -21,13 +21,15 @@ public class Pet extends Rectangle2D.Double {
     private int fullness;
     private int sleep;
 
-    private static final int LOW_STATS = 80;
-    private static final int MID_STATS = 100;
-    private static final int HIGH_STATS = 120;
-    private static int max_health;
-    private static int max_happiness;
-    private static int max_fullness;
-    private static int max_sleep;
+    public static final int LOW_STATS = 80;
+    public static final int MID_STATS = 100;
+    public static final int HIGH_STATS = 120;
+    public int max_health;
+    public int max_happiness;
+    public int max_fullness;
+    public int max_sleep;
+
+    public static final int HEALTH_PENALTY = 10;
 
     private String name;
 
@@ -62,8 +64,8 @@ public class Pet extends Rectangle2D.Double {
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
-                this.fullness = HIGH_STATS;
-                this.sleep = MID_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = HIGH_STATS;
                 break;
             case SQUIRTLE:
                 this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
@@ -244,7 +246,7 @@ public class Pet extends Rectangle2D.Double {
         } else if (this.sleep <= 0) {
             this.sleep = 0;
             this.petState = State.SLEEPING;
-            this.health -= 10; // a set number of health points are removed
+            this.health -= HEALTH_PENALTY; // a set number of health points are removed
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;
