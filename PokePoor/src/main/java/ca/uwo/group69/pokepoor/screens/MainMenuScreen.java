@@ -14,12 +14,16 @@ import java.util.ArrayList;
 import java.io.IOException;
 
 public class MainMenuScreen extends BaseScreen {
+    private final GameScreen gameScreen;
     private final JPanel buttonPanel;
     private final ArrayList<JButton> buttons;
     private int selectedButton = 0;
 
-    public MainMenuScreen(PokePoor game) {
+    public MainMenuScreen(PokePoor game, GameScreen gameScreen) {
         super(game);
+
+        this.gameScreen = gameScreen;
+
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -105,10 +109,10 @@ public class MainMenuScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
 
-        JButton continueButton = UIFactory.createButton("Continue", buttonDimension, maxDimension);
-        continueButton.addActionListener(e -> {
+        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
+        newButton.addActionListener(e -> {
             dispose();
-            game.setScreen(new GameScreen(game));
+            game.setScreen(gameScreen);
             try {
                 game.startGameMusic(); // To change background music upon starting game
             } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
@@ -116,11 +120,11 @@ public class MainMenuScreen extends BaseScreen {
             }
         });
 
-        buttons.add(continueButton);
-
-        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
-
         buttons.add(newButton);
+
+        JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+
+        buttons.add(loadButton);
 
         JButton settingsButton = UIFactory.createButton("Settings", buttonDimension, maxDimension);
         settingsButton.addActionListener(e -> {
@@ -198,5 +202,4 @@ public class MainMenuScreen extends BaseScreen {
                 break;
         }
     }
-
 }
