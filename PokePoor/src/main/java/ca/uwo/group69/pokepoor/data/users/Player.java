@@ -21,7 +21,6 @@ public class Player {
     private int giftCount;
     public final long startTime;
     public long currentTime;
-    Calendar now = Calendar.getInstance();
 
 
     // TODO: Change this to Parent and Pet once classes are created
@@ -39,10 +38,8 @@ public class Player {
         this.foodCount = 3;
         this.giftCount = 3;
 
-        int hour = now.get(Calendar.HOUR_OF_DAY);
-        int minute = now.get(Calendar.MINUTE);
-        this.startTime = ((hour * 60) + minute);
 
+        this.startTime = Instant.now().getEpochSecond() % 60;
         this.currentTime = startTime;
 
         this.inventoryItems = new InventoryItem[10]; // inventory has 10 item types allowed

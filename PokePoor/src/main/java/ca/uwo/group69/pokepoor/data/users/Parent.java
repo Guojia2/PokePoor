@@ -1,5 +1,6 @@
 package ca.uwo.group69.pokepoor.data.users;
 
+import java.util.Calendar;
 import java.util.List;
 
 public class Parent {
@@ -10,6 +11,7 @@ public class Parent {
     private final List<Player> players;
     private long totalTimePlayed;
     private boolean allowedPlay;
+
 
     /**
      * Constructor to initialize parent class.
@@ -22,6 +24,12 @@ public class Parent {
         this.playerCount = 0;
         players = new java.util.ArrayList<>();
         this.allowedPlay = true;
+
+        // move this to MainMenu
+//        Calendar now = Calendar.getInstance();
+//        int hour = now.get(Calendar.HOUR_OF_DAY);
+//        int minute = now.get(Calendar.MINUTE);
+//        this.startTime = ((hour * 60) + minute);
     }
 
     /**
