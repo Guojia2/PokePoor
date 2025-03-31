@@ -3,27 +3,32 @@ package ca.uwo.group69.pokepoor.data.inventory;
 import ca.uwo.group69.pokepoor.data.enums.inventory.FoodType;
 
 public class FoodItem extends InventoryItem {
-    private int hungerPoints;
+    private final int fullnessBonus;
 
     public FoodItem(int quantity, FoodType foodType) throws IllegalArgumentException {
         super(quantity);
         switch (foodType) {
             case APPLE -> {
-                this.hungerPoints = 5;
+                this.fullnessBonus = 5;
                 setName(foodType.getName());
                 setDescription("A delicious apple.");
             }
             case BANANA -> {
-                this.hungerPoints = 10;
+                this.fullnessBonus = 10;
                 setName(foodType.getName());
                 setDescription("A ripe banana.");
+            }
+            case COCONUT -> {
+                this.fullnessBonus = 15;
+                setName(foodType.getName());
+                setDescription("A ripe coconut.");
             }
             case null, default -> throw new IllegalArgumentException("Invalid FoodType: " + foodType);
         }
     }
 
     public int getHungerPoints() {
-        return hungerPoints;
+        return fullnessBonus;
     }
 
     @Override
@@ -31,7 +36,7 @@ public class FoodItem extends InventoryItem {
         return "FoodItem{" +
                 "name='" + getName() + '\'' +
                 ", quantity=" + getQuantity() +
-                ", hungerPoints=" + hungerPoints +
+                ", description=" + getDescription() +
                 '}';
     }
 

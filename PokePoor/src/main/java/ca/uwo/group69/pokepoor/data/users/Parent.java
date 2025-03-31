@@ -5,10 +5,11 @@ import java.util.List;
 public class Parent {
     private String accessPassword;
     private boolean limitSet;
-    private int timeLimit;
+    private int[] timeLimit = new int[2];
     private int playerCount;
     private final List<Player> players;
     private long totalTimePlayed;
+    private boolean allowedPlay;
 
     /**
      * Constructor to initialize parent class.
@@ -17,10 +18,10 @@ public class Parent {
     public Parent(String accessPassword) {
         this.accessPassword = accessPassword;
         this.limitSet = false;
-        this.timeLimit = -1;
         this.totalTimePlayed = 0;
         this.playerCount = 0;
         players = new java.util.ArrayList<>();
+        this.allowedPlay = true;
     }
 
     /**
@@ -43,7 +44,7 @@ public class Parent {
      * Get the time limit.
      * @return time limit
      */
-    public int getTimeLimit() throws IllegalStateException {
+    public int[] getTimeLimit() throws IllegalStateException {
         if (limitSet) {
             return timeLimit;
         } else {
@@ -53,11 +54,29 @@ public class Parent {
 
     /**
      * Set the time limit.
-     * @param timeLimit - new time limit
+     * @param startTime - new time limit
+     * @param endTime - new time limit
      */
-    public void setTimeLimit(int timeLimit) {
-        this.timeLimit = timeLimit;
+    public void setTimeLimit(int startTime, int endTime) {
+        this.timeLimit[0] = startTime;
+        this.timeLimit[1] = endTime;
         this.limitSet = true;
+    }
+
+    /**
+     * Turn off the time limit
+     */
+    public void setTimeLimitOff() {
+        this.limitSet = false;
+    }
+
+    /**
+     * Turn off the time limit
+     */
+    public void checkPlayAllowed(long currentTime) {
+        if (currentTime < timeLimit[0] || currentTime > timeLimit[1]) {
+            this.allowedPlay = false;
+        }
     }
 
     /**
@@ -102,6 +121,7 @@ public class Parent {
         players.add(player);
         updatePlayerCount();
         updateTotalTimePlayed();
+        player.parent = this;
     }
 
     /**

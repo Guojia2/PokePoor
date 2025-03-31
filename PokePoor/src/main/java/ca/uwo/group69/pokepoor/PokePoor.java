@@ -11,7 +11,8 @@ import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
 import ca.uwo.group69.pokepoor.data.users.Pet;
-
+import ca.uwo.group69.pokepoor.data.users.Player;
+import ca.uwo.group69.pokepoor.data.enums.pet.Type;
 
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
@@ -45,7 +46,7 @@ public class PokePoor {
     public static void main(String[] args) throws IOException {
         // Start the game
 
-        pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png")));
+        pet = new Pet(null, Type.BULBASAUR);
 
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();

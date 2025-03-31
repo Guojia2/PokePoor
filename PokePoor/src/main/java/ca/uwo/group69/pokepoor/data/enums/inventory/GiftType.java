@@ -2,7 +2,8 @@ package ca.uwo.group69.pokepoor.data.enums.inventory;
 
 public enum GiftType {
     BRUSH("Brush"),
-    TOY("Toy");
+    TOY("Toy"),
+    DUMBBELL("Dumbbell");
 
     private final String displayName;
 

@@ -3,7 +3,7 @@ package ca.uwo.group69.pokepoor.data.inventory;
 import ca.uwo.group69.pokepoor.data.enums.inventory.GiftType;
 
 public class GiftItem extends InventoryItem {
-    private final int healthBonus;
+    private final int happinessBonus;
 
     public GiftItem(int quantity, GiftType giftType) throws IllegalArgumentException {
         super(quantity);
@@ -11,19 +11,25 @@ public class GiftItem extends InventoryItem {
             case BRUSH -> {
                 setName(giftType.getDisplayName());
                 setDescription("A brush to keep your Pokemon clean.");
-                this.healthBonus = 5;
+                this.happinessBonus = 5;
             }
             case TOY -> {
                 setName(giftType.getDisplayName());
                 setDescription("A toy to keep your Pokemon entertained.");
-                this.healthBonus = 10;
+                this.happinessBonus = 10;
+            }
+
+            case DUMBBELL -> {
+                setName(giftType.getDisplayName());
+                setDescription("A card to keep your Pokemon strong.");
+                this.happinessBonus = 15;
             }
             case null, default -> throw new IllegalArgumentException("Invalid GiftType: " + giftType);
         }
     }
 
     public int getHealthBonus() {
-        return healthBonus;
+        return happinessBonus;
     }
 
     @Override

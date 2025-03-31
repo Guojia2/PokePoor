@@ -1,10 +1,11 @@
 package ca.uwo.group69.pokepoor.users;
 
+import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.users.Pet;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import javax.imageio.ImageIO;
-import java.io.File;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,12 +13,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class PetTest {
 
     // owner player of the pet
-    private final Player player = new Player(new Object()); // Parent class is a stub
+    private final Player player = new Player();
     public Pet instance;
 
     @BeforeEach
     void setUp() throws IOException {
-        instance = new Pet(player,"SQUIRTLE", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png")));
+        instance = new Pet(player, Type.BULBASAUR);
     }
 
     @Test
@@ -133,17 +134,17 @@ class PetTest {
     void getType() throws IOException {
         System.out.println("getType()");
         // check Bulbasaur type
-        instance = new Pet(player,"BULBASAUR", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/bulbasaur.png")));
+        instance = new Pet(player,Type.BULBASAUR);
         String expected = "BULBASAUR";
         String actual = instance.getType();
         assertEquals(expected, actual);
         // check Squirtle type
-        instance = new Pet(player,"SQUIRTLE", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/squirtle.png")));
+        instance = new Pet(player,Type.SQUIRTLE);
         expected = "SQUIRTLE";
         actual = instance.getType();
         assertEquals(expected, actual);
         // check Charmander type
-        instance = new Pet(player,"CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png")));
+        instance = new Pet(player,Type.CHARMANDER);
         expected = "CHARMANDER";
         actual = instance.getType();
         assertEquals(expected, actual);
@@ -189,14 +190,6 @@ class PetTest {
         instance.useHealth(100);
         expected = "DEAD";
         actual = instance.getState();
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    void getPlayer() {
-        System.out.println("getPlayer()");
-        Player expected = instance.getPlayer();
-        Player actual = player;
         assertEquals(expected, actual);
     }
 

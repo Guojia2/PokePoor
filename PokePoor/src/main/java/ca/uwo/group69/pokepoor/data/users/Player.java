@@ -11,18 +11,21 @@ import ca.uwo.group69.pokepoor.data.enums.pet.Type;
 import ca.uwo.group69.pokepoor.data.inventory.InventoryItem;
 
 import java.time.Instant;
+import java.util.Calendar;
 
 public class Player {
 
+    private static final int SECONDS_IN_DAY = 86400;
     private int score;
     private int foodCount;
     private int giftCount;
-    private final long startTime;
-    private long currentTime;
-    protected boolean allowedPlay = true;
+    public final long startTime;
+    public long currentTime;
+    Calendar now = Calendar.getInstance();
+
 
     // TODO: Change this to Parent and Pet once classes are created
-    private Parent parent;
+    protected Parent parent;
     private Pet pet;
     private InventoryItem[] inventoryItems;
 
@@ -36,10 +39,13 @@ public class Player {
         this.foodCount = 3;
         this.giftCount = 3;
 
-        this.startTime = Instant.now().getEpochSecond();
+        int hour = now.get(Calendar.HOUR_OF_DAY);
+        int minute = now.get(Calendar.MINUTE);
+        this.startTime = ((hour * 60) + minute);
+
         this.currentTime = startTime;
 
-        this.inventoryItems = new InventoryItem[10];
+        this.inventoryItems = new InventoryItem[10]; // inventory has 10 item types allowed
 
         // no pets at first
         pet = null;
@@ -77,15 +83,6 @@ public class Player {
     }
 
     /**
-     * Check if the player is authorized to play the game.
-     * @author Josh
-     * @return if the player is allowed to play
-     */
-    public boolean checkPlayAvailability() {
-        return allowedPlay;
-    }
-
-    /**
      * Get the player's inventory items.
      * @author Minh
      * @return inventory items
@@ -93,6 +90,12 @@ public class Player {
     public InventoryItem[] getInventoryItems() {
         return inventoryItems;
     }
+
+    /**
+     * Get the Pet of the player's currently selected game session.
+     * @return Player's pet
+     */
+    public Pet getPet() { return pet; }
 
     /*
      * Manipulation methods
@@ -298,9 +301,7 @@ public class Player {
             if (inventoryItems[i] == null && player.inventoryItems[i] != null) return false;
             if (inventoryItems[i] != null && !inventoryItems[i].equals(player.inventoryItems[i])) return false;
         }
-
-        return allowedPlay == player.allowedPlay;
-
+        return true;
         // TODO: skip this for now since we don't have the Parent and Pet classes
         //return Arrays.equals(pets, player.pets);
     }
