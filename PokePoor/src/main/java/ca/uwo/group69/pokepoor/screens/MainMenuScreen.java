@@ -45,7 +45,7 @@ public class MainMenuScreen extends BaseScreen {
         leftImagePanel.setLayout(new BoxLayout(leftImagePanel, BoxLayout.Y_AXIS));
         leftImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        ImageIcon sprite1 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png");
+        ImageIcon sprite1 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png");
         JLabel topLeftFiller = new JLabel(sprite1);
         topLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(topLeftFiller);
