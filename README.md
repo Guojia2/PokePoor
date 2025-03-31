@@ -14,4 +14,20 @@ No third-party libraries are required other than default libraries included in j
 5. Use Gradle to open the Java project
 
 ## Run the built software
-1. Set the run configuration for PokePoor main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
+1. Set the run configuration for PokePoor.java main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
+2. Run the file PokePoor.java
+
+## How to use the software
+1. Choose a save slot so you can keep track of multiple adventures. You can create, load, and delete save files at any time.
+2. If your pet gets sick or injured, take them to the vet for healing.
+3. Spend time playing with your Pokémon to boost their happiness and loyalty. You can also increase their happiness by giving them gifts!
+4. Don't forget to feed your pets with food
+5. If you pet gets too hungry for too long, they may perish and become DEAD.
+6. Parents can use Parental Controls to limit playtime, view playtime statistics, and revive dead pets
+
+## Parental control access
+1. Go to main menu -> setting -> parental control
+2. If password is not set, prompt to set the password
+3. If password is set, password is requested
+4. Access parental control features
+5. Parental control mode can be turned off in this screen to return to normal player.
