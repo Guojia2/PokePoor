@@ -1,25 +1,34 @@
+/**
+ * @author Michael Quick
+ * @version V1.0
+ * The main menu of the game
+ */
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-import ca.uwo.group69.pokepoor.io.GameKeyListener;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
     private final JPanel buttonPanel;
     private final ArrayList<JButton> buttons;
     private int selectedButton = 0;
 
+    /**
+     * Creates a new main menu screen
+     *
+     * @param game the main class object of the game
+     */
     public MainMenuScreen(PokePoor game) {
         super(game);
+
         // Global padding around the entire screen so components don't touch the window edges
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setLayout(new BorderLayout(16, 32));
@@ -36,7 +45,7 @@ public class MainMenuScreen extends BaseScreen {
         leftImagePanel.setLayout(new BoxLayout(leftImagePanel, BoxLayout.Y_AXIS));
         leftImagePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        ImageIcon sprite1 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png");
+        ImageIcon sprite1 = new ImageIcon("./src/main/java/ca/uwo/group69/pokepoor/res/charmander.png");
         JLabel topLeftFiller = new JLabel(sprite1);
         topLeftFiller.setAlignmentX(Component.CENTER_ALIGNMENT);
         leftImagePanel.add(topLeftFiller);
@@ -89,7 +98,7 @@ public class MainMenuScreen extends BaseScreen {
         title.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
         textPanel.add(title);
 
-        JLabel authors = new JLabel("Michael Quick, Mihn Nguyen, Eunsung Kim, Guojia La, Joshua Muszka");
+        JLabel authors = new JLabel("Michael Quick, Minh Nguyen, Eunsung Kim, Guojia La, Joshua Muszka");
         authors.setHorizontalAlignment(SwingConstants.CENTER);
         authors.setAlignmentX(Component.CENTER_ALIGNMENT);
         authors.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
@@ -105,22 +114,25 @@ public class MainMenuScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
 
-        JButton continueButton = UIFactory.createButton("Continue", buttonDimension, maxDimension);
-        continueButton.addActionListener(e -> {
+        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
+        newButton.addActionListener(e -> {
             dispose();
-            game.setScreen(new GameScreen(game));
             try {
-                game.startGameMusic(); // To change background music upon starting game
-            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
-                System.err.println("Error starting game music! " + ex.getMessage());
+                game.setScreen(new NewScreen(game, this));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
             }
         });
 
-        buttons.add(continueButton);
-
-        JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
-
         buttons.add(newButton);
+
+        JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+        loadButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new LoadScreen(game));
+        });
+
+        buttons.add(loadButton);
 
         JButton settingsButton = UIFactory.createButton("Settings", buttonDimension, maxDimension);
         settingsButton.addActionListener(e -> {
@@ -130,9 +142,11 @@ public class MainMenuScreen extends BaseScreen {
         buttons.add(settingsButton);
 
 
-
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
-
+        tutorialButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new TutorialScreen(game));
+        });
         buttons.add(tutorialButton);
 
         JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);
@@ -198,5 +212,4 @@ public class MainMenuScreen extends BaseScreen {
                 break;
         }
     }
-
 }

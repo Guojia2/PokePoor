@@ -9,7 +9,6 @@ package ca.uwo.group69.pokepoor.data.users;
 
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
-import java.util.Objects;
 
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
 import ca.uwo.group69.pokepoor.data.enums.pet.Type;
@@ -29,6 +28,8 @@ public class Pet extends Rectangle2D.Double {
     private static int max_happiness;
     private static int max_fullness;
     private static int max_sleep;
+
+    private String name;
 
     public boolean isMoving = true;
     public boolean healthWarn = false;
@@ -329,9 +330,22 @@ public class Pet extends Rectangle2D.Double {
         if (this.petType != pet.petType) {
             return false;
         }
-        if (this.petState != pet.petState) {
-            return false;
-        }
-        return Objects.equals(this.sprite, pet.sprite);
+        return this.petState == pet.petState;
+    }
+
+    /**
+     * Get the name of the pet
+     * @return the name of the pet
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Set the name of the pet
+     * @param name - to set the pet
+     */
+    public void setName(String name) {
+        this.name = name;
     }
 }
