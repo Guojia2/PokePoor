@@ -49,7 +49,6 @@ public class GameScreen extends BaseScreen {
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
-        JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
 
         JButton playButton = new JButton("Play");
         playButton.addActionListener(e -> {
@@ -93,7 +92,6 @@ public class GameScreen extends BaseScreen {
             thread.start();
         });
 
-        buttonPanel.add(scoreLabel);
         buttonPanel.add(playButton);
         buttonPanel.add(feedButton);
         buttonPanel.add(petButton);
@@ -211,6 +209,8 @@ public class GameScreen extends BaseScreen {
         g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
         g2.drawString("Sleep", 2*10, 15*10+2);
         g2.drawImage(sleep, barWidth+15, 3*(barHeight+10)+10, null);
+
+        g2.drawString("Score: " + game.getPlayer().getScore(), 10, this.getHeight()-40);
     }
 
 
