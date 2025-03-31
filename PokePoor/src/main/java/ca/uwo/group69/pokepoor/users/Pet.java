@@ -40,6 +40,7 @@ public class Pet extends Rectangle2D.Double {
     public boolean happinessWarn = false;
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
+    public long lastPlayed = 0;
 
     private BufferedImage sprite;
 

@@ -46,14 +46,34 @@ public class GameScreen extends BaseScreen {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
         JLabel scoreLabel = new JLabel("Score: " + game.getPlayer().getScore());
+
         JButton playButton = new JButton("Play");
+        playButton.addActionListener(e -> {
+            game.getPet().addHappiness(30);
+            playButton.setEnabled(false); // disable button
+            playButton.setToolTipText("Must wait 30 seconds between play sessions");
+            game.getPet().lastPlayed = System.currentTimeMillis();
+
+            Thread thread = new Thread(() ->{
+
+                while (System.currentTimeMillis() - game.getPet().lastPlayed < 30000) {}
+                playButton.setEnabled(true); // re-enable button
+                playButton.setToolTipText(null); // remove tool tip
+
+            });
+            thread.start();
+        });
+
         JButton feedButton = new JButton("Feed");
+
         JButton petButton = new JButton("Pet");
+
         JButton vetButton = new JButton("Go to vet");
         vetButton.addActionListener(e -> {
             dispose();
             game.setScreen(new VetScreen(game, this));
         });
+
         buttonPanel.add(scoreLabel);
         buttonPanel.add(playButton);
         buttonPanel.add(feedButton);
