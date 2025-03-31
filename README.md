@@ -10,6 +10,8 @@ No third-party libraries are required other than default libraries included in j
 1. Install jdk 23 or above.
 2. Have a Java IDE ready to run the software (IntelliJ recommended)
 3. Select Java version in the IDE (jdk 23 or above).
-4. Configure and open the parent java project directory, PokePoor, from the .zip file based on your IDE.
+4. Configure and open the PokePoor folder inside group69,  parent java project directory, from the .zip file based on your IDE.
 5. Use Gradle to open the Java project
 
+## Run the built software
+1. Set the run configuration for PokePoor main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
