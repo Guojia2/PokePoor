@@ -16,11 +16,18 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
+    private static final long SCORE_COOLDOWN = 60000;
+    private static final long SLEEP_COOLDOWN = 10000;
+    private static final long HUNGER_COOLDOWN = 5000;
+    private static final long HAPPY_COOLDOWN = 5000;
+
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
     private Rectangle2D.Double bgRect = new Rectangle2D.Double(370, 270, 60.0, 60.0);
-    final private Font font = new Font("Arial", Font.PLAIN, 24);
-    final private Font littleFont = new Font("Arial", Font.BOLD, 20);
+    private final Font font = new Font("Arial", Font.PLAIN, 24);
+    private final Font littleFont = new Font("Arial", Font.BOLD, 20);
+
+    private long lastScoreTime;
 
     BufferedImage health;
     BufferedImage hunger;
@@ -134,6 +141,8 @@ public class GameScreen extends BaseScreen {
         buttonPanel.add(vetButton);
         add(buttonPanel, BorderLayout.PAGE_END);
 
+        lastScoreTime = System.currentTimeMillis();
+
 //        add(UIFactory.createButton("Play", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
 //        add(UIFactory.createButton("Feed", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
 //        add(UIFactory.createButton("Pet", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
@@ -156,19 +165,28 @@ public class GameScreen extends BaseScreen {
 
     @Override
     public void update(double delta) {
-        if (System.currentTimeMillis() - happinessTimer >= 2400) {
+        if (System.currentTimeMillis() - happinessTimer >= HAPPY_COOLDOWN) {
             happinessTimer = System.currentTimeMillis();
             game.getPet().useHappiness(1);
         }
 
-        if (System.currentTimeMillis() - hungerTimer >= 4800) {
+        if (System.currentTimeMillis() - hungerTimer >= HUNGER_COOLDOWN) {
             hungerTimer = System.currentTimeMillis();
             game.getPet().useFullness(1);
         }
 
-        if (System.currentTimeMillis() - sleepTimer >= 7200) {
+        if (System.currentTimeMillis() - sleepTimer >= SLEEP_COOLDOWN) {
             sleepTimer = System.currentTimeMillis();
             game.getPet().useSleep(1);
+        }
+
+        if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
+            lastScoreTime = System.currentTimeMillis();
+            try {
+                game.getPlayer().addScore(10);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
         }
 
         game.getPet().x = 375 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
@@ -242,11 +260,11 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLUE);
         g2.fillRect(10, 3 * (barHeight + 10) + 10, (int) ((game.getPet().getSleep() / (float) Pet.MAX_STATS) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
-        g2.drawString("Sleep", 2*10, 15*10+2);
-        g2.drawImage(sleep, barWidth+15, 3*(barHeight+10)+10, null);
+        g2.drawRect(10, 3 * (barHeight + 10) + 10, barWidth, barHeight);
+        g2.drawString("Sleep", 2 * 10, 15 * 10 + 2);
+        g2.drawImage(sleep, barWidth + 15, 3 * (barHeight + 10) + 10, null);
 
-        g2.drawString("Score: " + game.getPlayer().getScore(), 10, this.getHeight()-40);
+        g2.drawString("Score: " + game.getPlayer().getScore(), 10, this.getHeight() - 40);
     }
 
 
