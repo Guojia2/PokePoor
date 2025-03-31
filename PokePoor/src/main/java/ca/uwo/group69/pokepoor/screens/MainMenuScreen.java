@@ -1,17 +1,20 @@
+/**
+ * @author Michael Quick
+ * @version V1.0
+ * The main menu of the game
+ */
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-import ca.uwo.group69.pokepoor.io.GameKeyListener;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class MainMenuScreen extends BaseScreen {
     private final GameScreen gameScreen;
@@ -19,6 +22,12 @@ public class MainMenuScreen extends BaseScreen {
     private final ArrayList<JButton> buttons;
     private int selectedButton = 0;
 
+    /**
+     * Creates a new main menu screen
+     *
+     * @param game       the main class object of the game
+     * @param gameScreen the game screen object used in the game
+     */
     public MainMenuScreen(PokePoor game, GameScreen gameScreen) {
         super(game);
 
@@ -123,6 +132,10 @@ public class MainMenuScreen extends BaseScreen {
         buttons.add(newButton);
 
         JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+        loadButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new LoadScreen(game));
+        });
 
         buttons.add(loadButton);
 
@@ -132,7 +145,6 @@ public class MainMenuScreen extends BaseScreen {
         });
 
         buttons.add(settingsButton);
-
 
 
         JButton tutorialButton = UIFactory.createButton("Tutorial", buttonDimension, maxDimension);
