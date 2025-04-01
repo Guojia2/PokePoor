@@ -3,7 +3,6 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-import ca.uwo.group69.pokepoor.users.Pet;
 
 import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;

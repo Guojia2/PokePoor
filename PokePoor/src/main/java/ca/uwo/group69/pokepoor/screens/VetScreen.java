@@ -122,10 +122,10 @@ public class VetScreen extends BaseScreen {
 
         JButton putDownButton = UIFactory.createButton("Put pet down (Costs 10 score)", buttonDimension, maxDimension);
         putDownButton.addActionListener(e -> {
-            if (game.getPlayer().getScore() < HEAL_SCORE) {
+            if (game.getCurrentlySelectedPlayer().getScore() < HEAL_SCORE) {
                 JOptionPane.showMessageDialog(null, "You monster.", "Dr. Mangione", JOptionPane.INFORMATION_MESSAGE);
             } else {
-                game.getPet().addHealth(100 - game.getPet().getHealth());
+                game.getCurrentPet().addHealth(100 - game.getCurrentPet().getHealth());
             }
         });
         putDownButton.setFocusable(false);
