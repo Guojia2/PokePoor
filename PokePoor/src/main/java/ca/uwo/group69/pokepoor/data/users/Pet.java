@@ -7,8 +7,11 @@
  */
 package ca.uwo.group69.pokepoor.data.users;
 
+import javax.imageio.ImageIO;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
 import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
@@ -22,7 +25,7 @@ import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
  *
  */
 public class Pet extends Rectangle2D.Double {
-    private final PetType petType;
+    private PetType petType;
     private State petState = State.NORMAL;
     private int health;
     private int happiness;
@@ -32,6 +35,7 @@ public class Pet extends Rectangle2D.Double {
     public static final int LOW_STATS = 80;
     public static final int MID_STATS = 100;
     public static final int HIGH_STATS = 120;
+    public static final int MAX_STATS = 100;
     public int max_health;
     public int max_happiness;
     public int max_fullness;
@@ -49,21 +53,35 @@ public class Pet extends Rectangle2D.Double {
     public long lastPlayed = 0;
     private transient final BufferedImage sprite;
 
+
+    private BufferedImage currentSprite;
+    private BufferedImage normalSprite;
+    private BufferedImage sleepingSprite;
+    private BufferedImage angrySprite;
+    private BufferedImage hungrySprite;
+    final private BufferedImage deadSprite;
+
     /**
      * Constructor for Pet creation
-     * @param player owner Player
      * @param petType Pet type (Bulbasaur, Squirtle, Charmander)
      * @throws IllegalArgumentException exception thrown if pet type is not valid.
      */
-    public Pet(Player player, PetType petType)
-            throws IllegalArgumentException {
-        super(375, 275, 347.0, 382.0);
+    public Pet(PetType petType, BufferedImage sprite)
+            throws IllegalArgumentException, IOException {
+        super(375, 275, 50.0, 50.0);
 
         // Throw exception if pet type is not valid
         if (petType == null) {
             throw new IllegalArgumentException("Invalid pet type");
         }
+        this.normalSprite = sprite;
+        deadSprite = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/Gravestone.png"));
         this.petType = petType;
+
+        this.health = MAX_STATS;
+        this.happiness = MAX_STATS;
+        this.fullness = MAX_STATS;
+        this.sleep = MAX_STATS;
 
         // Load the sprite image based on the pet type
         // TODO: Load actual images instead of creating empty BufferedImages
@@ -272,15 +290,22 @@ public class Pet extends Rectangle2D.Double {
         if (this.health <= 0) {
             this.health = 0;
             this.petState = State.DEAD;
+            this.isMoving = false;
+            this.setSprite(this.deadSprite);
         } else if (this.sleep <= 0) {
             this.sleep = 0;
             this.petState = State.SLEEPING;
             this.health -= HEALTH_PENALTY; // a set number of health points are removed
+            this.setSprite(this.sleepingSprite);
+            this.health -= 10; // a set number of health points are removed
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;
+            this.setSprite(this.hungrySprite);
+            this.health -= 3;
         } else if (this.happiness <= 0) {
             this.happiness = 0;
+            this.setSprite(this.angrySprite);
             this.petState = State.ANGRY;
         }
     }
@@ -308,7 +333,15 @@ public class Pet extends Rectangle2D.Double {
      * @return BufferedImage icon
      */
     public BufferedImage getSprite() {
-        return sprite;
+        return currentSprite;
+    }
+
+    /**
+     * Update the sprite icon of the pet
+     * Used in pet selection menu
+     */
+    public void setSprite(BufferedImage sprite) {
+        this.currentSprite = sprite;
     }
 
     /**
@@ -378,5 +411,28 @@ public class Pet extends Rectangle2D.Double {
      */
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setSprites(BufferedImage normal, BufferedImage sleepy, BufferedImage angry, BufferedImage hungry) {
+        normalSprite = normal;
+        sleepingSprite = sleepy;
+        angrySprite = angry;
+        hungrySprite = hungry;
+    }
+
+    public BufferedImage getNormalSprite() {
+        return normalSprite;
+    }
+
+    public BufferedImage getSleepingSprite() {
+        return sleepingSprite;
+    }
+
+    public BufferedImage getAngrySprite() {
+        return angrySprite;
+    }
+
+    public BufferedImage getHungrySprite() {
+        return hungrySprite;
     }
 }

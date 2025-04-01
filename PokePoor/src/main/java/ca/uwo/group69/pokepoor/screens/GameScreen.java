@@ -16,11 +16,18 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
+    private static final long SCORE_COOLDOWN = 60000;
+    private static final long SLEEP_COOLDOWN = 10000;
+    private static final long HUNGER_COOLDOWN = 5000;
+    private static final long HAPPY_COOLDOWN = 5000;
+
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
     private Rectangle2D.Double bgRect = new Rectangle2D.Double(370, 270, 60.0, 60.0);
-    final private Font font = new Font("Arial", Font.PLAIN, 24);
-    final private Font littleFont = new Font("Arial", Font.BOLD, 20);
+    private final Font font = new Font("Arial", Font.PLAIN, 24);
+    private final Font littleFont = new Font("Arial", Font.BOLD, 20);
+
+    private long lastScoreTime;
 
     BufferedImage health;
     BufferedImage hunger;
@@ -98,8 +105,7 @@ public class GameScreen extends BaseScreen {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 30000) {
-                }
+                while (System.currentTimeMillis() - start < 30000) {}
                 exerciseButton.setEnabled(true); // re-enable button
                 exerciseButton.setToolTipText(null); // remove tool tip
 
@@ -119,9 +125,7 @@ public class GameScreen extends BaseScreen {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 10 * 60000) {
-
-                }
+                while (System.currentTimeMillis() - start < 10 * 60000) {}
                 vetButton.setEnabled(true); // re-enable button
                 vetButton.setToolTipText(null); // remove tool tip
 
@@ -134,6 +138,8 @@ public class GameScreen extends BaseScreen {
         buttonPanel.add(exerciseButton);
         buttonPanel.add(vetButton);
         add(buttonPanel, BorderLayout.PAGE_END);
+
+        lastScoreTime = System.currentTimeMillis();
 
 //        add(UIFactory.createButton("Play", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
 //        add(UIFactory.createButton("Feed", new Dimension(100, 100), new Dimension(100, 100)), BorderLayout.PAGE_END);
@@ -157,23 +163,32 @@ public class GameScreen extends BaseScreen {
 
     @Override
     public void update(double delta) {
-        if (System.currentTimeMillis() - happinessTimer >= 2400) {
+        if (System.currentTimeMillis() - happinessTimer >= HAPPY_COOLDOWN) {
             happinessTimer = System.currentTimeMillis();
             game.getCurrentPet().useHappiness(1);
         }
 
-        if (System.currentTimeMillis() - hungerTimer >= 4800) {
+        if (System.currentTimeMillis() - hungerTimer >= HUNGER_COOLDOWN) {
             hungerTimer = System.currentTimeMillis();
             game.getCurrentPet().useFullness(1);
         }
 
-        if (System.currentTimeMillis() - sleepTimer >= 7200) {
+        if (System.currentTimeMillis() - sleepTimer >= SLEEP_COOLDOWN) {
             sleepTimer = System.currentTimeMillis();
             game.getCurrentPet().useSleep(1);
         }
 
+        if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
+            lastScoreTime = System.currentTimeMillis();
+            try {
+                game.getPlayer().addScore(10);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         game.getCurrentPet().x = 375 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
-        //game.getCurrentPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
+        //game.getPet().y = 275-10*(13*Math.cos(angle)-5*Math.cos(2*angle) - 2*Math.cos(3*angle)-Math.cos(4*angle));
         bgRect.x = 370 - 10 * 16 * Math.sin(angle) * Math.sin(angle) * Math.sin(angle);
         bgRect.y = 270 - 10 * (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
 
@@ -243,11 +258,11 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLUE);
         g2.fillRect(10, 3 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getSleep() / (float) game.getCurrentPet().max_sleep) * barWidth), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 3*(barHeight+10)+10, barWidth, barHeight);
-        g2.drawString("Sleep", 2*10, 15*10+2);
-        g2.drawImage(sleep, barWidth+15, 3*(barHeight+10)+10, null);
+        g2.drawRect(10, 3 * (barHeight + 10) + 10, barWidth, barHeight);
+        g2.drawString("Sleep", 2 * 10, 15 * 10 + 2);
+        g2.drawImage(sleep, barWidth + 15, 3 * (barHeight + 10) + 10, null);
 
-        g2.drawString("Score: " + game.getCurrentlySelectedPlayer().getScore(), 10, this.getHeight()-40);
+        g2.drawString("Score: " + game.getCurrentlySelectedPlayer().getScore(), 10, this.getHeight()- 40);
     }
 
 

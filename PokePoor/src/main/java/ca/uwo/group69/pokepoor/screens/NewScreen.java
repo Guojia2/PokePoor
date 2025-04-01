@@ -19,6 +19,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ public class NewScreen extends BaseScreen {
     private int selectedButton;
     private ImageIcon spritePreview = new ImageIcon();
     private final MainMenuScreen menuScreen;
+    private String type = "charizard";
 
     /**
      * Creates a new game creation screen
@@ -93,6 +95,7 @@ public class NewScreen extends BaseScreen {
         charButton.addActionListener(e -> {
             System.out.println("charizard");
             game.setCurrentPet(PetType.CHARIZARD);
+            type = "charizard";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
             } catch (IOException ex) {
@@ -106,6 +109,7 @@ public class NewScreen extends BaseScreen {
         mikuButton.addActionListener(e -> {
             System.out.println("hatsune miku");
             game.setCurrentPet(PetType.MIKU);
+            type = "miku";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
             } catch (IOException ex) {
@@ -121,6 +125,7 @@ public class NewScreen extends BaseScreen {
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
             game.setCurrentPet(PetType.CERBERUS);
+            type = "cerberus";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
             } catch (IOException ex) {
@@ -134,6 +139,7 @@ public class NewScreen extends BaseScreen {
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
             game.setCurrentPet(PetType.SQUIRREL);
+            type = "alvin";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
             } catch (IOException ex) {
@@ -147,6 +153,7 @@ public class NewScreen extends BaseScreen {
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
             game.setCurrentPet(PetType.FANCY);
+            type = "pants";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
             } catch (IOException ex) {
@@ -160,6 +167,7 @@ public class NewScreen extends BaseScreen {
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
             game.setCurrentPet(PetType.WALLET);
+            type = "wallet";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
             } catch (IOException ex) {
@@ -232,6 +240,19 @@ public class NewScreen extends BaseScreen {
             else
                 game.getCurrentPet().setName(petName.getText());
             //currentPet.setSprite((BufferedImage) (spritePreview.getImage()));
+                game.getCurrentPet().setName(petName.getText());
+            game.getCurrentPet().setSprite((BufferedImage) (spritePreview.getImage()));
+            System.out.println(FILEPATH + type + ".png");
+            try {
+                game.getCurrentPet().setSprites(
+                        ImageIO.read(new File(FILEPATH + type + ".png")),
+                        ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                        ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                        ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                );
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
             game.setScreen(new GameScreen(game));
             System.out.println(game.getCurrentPet().getName());
 

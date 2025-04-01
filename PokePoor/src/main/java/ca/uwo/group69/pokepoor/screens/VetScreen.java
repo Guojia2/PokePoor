@@ -6,12 +6,16 @@ import ca.uwo.group69.pokepoor.io.GameKeys;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import javax.swing.text.DefaultStyledDocument;
+import javax.swing.text.html.HTMLDocument;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
 public class VetScreen extends BaseScreen {
+    // Required score to do the healing
+    private static final int HEAL_SCORE = 9999;
     private final ArrayList<JButton> buttons;
     private int selectedButton;
     private GameScreen screen;
@@ -106,6 +110,13 @@ public class VetScreen extends BaseScreen {
 
         // Create buttons and add them to the buttons list
         JButton healButton = UIFactory.createButton("Heal pet (Costs 9999 score)", buttonDimension, maxDimension);
+        healButton.addActionListener(e -> {
+            if (game.getPlayer().getScore() < HEAL_SCORE) {
+                JOptionPane.showMessageDialog(null, "Your health claim was denied (score too low)", "Dr. Mangione", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                game.getPet().addHealth(100 - game.getPet().getHealth());
+            }
+        });
         healButton.setFocusable(false);
         buttons.add(healButton);
 
@@ -114,6 +125,9 @@ public class VetScreen extends BaseScreen {
         buttons.add(homeButton);
 
         JButton putDownButton = UIFactory.createButton("Put pet down (Costs 10 score)", buttonDimension, maxDimension);
+        putDownButton.addActionListener(e -> {
+            System.err.println("You monster.");
+        });
         putDownButton.setFocusable(false);
         buttons.add(putDownButton);
 
