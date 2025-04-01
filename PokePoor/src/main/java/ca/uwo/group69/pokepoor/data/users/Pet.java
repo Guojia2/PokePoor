@@ -52,7 +52,8 @@ public class Pet extends Rectangle2D.Double {
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
     public long lastPlayed = 0;
-    private transient final BufferedImage sprite;
+    private transient BufferedImage sprite;
+    private String spritePathDir;
 
 
     private transient BufferedImage currentSprite;
@@ -88,42 +89,48 @@ public class Pet extends Rectangle2D.Double {
         // TODO: Load actual images instead of creating empty BufferedImages
         switch (petType) {
             case CHARIZARD:
-                this.sprite = ImageIO.read(new File(FILEPATH + "charizard.png"));
+                spritePathDir = FILEPATH + "charizard.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = HIGH_STATS;
                 break;
             case MIKU:
-                this.sprite = ImageIO.read(new File(FILEPATH + "miku.png"));
+                spritePathDir = FILEPATH + "miku.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;
                 this.fullness = LOW_STATS;
                 this.sleep = MID_STATS;
                 break;
             case CERBERUS:
-                this.sprite = ImageIO.read(new File(FILEPATH + "cerberus.png"));
+                spritePathDir = FILEPATH + "cerberus.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = HIGH_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = LOW_STATS;
                 break;
             case SQUIRREL:
-                this.sprite = ImageIO.read(new File(FILEPATH + "squirrel.png"));
+                spritePathDir = FILEPATH + "squirrel.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = HIGH_STATS;
                 this.sleep = MID_STATS;
                 break;
             case FANCY:
-                this.sprite = ImageIO.read(new File(FILEPATH + "fancy.png"));
+                spritePathDir = FILEPATH + "fancy.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = LOW_STATS;
                 break;
             case WALLET:
-                this.sprite = ImageIO.read(new File(FILEPATH + "wallet.png"));
+                spritePathDir = FILEPATH + "wallet.png";
+                this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = MID_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = HIGH_STATS;
@@ -161,6 +168,13 @@ public class Pet extends Rectangle2D.Double {
     public void useHealth(int health) {
         this.health -= health;
         this.checkState();
+    }
+
+    /**
+     *
+     */
+    public void reAssembleSprites() throws IOException {
+        this.sprite = ImageIO.read(new File(spritePathDir));
     }
 
     /**

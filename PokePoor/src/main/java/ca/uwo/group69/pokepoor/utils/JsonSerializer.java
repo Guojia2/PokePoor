@@ -11,6 +11,7 @@
 package ca.uwo.group69.pokepoor.utils;
 
 import ca.uwo.group69.pokepoor.data.users.Parent;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -47,6 +48,12 @@ public class JsonSerializer {
             FileReader fileReader = new FileReader(filePath);
             Reader reader = new BufferedReader(fileReader);
             loadedData = gson.fromJson(reader, Parent.class);
+
+            // For each player. If the player is not null, reasemble the pet sprite
+            for (Player player : loadedData.getPlayers()) {
+                if (player == null) continue;
+                player.getPet().reAssembleSprites();
+            }
             fileReader.close();
         }
         catch (Exception e) {

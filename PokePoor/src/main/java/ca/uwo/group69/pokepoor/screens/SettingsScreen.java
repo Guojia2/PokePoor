@@ -32,7 +32,6 @@ public class SettingsScreen extends BaseScreen {
 
     private final JPanel cardPanel;
     private String currentCard = "main";
-    private Player[] players;
 
     public SettingsScreen(PokePoor game, MainMenuScreen menuScreen) {
         super(game);
@@ -83,9 +82,6 @@ public class SettingsScreen extends BaseScreen {
         // Request focus so that key events are received.
         setFocusable(true);
         requestFocusInWindow();
-
-        // Point the player list to the one given in the game instance
-        players = game.getParent().getPlayers();
     }
 
     // Creates the title panel (used at the top of every screen)
@@ -376,7 +372,7 @@ public class SettingsScreen extends BaseScreen {
 
         JPanel slotsPanel = new JPanel(new GridLayout(1, 3, 10, 10));
         for (int i = 0; i < 3; i++) {
-            slotsPanel.add(createSaveSlotPanel(i, players));
+            slotsPanel.add(createSaveSlotPanel(i, game.getParent().getPlayers()));
         }
         panel.add(slotsPanel, BorderLayout.CENTER);
 
