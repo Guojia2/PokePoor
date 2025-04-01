@@ -114,7 +114,7 @@ public class VetScreen extends BaseScreen {
             if (game.getCurrentlySelectedPlayer().getScore() < HEAL_SCORE) {
                 JOptionPane.showMessageDialog(null, "Your health claim was denied (score too low)", "Dr. Mangione", JOptionPane.INFORMATION_MESSAGE);
             } else {
-                //game.getCurrentlySelectedPlayer().addHealth(100 - game.getCurrentPet().getHealth());
+                game.getCurrentPet().addHealth(100 - game.getCurrentPet().getHealth());
             }
         });
         healButton.setFocusable(false);
