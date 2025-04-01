@@ -10,6 +10,7 @@ package ca.uwo.group69.pokepoor.data.users;
 import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.inventory.InventoryItem;
 
+import java.io.IOException;
 import java.time.Instant;
 
 public class Player {
@@ -164,7 +165,15 @@ public class Player {
         if (pet != null) {
             throw new RuntimeException("Player already has a pet.");
         }
-        this.pet = new Pet(this, petType);
+        try {
+            this.pet = new Pet(petType, null);
+        }
+        catch (IOException e) {
+            throw new RuntimeException("Error creating pet: " + e.getMessage());
+        }
+        catch (IllegalArgumentException e) {
+            throw new RuntimeException("Error creating pet: " + e.getMessage());
+        }
     }
 
     /**

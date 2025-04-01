@@ -181,7 +181,7 @@ public class GameScreen extends BaseScreen {
         if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
             lastScoreTime = System.currentTimeMillis();
             try {
-                game.getPlayer().addScore(10);
+                game.getCurrentlySelectedPlayer().addScore(10);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }

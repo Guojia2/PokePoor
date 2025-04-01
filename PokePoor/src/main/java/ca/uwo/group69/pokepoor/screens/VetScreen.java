@@ -111,10 +111,10 @@ public class VetScreen extends BaseScreen {
         // Create buttons and add them to the buttons list
         JButton healButton = UIFactory.createButton("Heal pet (Costs 9999 score)", buttonDimension, maxDimension);
         healButton.addActionListener(e -> {
-            if (game.getPlayer().getScore() < HEAL_SCORE) {
+            if (game.getCurrentlySelectedPlayer().getScore() < HEAL_SCORE) {
                 JOptionPane.showMessageDialog(null, "Your health claim was denied (score too low)", "Dr. Mangione", JOptionPane.INFORMATION_MESSAGE);
             } else {
-                game.getPet().addHealth(100 - game.getPet().getHealth());
+                //game.getCurrentlySelectedPlayer().addHealth(100 - game.getCurrentPet().getHealth());
             }
         });
         healButton.setFocusable(false);

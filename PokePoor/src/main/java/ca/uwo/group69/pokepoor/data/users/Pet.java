@@ -31,6 +31,7 @@ public class Pet extends Rectangle2D.Double {
     private int happiness;
     private int fullness;
     private int sleep;
+    private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
 
     public static final int LOW_STATS = 80;
     public static final int MID_STATS = 100;
@@ -54,12 +55,12 @@ public class Pet extends Rectangle2D.Double {
     private transient final BufferedImage sprite;
 
 
-    private BufferedImage currentSprite;
-    private BufferedImage normalSprite;
-    private BufferedImage sleepingSprite;
-    private BufferedImage angrySprite;
-    private BufferedImage hungrySprite;
-    final private BufferedImage deadSprite;
+    private transient BufferedImage currentSprite;
+    private transient BufferedImage normalSprite;
+    private transient BufferedImage sleepingSprite;
+    private transient BufferedImage angrySprite;
+    private transient BufferedImage hungrySprite;
+    private transient BufferedImage deadSprite;
 
     /**
      * Constructor for Pet creation
@@ -87,42 +88,42 @@ public class Pet extends Rectangle2D.Double {
         // TODO: Load actual images instead of creating empty BufferedImages
         switch (petType) {
             case CHARIZARD:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "charizard.png"));
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = HIGH_STATS;
                 break;
             case MIKU:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "miku.png"));
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;
                 this.fullness = LOW_STATS;
                 this.sleep = MID_STATS;
                 break;
             case CERBERUS:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "cerberus.png"));
                 this.health = HIGH_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = LOW_STATS;
                 break;
             case SQUIRREL:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "squirrel.png"));
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = HIGH_STATS;
                 this.sleep = MID_STATS;
                 break;
             case FANCY:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "fancy.png"));
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;
                 this.fullness = MID_STATS;
                 this.sleep = LOW_STATS;
                 break;
             case WALLET:
-                this.sprite = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+                this.sprite = ImageIO.read(new File(FILEPATH + "wallet.png"));
                 this.health = MID_STATS;
                 this.happiness = MID_STATS;
                 this.fullness = HIGH_STATS;
