@@ -8,6 +8,7 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
+import ca.uwo.group69.pokepoor.utils.JsonSerializer;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -114,7 +115,25 @@ public class MainMenuScreen extends BaseScreen {
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
         int gap = 20;
 
+
+        // If the player list is all valid players, grey out the new game button (disable the JButton)
         JButton newButton = UIFactory.createButton("New Game", buttonDimension, maxDimension);
+
+        // By default, the button is disabled for new game.
+        newButton.setEnabled(false);
+        newButton.setForeground(Color.GRAY);
+
+        // Check if there are any players inside the player list. If there are, enable the button
+        if (game.getParent().getPlayers() != null) {
+            for (int i = 0; i < game.getParent().getPlayers().length; i++) {
+                if (game.getParent().getPlayers()[i] == null) {
+                    newButton.setEnabled(true);
+                    newButton.setForeground(Color.BLACK);
+                    break;
+                }
+            }
+        }
+
         newButton.addActionListener(e -> {
             dispose();
             try {
@@ -126,7 +145,24 @@ public class MainMenuScreen extends BaseScreen {
 
         buttons.add(newButton);
 
+        // If the player list is empty or null, grey out the load game button (disable the JButton)
         JButton loadButton = UIFactory.createButton("Load Game", buttonDimension, maxDimension);
+
+        // By default, the button is disabled for load game.
+        loadButton.setEnabled(false);
+        loadButton.setForeground(Color.GRAY);
+
+        // Check if there are any players inside the player list. If there are, enable the button
+        if (game.getParent().getPlayers() != null) {
+            for (int i = 0; i < game.getParent().getPlayers().length; i++) {
+                if (game.getParent().getPlayers()[i] != null) {
+                    loadButton.setEnabled(true);
+                    loadButton.setForeground(Color.BLACK);
+                    break;
+                }
+            }
+        }
+
         loadButton.addActionListener(e -> {
             dispose();
             game.setScreen(new LoadScreen(game));
@@ -151,6 +187,7 @@ public class MainMenuScreen extends BaseScreen {
 
         JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);
         exitButton.addActionListener(e -> {
+            JsonSerializer.writeToJson(game.getParent(), game.saveFileLocation);
             dispose();
             game.stop();
         });

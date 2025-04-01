@@ -7,6 +7,8 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
@@ -40,6 +42,9 @@ public class NewScreen extends BaseScreen {
     public NewScreen(PokePoor game, MainMenuScreen menuScreen) throws IOException {
         super(game);
         this.menuScreen = menuScreen;
+
+        // Make a new player!
+        game.setCurrentlySelectedPlayer(new Player());
 
         buttons = new ArrayList<>();
         selectedButton = 0;
@@ -88,6 +93,8 @@ public class NewScreen extends BaseScreen {
         JButton charButton = UIFactory.createButton("Charizard", buttonDimension, maxDimension);
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
+            System.out.println("charizard");
+            game.setCurrentPet(PetType.CHARIZARD);
             type = "charizard";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
@@ -100,6 +107,8 @@ public class NewScreen extends BaseScreen {
         JButton mikuButton = UIFactory.createButton("Hatsune Miku", buttonDimension, maxDimension);
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
+            System.out.println("hatsune miku");
+            game.setCurrentPet(PetType.MIKU);
             type = "miku";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
@@ -114,6 +123,8 @@ public class NewScreen extends BaseScreen {
         JButton cerbButton = UIFactory.createButton("Cerberus", buttonDimension, maxDimension);
         cerbButton.setFocusable(false);
         cerbButton.addActionListener(e -> {
+            System.out.println("cerb");
+            game.setCurrentPet(PetType.CERBERUS);
             type = "cerberus";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
@@ -126,6 +137,8 @@ public class NewScreen extends BaseScreen {
         JButton squirrelButton = UIFactory.createButton("Squirrel", buttonDimension, maxDimension);
         squirrelButton.setFocusable(false);
         squirrelButton.addActionListener(e -> {
+            System.out.println("squirrel");
+            game.setCurrentPet(PetType.SQUIRREL);
             type = "alvin";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
@@ -138,6 +151,8 @@ public class NewScreen extends BaseScreen {
         JButton pantsButton = UIFactory.createButton("Fancy Pants", buttonDimension, maxDimension);
         pantsButton.setFocusable(false);
         pantsButton.addActionListener(e -> {
+            System.out.println("pants");
+            game.setCurrentPet(PetType.FANCY);
             type = "pants";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
@@ -150,6 +165,8 @@ public class NewScreen extends BaseScreen {
         JButton walletButton = UIFactory.createButton("Wallet", buttonDimension, maxDimension);
         walletButton.setFocusable(false);
         walletButton.addActionListener(e -> {
+            System.out.println("wallet");
+            game.setCurrentPet(PetType.WALLET);
             type = "wallet";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
@@ -219,13 +236,15 @@ public class NewScreen extends BaseScreen {
             dispose();
 
             if (petName.getText().equals("Enter Your Pet's Name!") || petName.getText().isEmpty())
-                game.getPet().setName("Unnamed pet");
+                game.getCurrentPet().setName("Unnamed pet");
             else
-                game.getPet().setName(petName.getText());
-            game.getPet().setSprite((BufferedImage) (spritePreview.getImage()));
+                game.getCurrentPet().setName(petName.getText());
+            //currentPet.setSprite((BufferedImage) (spritePreview.getImage()));
+                game.getCurrentPet().setName(petName.getText());
+            game.getCurrentPet().setSprite((BufferedImage) (spritePreview.getImage()));
             System.out.println(FILEPATH + type + ".png");
             try {
-                game.getPet().setSprites(
+                game.getCurrentPet().setSprites(
                         ImageIO.read(new File(FILEPATH + type + ".png")),
                         ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
                         ImageIO.read(new File(FILEPATH + type + "_angry.png")),
@@ -235,7 +254,7 @@ public class NewScreen extends BaseScreen {
                 throw new RuntimeException(ex);
             }
             game.setScreen(new GameScreen(game));
-            System.out.println(game.getPet().getName());
+            System.out.println(game.getCurrentPet().getName());
 
         });
         buttons.add(confirmButton);

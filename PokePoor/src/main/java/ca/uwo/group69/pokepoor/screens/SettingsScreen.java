@@ -2,11 +2,10 @@ package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.data.GameData;
-import ca.uwo.group69.pokepoor.data.SaveData;
 import ca.uwo.group69.pokepoor.data.enums.GameModes;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
-import ca.uwo.group69.pokepoor.users.Player;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,6 +32,7 @@ public class SettingsScreen extends BaseScreen {
 
     private final JPanel cardPanel;
     private String currentCard = "main";
+    private Player[] players;
 
     public SettingsScreen(PokePoor game, MainMenuScreen menuScreen) {
         super(game);
@@ -83,6 +83,9 @@ public class SettingsScreen extends BaseScreen {
         // Request focus so that key events are received.
         setFocusable(true);
         requestFocusInWindow();
+
+        // Point the player list to the one given in the game instance
+        players = game.getParent().getPlayers();
     }
 
     // Creates the title panel (used at the top of every screen)
@@ -371,15 +374,9 @@ public class SettingsScreen extends BaseScreen {
         title.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
         panel.add(title, BorderLayout.PAGE_START);
 
-        // For demonstration, simulate three save slots.
-        SaveData[] saves = new SaveData[3];
-        saves[0] = new SaveData(new Player("Alice"), new GameData("Game1", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
-        saves[1] = new SaveData(new Player("Bob"), new GameData("Game2", GameModes.SINGLEPLAYER, System.currentTimeMillis()));
-        saves[2] = null; // empty slot
-
         JPanel slotsPanel = new JPanel(new GridLayout(1, 3, 10, 10));
         for (int i = 0; i < 3; i++) {
-            slotsPanel.add(createSaveSlotPanel(i, saves));
+            slotsPanel.add(createSaveSlotPanel(i, players));
         }
         panel.add(slotsPanel, BorderLayout.CENTER);
 
@@ -396,17 +393,17 @@ public class SettingsScreen extends BaseScreen {
     }
 
     // Helper to create a single save slot panel (unchanged)
-    private JPanel createSaveSlotPanel(int slot, SaveData[] saves) {
+    private JPanel createSaveSlotPanel(int slot, Player[] playerSlots) {
         JPanel slotPanel = new JPanel();
         slotPanel.setLayout(new BoxLayout(slotPanel, BoxLayout.PAGE_AXIS));
         slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slot + 1)));
 
-        if (saves[slot] == null) {
+        if (playerSlots[slot] == null) {
             JLabel emptyLabel = new JLabel("Empty Slot");
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(emptyLabel);
         } else {
-            JLabel infoLabel = new JLabel(saves[slot].toString());
+            JLabel infoLabel = new JLabel(playerSlots[slot].toString());
             infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(infoLabel);
         }
@@ -418,7 +415,7 @@ public class SettingsScreen extends BaseScreen {
         deleteButton.addActionListener(e -> {
             int confirmed = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete this save?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
             if (confirmed == JOptionPane.YES_OPTION) {
-                saves[slot] = null;
+                playerSlots[slot] = null;
                 slotPanel.removeAll();
                 slotPanel.setBorder(BorderFactory.createTitledBorder("Slot " + (slot + 1)));
                 JLabel emptyLabel = new JLabel("Empty Slot");

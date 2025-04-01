@@ -7,15 +7,15 @@
 
 package ca.uwo.group69.pokepoor;
 
+import ca.uwo.group69.pokepoor.data.users.Parent;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
-import ca.uwo.group69.pokepoor.screens.GameScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
-import ca.uwo.group69.pokepoor.screens.VetScreen;
-import ca.uwo.group69.pokepoor.users.Pet;
-import ca.uwo.group69.pokepoor.users.Player;
+import ca.uwo.group69.pokepoor.data.users.Pet;
+import ca.uwo.group69.pokepoor.data.users.Player;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
+import ca.uwo.group69.pokepoor.utils.JsonSerializer;
 
-import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import javax.swing.*;
 import java.awt.event.WindowEvent;
@@ -36,8 +36,7 @@ public class PokePoor {
     private Clip clip;
     String fileName;
 
-    private static Pet pet;
-    private static Player player;
+    public String saveFileLocation = "src/main/saves/jsonTestWrite.json";
 
     // Volatile for thread safety
     private volatile boolean running = false;
@@ -46,12 +45,17 @@ public class PokePoor {
     private BaseScreen lastScreen;
     private boolean audioEnabled;
 
+    // Parent class for parental controls
+    private Parent parent;
+
+    // Field for currently selected player
+    private Player currentlySelectedPlayer;
+
+    // Field for currently selected pet
+    private Pet currentPet;
+
     public static void main(String[] args) throws IOException {
         // Start the game
-
-        pet = new Pet(null, "CHARMANDER", ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png")));
-        player = new Player(null); //TODO: add parent
-
         SwingUtilities.invokeLater(() -> {
             PokePoor game = new PokePoor();
             game.start();
@@ -62,6 +66,13 @@ public class PokePoor {
      * Constructor for the game
      */
     public PokePoor() {
+        // Point the parent to the player object
+        parent = JsonSerializer.readFromJson(saveFileLocation);
+
+        if (parent == null) {
+            parent = new Parent("verysecure");
+        }
+
         frame = new JFrame("PokePoor V1.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 600);
@@ -79,7 +90,6 @@ public class PokePoor {
         frame.setFocusable(true);
     }
 
-
     // TODO Likely we will want to move thread and other management style methods to a separate game manager class
 
     /**
@@ -95,13 +105,12 @@ public class PokePoor {
 
         // Logic thread: updates game state and schedules repaints
         logicThread = new Thread(() -> {
-
             while (running) {
                 long now = System.nanoTime();
                 delta.updateAndGet(v -> (v + (now - lastTime.get()) / tickDuration));
                 lastTime.set(now);
 
-                // If the correct amount of time has passed, update the screen and stats
+                // If the correct amount of time has passed, update the screen
                 if (delta.get() >= 1) {
                     if (currentScreen != null) {
                         currentScreen.update(delta.get());
@@ -263,10 +272,6 @@ public class PokePoor {
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
-    public Pet getPet() {
-        return pet;
-    }
-
     public void resize(int width, int height) {
         frame.setSize(width, height);
         frame.validate(); // Ensures the layout is updated
@@ -312,8 +317,44 @@ public class PokePoor {
         return 0;
     }
 
-    public Player getPlayer() {
-        return player;
+    /**
+     * Get the parent object
+     * @return parent object
+     */
+    public Parent getParent() {
+        return parent;
+    }
+
+    /**
+     * Get the currently selected player
+     * @return currently selected player
+     */
+    public Player getCurrentlySelectedPlayer() {
+        return currentlySelectedPlayer;
+    }
+
+    /**
+     * Set the currently selected player
+     */
+    public void setCurrentlySelectedPlayer(Player playerRef) {
+        this.getParent().addPlayer(playerRef);
+        this.currentlySelectedPlayer = playerRef;
+        this.currentPet = playerRef.getPet();
+    }
+
+    /**
+     * Get the current pet
+     */
+    public Pet getCurrentPet() {
+        currentPet = currentlySelectedPlayer.getPet();
+        return currentPet;
+    }
+
+    /**
+     * Set the current pet
+     */
+    public void setCurrentPet(PetType petType) {
+        currentlySelectedPlayer.addPet(petType);
+        currentPet = currentlySelectedPlayer.getPet();
     }
 }
-

@@ -5,7 +5,7 @@
  * @version 1.0
  * @see "Player class"
  */
-package ca.uwo.group69.pokepoor.users;
+package ca.uwo.group69.pokepoor.data.users;
 
 import javax.imageio.ImageIO;
 import java.awt.geom.Rectangle2D;
@@ -13,64 +13,131 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
+import ca.uwo.group69.pokepoor.data.enums.pet.State;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
+
+/**
+ * Class for each Pet of the PokePoor game.
+ *
+ * <p>Containing pet statistics (health, happiness, fullness, happiness),
+ * its type (Normal, Angry, Hungry, Sleeping, Dead), and its type
+ * (Charizard, Miku, Cerberus, Squirrel, Fancy, Wallet).</p>
+ *
+ */
 public class Pet extends Rectangle2D.Double {
-
-    enum State {
-        NORMAL,
-        SLEEPING,
-        HUNGRY,
-        ANGRY,
-        DEAD
-    }
-
-    enum Type {
-        BULBASAUR,
-        SQUIRTLE,
-        CHARMANDER
-    }
-
-    private final Type petType;
+    private PetType petType;
     private State petState = State.NORMAL;
     private int health;
     private int happiness;
     private int fullness;
     private int sleep;
-    private final Player player;
+    private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
+
+    public static final int LOW_STATS = 80;
+    public static final int MID_STATS = 100;
+    public static final int HIGH_STATS = 120;
     public static final int MAX_STATS = 100;
+    public int max_health;
+    public int max_happiness;
+    public int max_fullness;
+    public int max_sleep;
+
+    public static final int HEALTH_PENALTY = 10;
+
     private String name;
+
     public boolean isMoving = true;
     public boolean healthWarn = false;
     public boolean happinessWarn = false;
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
+    public long lastPlayed = 0;
+    private transient final BufferedImage sprite;
 
 
-    private BufferedImage currentSprite;
-    private BufferedImage normalSprite;
-    private BufferedImage sleepingSprite;
-    private BufferedImage angrySprite;
-    private BufferedImage hungrySprite;
-    final private BufferedImage deadSprite;
+    private transient BufferedImage currentSprite;
+    private transient BufferedImage normalSprite;
+    private transient BufferedImage sleepingSprite;
+    private transient BufferedImage angrySprite;
+    private transient BufferedImage hungrySprite;
+    private transient BufferedImage deadSprite;
 
     /**
      * Constructor for Pet creation
-     * @param player owner Player
-     * @param type Pet type (Bulbasaur, Squirtle, Charmander)
-     * @param sprite BufferedImage spirte
+     * @param petType Pet type (Bulbasaur, Squirtle, Charmander)
      * @throws IllegalArgumentException exception thrown if pet type is not valid.
      */
-    public Pet(Player player, String type, BufferedImage sprite)
+    public Pet(PetType petType, BufferedImage sprite)
             throws IllegalArgumentException, IOException {
         super(375, 275, 50.0, 50.0);
+
+        // Throw exception if pet type is not valid
+        if (petType == null) {
+            throw new IllegalArgumentException("Invalid pet type");
+        }
         this.normalSprite = sprite;
         deadSprite = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/Gravestone.png"));
+        this.petType = petType;
 
-        this.player = player;
         this.health = MAX_STATS;
         this.happiness = MAX_STATS;
         this.fullness = MAX_STATS;
         this.sleep = MAX_STATS;
-        this.petType = Type.valueOf(type); // may throw IllegalArgumentException if type is not in enum Type
+
+        // Load the sprite image based on the pet type
+        // TODO: Load actual images instead of creating empty BufferedImages
+        switch (petType) {
+            case CHARIZARD:
+                this.sprite = ImageIO.read(new File(FILEPATH + "charizard.png"));
+                this.health = LOW_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = HIGH_STATS;
+                break;
+            case MIKU:
+                this.sprite = ImageIO.read(new File(FILEPATH + "miku.png"));
+                this.health = MID_STATS;
+                this.happiness = HIGH_STATS;
+                this.fullness = LOW_STATS;
+                this.sleep = MID_STATS;
+                break;
+            case CERBERUS:
+                this.sprite = ImageIO.read(new File(FILEPATH + "cerberus.png"));
+                this.health = HIGH_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = LOW_STATS;
+                break;
+            case SQUIRREL:
+                this.sprite = ImageIO.read(new File(FILEPATH + "squirrel.png"));
+                this.health = LOW_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = HIGH_STATS;
+                this.sleep = MID_STATS;
+                break;
+            case FANCY:
+                this.sprite = ImageIO.read(new File(FILEPATH + "fancy.png"));
+                this.health = MID_STATS;
+                this.happiness = HIGH_STATS;
+                this.fullness = MID_STATS;
+                this.sleep = LOW_STATS;
+                break;
+            case WALLET:
+                this.sprite = ImageIO.read(new File(FILEPATH + "wallet.png"));
+                this.health = MID_STATS;
+                this.happiness = MID_STATS;
+                this.fullness = HIGH_STATS;
+                this.sleep = LOW_STATS;
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid pet type");
+
+        }
+        max_health = this.health;
+        max_happiness = this.happiness;
+        max_fullness = this.fullness;
+        max_sleep = this.sleep;
+
     }
 
     /**
@@ -80,8 +147,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addHealth(int health) {
         this.health += health;
-        if (this.health > MAX_STATS) {
-            this.health = MAX_STATS;
+        if (this.health > max_health) {
+            this.health = max_health;
         }
         this.checkRestoreNormal();
     }
@@ -103,8 +170,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addHappiness(int happiness) {
         this.happiness += happiness;
-        if (this.happiness > MAX_STATS) {
-            this.happiness = MAX_STATS;
+        if (this.happiness > max_happiness) {
+            this.happiness = max_happiness;
         }
         this.checkRestoreNormal();
 
@@ -127,8 +194,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addFullness(int fullness) {
         this.fullness += fullness;
-        if (this.fullness > MAX_STATS) {
-            this.fullness = MAX_STATS;
+        if (this.fullness > max_fullness) {
+            this.fullness = max_fullness;
         }
         this.checkRestoreNormal();
     }
@@ -150,8 +217,8 @@ public class Pet extends Rectangle2D.Double {
      */
     public void addSleep(int sleep) {
         this.sleep += sleep;
-        if (this.sleep > MAX_STATS) {
-            this.sleep = MAX_STATS;
+        if (this.sleep > max_sleep) {
+            this.sleep = max_sleep;
         }
         this.checkRestoreNormal();
     }
@@ -229,6 +296,7 @@ public class Pet extends Rectangle2D.Double {
         } else if (this.sleep <= 0) {
             this.sleep = 0;
             this.petState = State.SLEEPING;
+            this.health -= HEALTH_PENALTY; // a set number of health points are removed
             this.setSprite(this.sleepingSprite);
             this.health -= 10; // a set number of health points are removed
         } else if (this.fullness <= 0) {
@@ -262,14 +330,6 @@ public class Pet extends Rectangle2D.Double {
     }
 
     /**
-     * Get owner Player of the Pet
-     * @return owner Player
-     */
-    public Player getPlayer() {
-        return this.player;
-    }
-
-    /**
      * Get BufferedImage Icon of the Pet
      * @return BufferedImage icon
      */
@@ -291,15 +351,56 @@ public class Pet extends Rectangle2D.Double {
      *
      */
     public void checkUnder25() {
-        healthWarn = this.health < MAX_STATS / 4;
-        happinessWarn = this.happiness < MAX_STATS / 4;
-        fullnessWarn = this.fullness < MAX_STATS / 4;
-        sleepWarn = this.fullness < MAX_STATS / 4;
+        healthWarn = this.health < max_health / 4;
+        happinessWarn = this.happiness < max_happiness / 4;
+        fullnessWarn = this.fullness < max_fullness / 4;
+        sleepWarn = this.fullness < max_sleep / 4;
+    }
+    @Override
+     public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Pet pet = (Pet) obj;
+        if (this.health != pet.health) {
+            return false;
+        }
+        if (this.happiness != pet.happiness) {
+            return false;
+        }
+        if (this.fullness != pet.fullness) {
+            return false;
+        }
+        if (this.sleep != pet.sleep) {
+            return false;
+        }
+        if (this.isMoving != pet.isMoving) {
+            return false;
+        }
+        if (this.healthWarn != pet.healthWarn) {
+            return false;
+        }
+        if (this.happinessWarn != pet.happinessWarn) {
+            return false;
+        }
+        if (this.fullnessWarn != pet.fullnessWarn) {
+            return false;
+        }
+        if (this.sleepWarn != pet.sleepWarn) {
+            return false;
+        }
+        if (this.petType != pet.petType) {
+            return false;
+        }
+        return this.petState == pet.petState;
     }
 
     /**
      * Get the name of the pet
-     * @return
+     * @return the name of the pet
      */
     public String getName() {
         return name;
@@ -307,7 +408,7 @@ public class Pet extends Rectangle2D.Double {
 
     /**
      * Set the name of the pet
-     * @param name
+     * @param name - to set the pet
      */
     public void setName(String name) {
         this.name = name;

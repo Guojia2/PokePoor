@@ -1,7 +1,7 @@
 /**
  * JsonSerializer.java
- * This class is responsible for serializing and deserializing SaveData objects to and from JSON files.
- * This class uses the Gson library to serialize and deserialize the SaveData objects.
+ * This class is responsible for serializing and deserializing Parent objects to and from JSON files.
+ * This class uses the Gson library to serialize and deserialize the Parent objects.
  * The Gson library is a Java library that can be used to convert Java Objects into their JSON representation.
  * It can also be used to convert a JSON string to an equivalent Java object.
  * @author Minh
@@ -10,26 +10,25 @@
 
 package ca.uwo.group69.pokepoor.utils;
 
-import ca.uwo.group69.pokepoor.data.SaveData;
-
+import ca.uwo.group69.pokepoor.data.users.Parent;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import java.io.*;
 
 public class JsonSerializer {
-    // Create a Gson object to serialize and deserialize SaveData objects
+    // Create a Gson object to serialize and deserialize Parent objects
     private final static Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     /**
-     * This method writes the SaveData object to a JSON file.
-     * @param saveData - the SaveData object to be written to the JSON file
+     * This method writes the Parent object to a JSON file.
+     * @param Parent - the Parent object to be written to the JSON file
      * @param filePath - the path to the JSON file
      */
-    public static void writeToJson(SaveData saveData, String filePath)  {
+    public static void writeToJson(Parent Parent, String filePath)  {
         try {
             FileWriter fileWriter = new FileWriter(filePath);
-            gson.toJson(saveData, fileWriter);
+            gson.toJson(Parent, fileWriter);
             fileWriter.close();
 
         } catch (Exception e) {
@@ -38,16 +37,16 @@ public class JsonSerializer {
     }
 
     /**
-     * This method reads the SaveData object from a JSON file.
+     * This method reads the Parent object from a JSON file.
      * @param filePath - the path to the JSON file
-     * @return the SaveData object read from the JSON file
+     * @return the Parent object read from the JSON file
      */
-    public static SaveData readFromJson(String filePath) {
-        SaveData loadedData;
+    public static Parent readFromJson(String filePath) {
+        Parent loadedData;
         try {
             FileReader fileReader = new FileReader(filePath);
             Reader reader = new BufferedReader(fileReader);
-            loadedData = gson.fromJson(reader, SaveData.class);
+            loadedData = gson.fromJson(reader, Parent.class);
             fileReader.close();
         }
         catch (Exception e) {
