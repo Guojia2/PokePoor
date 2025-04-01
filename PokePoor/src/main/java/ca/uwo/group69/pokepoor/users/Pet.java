@@ -129,32 +129,8 @@ public class Pet extends Rectangle2D.Double {
         this.fullness += fullness;
         if (this.fullness > MAX_STATS) {
             this.fullness = MAX_STATS;
-        }
-        this.checkRestoreNormal();
-    }
 
-    /**
-     * Use specified amount of pet fullness.
-     *
-     * @param fullness Pet fullness to be decremented by.
-     */
-    public void useFullness(int fullness) {
-        this.fullness -= fullness;
-        this.checkState();
-    }
 
-    /**
-     * Add specified amount of pet sleep statistics.
-     *
-     * @param sleep Pet sleep statistics to be incremented by.
-     */
-    public void addSleep(int sleep) {
-        this.sleep += sleep;
-        if (this.sleep > MAX_STATS) {
-            this.sleep = MAX_STATS;
-        }
-        this.checkRestoreNormal();
-    }
 
     /**
      * Use specified amount of pet sleep statistics.
