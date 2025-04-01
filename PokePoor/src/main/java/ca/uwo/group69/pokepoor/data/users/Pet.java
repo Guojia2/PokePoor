@@ -11,7 +11,7 @@ import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 
 /**
  * Class for each Pet of the PokePoor game.
@@ -22,7 +22,7 @@ import ca.uwo.group69.pokepoor.data.enums.pet.Type;
  *
  */
 public class Pet extends Rectangle2D.Double {
-    private final Type petType;
+    private final PetType petType;
     private State petState = State.NORMAL;
     private int health;
     private int happiness;
@@ -47,8 +47,7 @@ public class Pet extends Rectangle2D.Double {
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
     public long lastPlayed = 0;
-
-    private final BufferedImage sprite;
+    private transient final BufferedImage sprite;
 
     /**
      * Constructor for Pet creation
@@ -56,7 +55,7 @@ public class Pet extends Rectangle2D.Double {
      * @param petType Pet type (Bulbasaur, Squirtle, Charmander)
      * @throws IllegalArgumentException exception thrown if pet type is not valid.
      */
-    public Pet(Player player, Type petType)
+    public Pet(Player player, PetType petType)
             throws IllegalArgumentException {
         super(375, 275, 347.0, 382.0);
 

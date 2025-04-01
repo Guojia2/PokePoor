@@ -8,6 +8,7 @@ package ca.uwo.group69.pokepoor.screens;
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
+import ca.uwo.group69.pokepoor.utils.JsonSerializer;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -186,6 +187,7 @@ public class MainMenuScreen extends BaseScreen {
 
         JButton exitButton = UIFactory.createButton("Exit", buttonDimension, maxDimension);
         exitButton.addActionListener(e -> {
+            JsonSerializer.writeToJson(game.getParent(), game.saveFileLocation);
             dispose();
             game.stop();
         });

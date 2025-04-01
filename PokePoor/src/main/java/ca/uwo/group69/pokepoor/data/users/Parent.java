@@ -102,6 +102,7 @@ public class Parent {
     public void updateTotalTimePlayed() {
         totalTimePlayed = 0;
         for (Player player : players) {
+            if (player == null) continue;
             totalTimePlayed += player.calculateTimePlayed();
         }
     }
@@ -128,6 +129,7 @@ public class Parent {
     public void addPlayer(Player player) {
         // Check if the player already exists
         for (Player p : players) {
+            if (p == null) continue;
             if (p.equals(player)) {
                 System.out.println("Player already exists.");
                 return;

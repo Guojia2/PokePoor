@@ -2,9 +2,7 @@ package ca.uwo.group69.pokepoor.users;
 
 import ca.uwo.group69.pokepoor.data.enums.inventory.FoodType;
 import ca.uwo.group69.pokepoor.data.enums.inventory.GiftType;
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
-import ca.uwo.group69.pokepoor.data.inventory.FoodItem;
-import ca.uwo.group69.pokepoor.data.inventory.GiftItem;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.Test;
 
@@ -56,7 +54,7 @@ class PlayerTest {
     void getPet() {
         System.out.println("getPet()");
         assertNull(player.getPet()); // get pet not null
-        player.addPet(Type.BULBASAUR);
+        player.addPet(PetType.BULBASAUR);
         assertNotNull(player.getPet()); // get pet not null
     }
 
@@ -100,14 +98,14 @@ class PlayerTest {
     void addPet() {
         System.out.println("addPet()");
         assertNull(player.getPet()); // null when no pet
-        player.addPet(Type.BULBASAUR);
+        player.addPet(PetType.BULBASAUR);
         assertNotNull(player.getPet()); // not null after adding pet
     }
 
     @Test
     void removePet() {
         System.out.println("removePet()");
-        player.addPet(Type.BULBASAUR);
+        player.addPet(PetType.BULBASAUR);
         assertNotNull(player.getPet()); // not null after adding pet
         player.removePet();
         assertNull(player.getPet()); // null after removing pet

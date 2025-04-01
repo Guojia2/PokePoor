@@ -7,8 +7,7 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
-import ca.uwo.group69.pokepoor.data.users.Pet;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
@@ -20,7 +19,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -94,7 +92,7 @@ public class NewScreen extends BaseScreen {
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
             System.out.println("charizard");
-            game.setCurrentPet(Type.CHARIZARD);
+            game.setCurrentPet(PetType.CHARIZARD);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
             } catch (IOException ex) {
@@ -107,7 +105,7 @@ public class NewScreen extends BaseScreen {
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
             System.out.println("hatsune miku");
-            game.setCurrentPet(Type.MIKU);
+            game.setCurrentPet(PetType.MIKU);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
             } catch (IOException ex) {
@@ -122,7 +120,7 @@ public class NewScreen extends BaseScreen {
         cerbButton.setFocusable(false);
         cerbButton.addActionListener(e -> {
             System.out.println("cerb");
-            game.setCurrentPet(Type.CERBERUS);
+            game.setCurrentPet(PetType.CERBERUS);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
             } catch (IOException ex) {
@@ -135,7 +133,7 @@ public class NewScreen extends BaseScreen {
         squirrelButton.setFocusable(false);
         squirrelButton.addActionListener(e -> {
             System.out.println("squirrel");
-            game.setCurrentPet(Type.SQUIRREL);
+            game.setCurrentPet(PetType.SQUIRREL);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
             } catch (IOException ex) {
@@ -148,7 +146,7 @@ public class NewScreen extends BaseScreen {
         pantsButton.setFocusable(false);
         pantsButton.addActionListener(e -> {
             System.out.println("pants");
-            game.setCurrentPet(Type.FANCY);
+            game.setCurrentPet(PetType.FANCY);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
             } catch (IOException ex) {
@@ -161,7 +159,7 @@ public class NewScreen extends BaseScreen {
         walletButton.setFocusable(false);
         walletButton.addActionListener(e -> {
             System.out.println("wallet");
-            game.setCurrentPet(Type.WALLET);
+            game.setCurrentPet(PetType.WALLET);
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
             } catch (IOException ex) {

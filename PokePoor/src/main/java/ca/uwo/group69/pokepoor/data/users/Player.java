@@ -7,11 +7,10 @@
 
 package ca.uwo.group69.pokepoor.data.users;
 
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.inventory.InventoryItem;
 
 import java.time.Instant;
-import java.util.Calendar;
 
 public class Player {
 
@@ -161,7 +160,7 @@ public class Player {
      * @param petType - type of pet to add
      * @throws RuntimeException - when the player already has a pet
      */
-    public void addPet(Type petType) throws RuntimeException {
+    public void addPet(PetType petType) throws RuntimeException {
         if (pet != null) {
             throw new RuntimeException("Player already has a pet.");
         }

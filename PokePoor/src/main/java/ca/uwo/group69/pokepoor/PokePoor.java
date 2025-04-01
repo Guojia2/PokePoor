@@ -10,15 +10,12 @@ package ca.uwo.group69.pokepoor;
 import ca.uwo.group69.pokepoor.data.users.Parent;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.screens.BaseScreen;
-import ca.uwo.group69.pokepoor.screens.GameScreen;
 import ca.uwo.group69.pokepoor.screens.MainMenuScreen;
-import ca.uwo.group69.pokepoor.screens.VetScreen;
 import ca.uwo.group69.pokepoor.data.users.Pet;
 import ca.uwo.group69.pokepoor.data.users.Player;
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.utils.JsonSerializer;
 
-import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import javax.swing.*;
 import java.awt.event.WindowEvent;
@@ -39,7 +36,7 @@ public class PokePoor {
     private Clip clip;
     String fileName;
 
-    private String saveFileLocation = "src/main/saves/jsonTestWrite.json";
+    public String saveFileLocation = "src/main/saves/jsonTestWrite.json";
 
     // Volatile for thread safety
     private volatile boolean running = false;
@@ -340,6 +337,7 @@ public class PokePoor {
      * Set the currently selected player
      */
     public void setCurrentlySelectedPlayer(Player playerRef) {
+        this.getParent().addPlayer(playerRef);
         this.currentlySelectedPlayer = playerRef;
         this.currentPet = playerRef.getPet();
     }
@@ -355,7 +353,7 @@ public class PokePoor {
     /**
      * Set the current pet
      */
-    public void setCurrentPet(Type petType) {
+    public void setCurrentPet(PetType petType) {
         currentlySelectedPlayer.addPet(petType);
         currentPet = currentlySelectedPlayer.getPet();
     }

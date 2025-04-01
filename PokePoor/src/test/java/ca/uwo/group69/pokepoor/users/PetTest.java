@@ -1,6 +1,6 @@
 package ca.uwo.group69.pokepoor.users;
 
-import ca.uwo.group69.pokepoor.data.enums.pet.Type;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.users.Pet;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,7 +18,7 @@ class PetTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        instance = new Pet(player, Type.CHARIZARD);
+        instance = new Pet(player, PetType.CHARIZARD);
     }
 
     @Test
@@ -134,17 +134,17 @@ class PetTest {
     void getType() throws IOException {
         System.out.println("getType()");
         // check Bulbasaur type
-        instance = new Pet(player, Type.CHARIZARD);
+        instance = new Pet(player, PetType.CHARIZARD);
         String expected = "CHARIZARD";
         String actual = instance.getType();
         assertEquals(expected, actual);
         // check Squirtle type
-        instance = new Pet(player, Type.MIKU);
+        instance = new Pet(player, PetType.MIKU);
         expected = "MIKU";
         actual = instance.getType();
         assertEquals(expected, actual);
         // check Charmander type
-        instance = new Pet(player, Type.CERBERUS);
+        instance = new Pet(player, PetType.CERBERUS);
         expected = "CERBERUS";
         actual = instance.getType();
         assertEquals(expected, actual);
