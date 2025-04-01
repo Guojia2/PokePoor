@@ -57,6 +57,7 @@ public class GameScreen extends BaseScreen {
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
 
         JButton playButton = new JButton("Play");
+        playButton.setFocusable(false);
         playButton.addActionListener(e -> {
             game.getCurrentPet().addHappiness(30);
             playButton.setEnabled(false); // disable button
@@ -76,6 +77,7 @@ public class GameScreen extends BaseScreen {
         });
 
         JButton feedButton = new JButton("Feed");
+        feedButton.setFocusable(false);
         feedButton.addActionListener(e -> {
             game.getCurrentPet().addFullness(100 - game.getCurrentPet().getFullness());
             feedButton.setEnabled(false); // disable button
@@ -94,6 +96,7 @@ public class GameScreen extends BaseScreen {
         });
 
         JButton exerciseButton = new JButton("Exercise");
+        exerciseButton.setFocusable(false);
         exerciseButton.addActionListener(e -> {
             game.getCurrentPet().addHealth(10);
             game.getCurrentPet().useFullness(5);
@@ -113,6 +116,7 @@ public class GameScreen extends BaseScreen {
         });
 
         JButton vetButton = new JButton("Go to vet");
+        vetButton.setFocusable(false);
         vetButton.addActionListener(e -> {
             dispose();
             game.setScreen(new VetScreen(game, this));
