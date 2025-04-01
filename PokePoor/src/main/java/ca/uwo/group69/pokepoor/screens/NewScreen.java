@@ -29,6 +29,7 @@ public class NewScreen extends BaseScreen {
     private int selectedButton;
     private ImageIcon spritePreview = new ImageIcon();
     private final MainMenuScreen menuScreen;
+    private String type = "charizard";
 
     /**
      * Creates a new game creation screen
@@ -87,7 +88,7 @@ public class NewScreen extends BaseScreen {
         JButton charButton = UIFactory.createButton("Charizard", buttonDimension, maxDimension);
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
-            System.out.println("charizard");
+            type = "charizard";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "charizard.png")));
             } catch (IOException ex) {
@@ -99,7 +100,7 @@ public class NewScreen extends BaseScreen {
         JButton mikuButton = UIFactory.createButton("Hatsune Miku", buttonDimension, maxDimension);
         mikuButton.setFocusable(false);
         mikuButton.addActionListener(e -> {
-            System.out.println("hatsune miku");
+            type = "miku";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "miku.png")));
             } catch (IOException ex) {
@@ -113,7 +114,7 @@ public class NewScreen extends BaseScreen {
         JButton cerbButton = UIFactory.createButton("Cerberus", buttonDimension, maxDimension);
         cerbButton.setFocusable(false);
         cerbButton.addActionListener(e -> {
-            System.out.println("cerb");
+            type = "cerberus";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "cerberus.png")));
             } catch (IOException ex) {
@@ -125,7 +126,7 @@ public class NewScreen extends BaseScreen {
         JButton squirrelButton = UIFactory.createButton("Squirrel", buttonDimension, maxDimension);
         squirrelButton.setFocusable(false);
         squirrelButton.addActionListener(e -> {
-            System.out.println("squirrel");
+            type = "alvin";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Alvin_big.png")));
             } catch (IOException ex) {
@@ -137,7 +138,7 @@ public class NewScreen extends BaseScreen {
         JButton pantsButton = UIFactory.createButton("Fancy Pants", buttonDimension, maxDimension);
         pantsButton.setFocusable(false);
         pantsButton.addActionListener(e -> {
-            System.out.println("pants");
+            type = "pants";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "scraggy_big.png")));
             } catch (IOException ex) {
@@ -149,7 +150,7 @@ public class NewScreen extends BaseScreen {
         JButton walletButton = UIFactory.createButton("Wallet", buttonDimension, maxDimension);
         walletButton.setFocusable(false);
         walletButton.addActionListener(e -> {
-            System.out.println("wallet");
+            type = "wallet";
             try {
                 spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
             } catch (IOException ex) {
@@ -222,6 +223,17 @@ public class NewScreen extends BaseScreen {
             else
                 game.getPet().setName(petName.getText());
             game.getPet().setSprite((BufferedImage) (spritePreview.getImage()));
+            System.out.println(FILEPATH + type + ".png");
+            try {
+                game.getPet().setSprites(
+                        ImageIO.read(new File(FILEPATH + type + ".png")),
+                        ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                        ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                        ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                );
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
             game.setScreen(new GameScreen(game));
             System.out.println(game.getPet().getName());
 

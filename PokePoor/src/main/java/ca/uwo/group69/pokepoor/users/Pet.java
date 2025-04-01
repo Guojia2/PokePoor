@@ -7,8 +7,11 @@
  */
 package ca.uwo.group69.pokepoor.users;
 
+import javax.imageio.ImageIO;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 public class Pet extends Rectangle2D.Double {
 
@@ -40,9 +43,14 @@ public class Pet extends Rectangle2D.Double {
     public boolean happinessWarn = false;
     public boolean fullnessWarn = false;
     public boolean sleepWarn = false;
-    public long lastPlayed = 0;
 
-    private BufferedImage sprite;
+
+    private BufferedImage currentSprite;
+    private BufferedImage normalSprite;
+    private BufferedImage sleepingSprite;
+    private BufferedImage angrySprite;
+    private BufferedImage hungrySprite;
+    final private BufferedImage deadSprite;
 
     /**
      * Constructor for Pet creation
@@ -52,9 +60,10 @@ public class Pet extends Rectangle2D.Double {
      * @throws IllegalArgumentException exception thrown if pet type is not valid.
      */
     public Pet(Player player, String type, BufferedImage sprite)
-            throws IllegalArgumentException {
+            throws IllegalArgumentException, IOException {
         super(375, 275, 50.0, 50.0);
-        this.sprite = sprite;
+        this.normalSprite = sprite;
+        deadSprite = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/Gravestone.png"));
 
         this.player = player;
         this.health = MAX_STATS;
@@ -215,16 +224,21 @@ public class Pet extends Rectangle2D.Double {
         if (this.health <= 0) {
             this.health = 0;
             this.petState = State.DEAD;
+            this.isMoving = false;
+            this.setSprite(this.deadSprite);
         } else if (this.sleep <= 0) {
             this.sleep = 0;
             this.petState = State.SLEEPING;
+            this.setSprite(this.sleepingSprite);
             this.health -= 10; // a set number of health points are removed
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;
+            this.setSprite(this.hungrySprite);
             this.health -= 3;
         } else if (this.happiness <= 0) {
             this.happiness = 0;
+            this.setSprite(this.angrySprite);
             this.petState = State.ANGRY;
         }
     }
@@ -260,7 +274,7 @@ public class Pet extends Rectangle2D.Double {
      * @return BufferedImage icon
      */
     public BufferedImage getSprite() {
-        return sprite;
+        return currentSprite;
     }
 
     /**
@@ -268,7 +282,7 @@ public class Pet extends Rectangle2D.Double {
      * Used in pet selection menu
      */
     public void setSprite(BufferedImage sprite) {
-        this.sprite = sprite;
+        this.currentSprite = sprite;
     }
 
     /**
@@ -297,5 +311,28 @@ public class Pet extends Rectangle2D.Double {
      */
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setSprites(BufferedImage normal, BufferedImage sleepy, BufferedImage angry, BufferedImage hungry) {
+        normalSprite = normal;
+        sleepingSprite = sleepy;
+        angrySprite = angry;
+        hungrySprite = hungry;
+    }
+
+    public BufferedImage getNormalSprite() {
+        return normalSprite;
+    }
+
+    public BufferedImage getSleepingSprite() {
+        return sleepingSprite;
+    }
+
+    public BufferedImage getAngrySprite() {
+        return angrySprite;
+    }
+
+    public BufferedImage getHungrySprite() {
+        return hungrySprite;
     }
 }

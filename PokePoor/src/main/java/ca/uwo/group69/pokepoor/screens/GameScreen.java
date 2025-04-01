@@ -98,8 +98,7 @@ public class GameScreen extends BaseScreen {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 30000) {
-                }
+                while (System.currentTimeMillis() - start < 30000) {}
                 exerciseButton.setEnabled(true); // re-enable button
                 exerciseButton.setToolTipText(null); // remove tool tip
 
@@ -119,8 +118,7 @@ public class GameScreen extends BaseScreen {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 10 * 60000) {
-                }
+                while (System.currentTimeMillis() - start < 10 * 60000) {}
                 vetButton.setEnabled(true); // re-enable button
                 vetButton.setToolTipText(null); // remove tool tip
 
