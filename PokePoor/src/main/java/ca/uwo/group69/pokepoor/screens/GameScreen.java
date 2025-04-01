@@ -16,7 +16,7 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
-    private static final long SCORE_COOLDOWN = 60000;
+    private static final long SCORE_COOLDOWN = 10000;
     private static final long SLEEP_COOLDOWN = 10000;
     private static final long HUNGER_COOLDOWN = 5000;
     private static final long HAPPY_COOLDOWN = 5000;
@@ -181,7 +181,7 @@ public class GameScreen extends BaseScreen {
         if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
             lastScoreTime = System.currentTimeMillis();
             try {
-                game.getPlayer().addScore(10);
+                game.getPlayer().addScore(1);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
