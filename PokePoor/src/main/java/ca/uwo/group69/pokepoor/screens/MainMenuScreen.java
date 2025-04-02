@@ -126,7 +126,6 @@ public class MainMenuScreen extends BaseScreen {
         // Check if there are any players inside the player list. If there are, enable the button
         if (game.getParent().getPlayers() != null) {
             for (int i = 0; i < game.getParent().getPlayers().length; i++) {
-                System.out.println(game.getParent().getPlayers()[i].getPet());
                 if (game.getParent().getPlayers()[i] == null) {
                     newButton.setEnabled(true);
                     newButton.setForeground(Color.BLACK);
