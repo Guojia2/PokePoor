@@ -173,7 +173,7 @@ public class NewScreen extends BaseScreen {
             game.setCurrentPet(PetType.WALLET);
             type = "wallet";
             try {
-                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "Wallet_big.png")));
+                spritePreview.setImage(ImageIO.read(new File(FILEPATH + "wallet.png")));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
