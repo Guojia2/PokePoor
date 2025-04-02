@@ -42,7 +42,7 @@ public class Pet extends Rectangle2D.Double {
     public int max_fullness;
     public int max_sleep;
 
-    public static final int HEALTH_PENALTY = 10;
+    public static final int HEALTH_PENALTY = 30;
 
     private String name;
 
@@ -295,6 +295,10 @@ public class Pet extends Rectangle2D.Double {
      */
     public String getState() {
         return this.petState.name();
+    }
+
+    public void setState(State state) {
+        this.petState = state;
     }
 
     /**

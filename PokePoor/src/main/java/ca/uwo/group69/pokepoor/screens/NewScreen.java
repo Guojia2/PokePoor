@@ -90,6 +90,8 @@ public class NewScreen extends BaseScreen {
         Dimension buttonDimension = new Dimension(150, 64);
         Dimension maxDimension = new Dimension(Integer.MAX_VALUE, 64);
 
+        game.setCurrentPet(PetType.CHARIZARD); // default pet
+
         JButton charButton = UIFactory.createButton("Charizard", buttonDimension, maxDimension);
         charButton.setFocusable(false);
         charButton.addActionListener(e -> {
@@ -240,7 +242,6 @@ public class NewScreen extends BaseScreen {
             else
                 game.getCurrentPet().setName(petName.getText());
             //currentPet.setSprite((BufferedImage) (spritePreview.getImage()));
-                game.getCurrentPet().setName(petName.getText());
             game.getCurrentPet().setSprite((BufferedImage) (spritePreview.getImage()));
             System.out.println(FILEPATH + type + ".png");
             try {

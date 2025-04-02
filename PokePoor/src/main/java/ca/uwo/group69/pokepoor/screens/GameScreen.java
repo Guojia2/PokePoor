@@ -1,6 +1,7 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.enums.pet.State;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
@@ -16,7 +17,7 @@ import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
     private static final long SCORE_COOLDOWN = 10000;
-    private static final long SLEEP_COOLDOWN = 10000;
+    private static final long SLEEP_COOLDOWN = 3000;
     private static final long HUNGER_COOLDOWN = 5000;
     private static final long HAPPY_COOLDOWN = 5000;
 
@@ -101,26 +102,32 @@ public class GameScreen extends BaseScreen {
             game.getCurrentPet().addHealth(10);
             game.getCurrentPet().useFullness(5);
             game.getCurrentPet().useSleep(5);
-            exerciseButton.setEnabled(false); // disable button
-            exerciseButton.setToolTipText("Must wait 30 seconds between exercise sessions");
+        });
+
+        JButton sleepButton = new JButton("Sleep");
+        sleepButton.setFocusable(false);
+        sleepButton.addActionListener(e -> {
+            game.getCurrentPet().setState(State.SLEEPING);
+            sleepButton.setEnabled(false); // disable button
+            sleepButton.setToolTipText("Wait until the pet gets good night sleep!");
             Thread thread = new Thread(() -> {
-
-                long start = System.currentTimeMillis();
-
-                while (System.currentTimeMillis() - start < 30000) {}
-                exerciseButton.setEnabled(true); // re-enable button
-                exerciseButton.setToolTipText(null); // remove tool tip
+                while (game.getCurrentPet().getState().equals(State.SLEEPING.toString())) {
+                    game.getCurrentPet().addSleep(5);
+                }
+                sleepButton.setEnabled(true); // re-enable button
+                sleepButton.setToolTipText(null); // remove tool tip
 
             });
             thread.start();
         });
+
 
         JButton vetButton = new JButton("Go to vet");
         vetButton.setFocusable(false);
         vetButton.addActionListener(e -> {
             dispose();
             game.setScreen(new VetScreen(game, this));
-
+            game.getCurrentPet().addHealth(50);
             vetButton.setEnabled(false); // disable button
             vetButton.setToolTipText("Must wait 10 minutes between vet visits");
 
@@ -136,10 +143,19 @@ public class GameScreen extends BaseScreen {
             thread.start();
         });
 
+        JButton giftButton = new JButton("Give Gift");
+        vetButton.setFocusable(false);
+        vetButton.addActionListener(e -> {
+            dispose();
+            game.setScreen(new VetScreen(game, this));
+        });
+
         buttonPanel.add(playButton);
-        buttonPanel.add(feedButton);
         buttonPanel.add(exerciseButton);
         buttonPanel.add(vetButton);
+        buttonPanel.add(sleepButton);
+        buttonPanel.add(feedButton);
+        buttonPanel.add(giftButton);
         add(buttonPanel, BorderLayout.PAGE_END);
 
         lastScoreTime = System.currentTimeMillis();
@@ -168,17 +184,17 @@ public class GameScreen extends BaseScreen {
     public void update(double delta) {
         if (System.currentTimeMillis() - happinessTimer >= HAPPY_COOLDOWN) {
             happinessTimer = System.currentTimeMillis();
-            game.getCurrentPet().useHappiness(1);
+            game.getCurrentPet().useHappiness(5);
         }
 
         if (System.currentTimeMillis() - hungerTimer >= HUNGER_COOLDOWN) {
             hungerTimer = System.currentTimeMillis();
-            game.getCurrentPet().useFullness(1);
+            game.getCurrentPet().useFullness(5);
         }
 
         if (System.currentTimeMillis() - sleepTimer >= SLEEP_COOLDOWN) {
             sleepTimer = System.currentTimeMillis();
-            game.getCurrentPet().useSleep(1);
+            game.getCurrentPet().useSleep(5);
         }
 
         if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
