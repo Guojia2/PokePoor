@@ -2,6 +2,7 @@ package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
+import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
@@ -40,7 +41,6 @@ public class GameScreen extends BaseScreen {
 
     public GameScreen(PokePoor game) {
         super(game);
-
         setLayout(new BorderLayout());
 
         display();

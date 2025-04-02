@@ -120,6 +120,11 @@ public class Parent {
      * @param player - player to be added
      */
     public void addPlayer(Player player) {
+        for (int i = 0; i < players.length; i++) {
+            if (players[i] != null && player == this.players[i]) {
+                return;
+            }
+        }
         // Check if there is space for a new player
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {

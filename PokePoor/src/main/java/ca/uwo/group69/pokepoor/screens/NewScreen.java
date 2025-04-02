@@ -43,8 +43,9 @@ public class NewScreen extends BaseScreen {
         super(game);
         this.menuScreen = menuScreen;
 
+        Player player = new Player();
         // Make a new player!
-        game.setCurrentlySelectedPlayer(new Player());
+        game.setCurrentlySelectedPlayer(player);
 
         buttons = new ArrayList<>();
         selectedButton = 0;
@@ -73,6 +74,7 @@ public class NewScreen extends BaseScreen {
         returnButton.addActionListener(e -> {
             dispose();
             game.setScreen(menuScreen);
+            game.getParent().removePlayer(player);
         });
         buttons.add(returnButton);
         add(returnButton, BorderLayout.PAGE_END);
