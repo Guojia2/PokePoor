@@ -399,7 +399,7 @@ public class SettingsScreen extends BaseScreen {
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(emptyLabel);
         } else {
-            JLabel infoLabel = new JLabel(playerSlots[slot].toString());
+            JLabel infoLabel = new JLabel(playerSlots[slot].getPet().getName());
             infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(infoLabel);
         }

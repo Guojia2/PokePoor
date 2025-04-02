@@ -1,7 +1,10 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.enums.inventory.FoodType;
+import ca.uwo.group69.pokepoor.data.enums.inventory.GiftType;
 import ca.uwo.group69.pokepoor.data.enums.pet.State;
+import ca.uwo.group69.pokepoor.data.inventory.InventoryItem;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
@@ -15,12 +18,16 @@ import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Random;
 
 public class GameScreen extends BaseScreen {
     private static long SCORE_COOLDOWN = 10000;
     private static long SLEEP_COOLDOWN = 3000;
     private static long HUNGER_COOLDOWN = 5000;
     private static long HAPPY_COOLDOWN = 5000;
+    private static long ITEM_COOLDOWN = 10000;
 
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
@@ -38,6 +45,7 @@ public class GameScreen extends BaseScreen {
     long happinessTimer = System.currentTimeMillis();
     long hungerTimer = System.currentTimeMillis();
     long sleepTimer = System.currentTimeMillis();
+    long itemTimer = System.currentTimeMillis();
 
     public GameScreen(PokePoor game) {
         super(game);
@@ -229,6 +237,34 @@ public class GameScreen extends BaseScreen {
         if (System.currentTimeMillis() - sleepTimer >= SLEEP_COOLDOWN) {
             sleepTimer = System.currentTimeMillis();
             game.getCurrentPet().useSleep(10);
+        }
+
+        if (System.currentTimeMillis() - itemTimer >= ITEM_COOLDOWN) {
+            itemTimer = System.currentTimeMillis();
+            InventoryItem gift;
+            InventoryItem food;
+            Random rand = new Random();
+            int giftRand = rand.nextInt(3); // random numbers 0-2
+            int foodRand = rand.nextInt(3);
+            // Get random gift
+            if (giftRand == 0) {
+                gift = new InventoryItem(1, GiftType.BRUSH, null);
+            } else if (giftRand == 1) {
+                gift = new InventoryItem(1, GiftType.TOY, null);
+            } else {
+                gift = new InventoryItem(1, GiftType.DUMBBELL, null);
+            }
+            // Get random food
+            if (foodRand == 0) {
+                food = new InventoryItem(1,null, FoodType.APPLE);
+            } else if (foodRand == 1) {
+                food = new InventoryItem(1,null, FoodType.BANANA);
+            } else {
+                food = new InventoryItem(1,null, FoodType.COCONUT);
+            }
+
+            game.getCurrentlySelectedPlayer().addInventoryItem(gift);
+            game.getCurrentlySelectedPlayer().addInventoryItem(food);
         }
 
         if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
