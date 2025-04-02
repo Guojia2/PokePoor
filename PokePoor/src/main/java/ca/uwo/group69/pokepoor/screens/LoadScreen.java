@@ -6,14 +6,17 @@
 package ca.uwo.group69.pokepoor.screens;
 
 import ca.uwo.group69.pokepoor.PokePoor;
+import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import ca.uwo.group69.pokepoor.io.GameKeyManager;
 import ca.uwo.group69.pokepoor.io.GameKeys;
 
+import javax.imageio.ImageIO;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -23,6 +26,7 @@ public class LoadScreen extends BaseScreen {
     private final GameScreen gameScreen;
     private final ArrayList<JButton> buttons;
     private int selectedButton;
+    private static String FILEPATH = "./src/main/java/ca/uwo/group69/pokepoor/res/";
 
     /**
      * Creates a new loading screen for selecting saves
@@ -102,6 +106,64 @@ public class LoadScreen extends BaseScreen {
                 System.out.println("Loading save slot " + (slotIndex + 1));
                 game.setCurrentlySelectedPlayer(game.getParent().getPlayers()[slotIndex]);
                 dispose();
+
+                String type = game.getCurrentPet().getType();
+
+                try {
+                    if (type.equals("CHARIZARD")) {
+                        type = "charizard";
+                        System.out.println(FILEPATH + type + ".png");
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    } else if (type.equals("MIKU")) {
+                        type = "miku";
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    } else if (type.equals("CEREBUS")) {
+                        type = "cerebus";
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    } else if (type.equals("SQUIRREL")) {
+                        type = "alvin";
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    } else if (type.equals("FANCY")) {
+                        type = "pants";
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    } else if (type.equals("WALLET")) {
+                        type = "wallet";
+                        game.getCurrentPet().setSprites(
+                                ImageIO.read(new File(FILEPATH + type + ".png")),
+                                ImageIO.read(new File(FILEPATH + type + "_sleeping.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_angry.png")),
+                                ImageIO.read(new File(FILEPATH + type + "_hungry.png"))
+                        );
+                    }
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+
                 game.setScreen(new GameScreen(game)); // TODO add save logic
                 try {
                     game.startGameMusic(); // To change background music upon starting game
