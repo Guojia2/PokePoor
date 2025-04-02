@@ -151,7 +151,6 @@ public class GameScreen extends BaseScreen {
         });
 
 
-
         JButton vetButton = new JButton("Go to vet");
         vetButton.setFocusable(false);
         vetButton.addActionListener(e -> {
@@ -165,7 +164,8 @@ public class GameScreen extends BaseScreen {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 10 * 60000) {}
+                while (System.currentTimeMillis() - start < 10 * 60000) {
+                }
                 vetButton.setEnabled(true); // re-enable button
                 vetButton.setToolTipText(null); // remove tool tip
 
@@ -256,11 +256,11 @@ public class GameScreen extends BaseScreen {
             }
             // Get random food
             if (foodRand == 0) {
-                food = new InventoryItem(1,null, FoodType.APPLE);
+                food = new InventoryItem(1, null, FoodType.APPLE);
             } else if (foodRand == 1) {
-                food = new InventoryItem(1,null, FoodType.BANANA);
+                food = new InventoryItem(1, null, FoodType.BANANA);
             } else {
-                food = new InventoryItem(1,null, FoodType.COCONUT);
+                food = new InventoryItem(1, null, FoodType.COCONUT);
             }
 
             game.getCurrentlySelectedPlayer().addInventoryItem(gift);
@@ -330,7 +330,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.ORANGE);
         g2.fillRect(10, (barHeight + 10) + 10, (game.getCurrentPet().getHappiness() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, (barHeight + 10) + 10,  game.getCurrentPet().max_happiness * 3, barHeight);
+        g2.drawRect(10, (barHeight + 10) + 10, game.getCurrentPet().max_happiness * 3, barHeight);
         g2.drawString("Happiness", 2 * 10, 7 * 10 + 2);
         g2.drawImage(happiness, game.getCurrentPet().max_happiness * 3 + 15, (barHeight + 10) + 10, null);
 
@@ -338,7 +338,7 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.GREEN);
         g2.fillRect(10, 2 * (barHeight + 10) + 10, (game.getCurrentPet().getFullness() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 2 * (barHeight + 10) + 10,  game.getCurrentPet().max_fullness * 3, barHeight);
+        g2.drawRect(10, 2 * (barHeight + 10) + 10, game.getCurrentPet().max_fullness * 3, barHeight);
         g2.drawString("Hunger", 2 * 10, 11 * 10 + 2);
         g2.drawImage(hunger, game.getCurrentPet().max_fullness * 3 + 15, 2 * (barHeight + 10) + 10, null);
 
@@ -346,11 +346,11 @@ public class GameScreen extends BaseScreen {
         g2.setColor(Color.BLUE);
         g2.fillRect(10, 3 * (barHeight + 10) + 10, (game.getCurrentPet().getSleep() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 3 * (barHeight + 10) + 10,  game.getCurrentPet().max_sleep * 3, barHeight);
+        g2.drawRect(10, 3 * (barHeight + 10) + 10, game.getCurrentPet().max_sleep * 3, barHeight);
         g2.drawString("Sleep", 2 * 10, 15 * 10 + 2);
         g2.drawImage(sleep, game.getCurrentPet().max_sleep * 3 + 15, 3 * (barHeight + 10) + 10, null);
 
-        g2.drawString("Score: " + game.getCurrentlySelectedPlayer().getScore(), 10, this.getHeight()- 40);
+        g2.drawString("Score: " + game.getCurrentlySelectedPlayer().getScore(), 10, this.getHeight() - 40);
     }
 
 
@@ -364,10 +364,12 @@ public class GameScreen extends BaseScreen {
     public void keyUp(GameKeyManager manager, GameKeys key) {
         if (key.equals(GameKeys.ESC)) {
             game.setScreen(new MainMenuScreen(game));
-            try {
-                game.startMenuMusic();
-            } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
-                throw new RuntimeException(e);
+            if (game.isAudioEnabled()) {
+                try {
+                    game.startMenuMusic();
+                } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
     }

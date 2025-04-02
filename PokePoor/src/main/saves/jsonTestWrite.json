@@ -50,8 +50,104 @@
         null
       ]
     },
-    null,
-    null
+    {
+      "score": 10,
+      "foodCount": 3,
+      "giftCount": 3,
+      "startTime": 55,
+      "currentTime": 55,
+      "pet": {
+        "petType": "CHARIZARD",
+        "petState": "NORMAL",
+        "health": 80,
+        "happiness": 90,
+        "fullness": 85,
+        "sleep": 105,
+        "max_health": 80,
+        "max_happiness": 100,
+        "max_fullness": 100,
+        "max_sleep": 120,
+        "name": "mciahela",
+        "isMoving": true,
+        "healthWarn": false,
+        "happinessWarn": false,
+        "fullnessWarn": false,
+        "sleepWarn": false,
+        "lastPlayed": 0,
+        "spritePathDir": "./src/main/java/ca/uwo/group69/pokepoor/res/charizard.png",
+        "x": 317.64871684028446,
+        "y": 275.0,
+        "width": 50.0,
+        "height": 50.0
+      },
+      "inventoryItems": [
+        {
+          "name": "Brush",
+          "description": "A brush to keep your Pokemon clean.",
+          "happinessModifier": 5,
+          "fullNessModifier": 0,
+          "quantity": 0
+        },
+        {
+          "name": "Banana",
+          "description": "A ripe banana.",
+          "happinessModifier": 0,
+          "fullNessModifier": 10,
+          "quantity": 0
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "score": 0,
+      "foodCount": 3,
+      "giftCount": 3,
+      "startTime": 56,
+      "currentTime": 56,
+      "pet": {
+        "petType": "MIKU",
+        "petState": "NORMAL",
+        "health": 100,
+        "happiness": 120,
+        "fullness": 80,
+        "sleep": 100,
+        "max_health": 100,
+        "max_happiness": 120,
+        "max_fullness": 80,
+        "max_sleep": 100,
+        "name": "Bitch",
+        "isMoving": false,
+        "healthWarn": false,
+        "happinessWarn": false,
+        "fullnessWarn": false,
+        "sleepWarn": false,
+        "lastPlayed": 0,
+        "spritePathDir": "./src/main/java/ca/uwo/group69/pokepoor/res/miku.png",
+        "x": 276.00712343648706,
+        "y": 275.0,
+        "width": 50.0,
+        "height": 50.0
+      },
+      "inventoryItems": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   ],
   "totalTimePlayed": 0,
   "allowedPlay": true
