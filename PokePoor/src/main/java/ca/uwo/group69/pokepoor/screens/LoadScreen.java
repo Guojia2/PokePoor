@@ -165,10 +165,12 @@ public class LoadScreen extends BaseScreen {
                 }
 
                 game.setScreen(new GameScreen(game)); // TODO add save logic
-                try {
-                    game.startGameMusic(); // To change background music upon starting game
-                } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
-                    System.err.println("Error starting game music! " + ex.getMessage());
+                if (game.isAudioEnabled()) {
+                    try {
+                        game.startGameMusic(); // To change background music upon starting game
+                    } catch (UnsupportedAudioFileException | LineUnavailableException | IOException ex) {
+                        System.err.println("Error starting game music! " + ex.getMessage());
+                    }
                 }
                 // Implement your load functionality here:
                 // For example, pass the SaveData instance to your game load method.
