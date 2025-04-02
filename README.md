@@ -7,16 +7,29 @@ Keep your eye on the pet statistics and inventory to keep your pet alive!
 
 ## Building the software
 No third-party libraries are required other than default libraries included in JDK 23.
-1. Install JDK 23 or above..
-2. Have a Java IDE ready to run the software (IntelliJ recommended).
-3. Select Java version in the IDE (JDK 23 or above).
-4. In IntelliJ, choose File -> New -> Project from Existing Sources.
-5. Choose Import from external model and select Gradle.
-6. Click Build Project.
+1. Download the group69-main.zip and extract all
+2. Install JDK 23 or above
+3. Have a Java IDE ready to run the software (IntelliJ recommended).
+4. Select Java version in the IDE (JDK 23 or above).
+5. In IntelliJ, choose File -> New -> Project from Existing Sources.
+6. Open the PokePoor project directory inside group69-main folder
+7. Choose Import from external model and select Gradle.
+8. Click Build Project icon beside the run configurations.
 
 ## Run the built software
+Continuing from previous step
 1. Set the run configuration for `PokePoor.java` main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
 2. Run the file `PokePoor.java`
+
+OR
+
+1. Download the PokePoor.zip and extract all
+2. Set PokePoor project as the parent directory in the terminal
+3. In terminal, type `./gradlew jar` or `gradlew jar`(building the .jar file)
+4. Run the command `java -jar build/libs/PokePoor-1.0-SNAPSHOT.jar` to execute the program
+
+
+
 
 ## How to use the software
 1. Choose a save slot so you can keep track of multiple adventures. You can create, load, and delete save files at any time.
