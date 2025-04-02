@@ -111,9 +111,12 @@ public class GameScreen extends BaseScreen {
             sleepButton.setEnabled(false); // disable button
             sleepButton.setToolTipText("Wait until the pet gets good night sleep!");
             Thread thread = new Thread(() -> {
-                while (game.getCurrentPet().getState().equals(State.SLEEPING.toString())) {
+                while (game.getCurrentPet().getSleep() < game.getCurrentPet().max_sleep) {
+                    game.getCurrentPet().setState(State.SLEEPING);
                     game.getCurrentPet().addSleep(5);
                 }
+                game.getCurrentPet().checkState();
+                game.getCurrentPet().setState(State.valueOf(game.getCurrentPet().getState()));
                 sleepButton.setEnabled(true); // re-enable button
                 sleepButton.setToolTipText(null); // remove tool tip
 
@@ -245,41 +248,40 @@ public class GameScreen extends BaseScreen {
                 font.getSize() + 5);
 
         // Draw health bar
-        int barWidth = 300;
         int barHeight = 30;
         g2.setFont(littleFont);
 
         g2.setColor(Color.RED);
-        g2.fillRect(10, 10, (int) ((game.getCurrentPet().getHealth() / (float) game.getCurrentPet().max_health) * barWidth), barHeight);
+        g2.fillRect(10, 10, (game.getCurrentPet().getHealth() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 10, barWidth, barHeight);
+        g2.drawRect(10, 10, game.getCurrentPet().max_health * 3, barHeight);
         g2.drawString("Health", 2 * 10, 3 * 10 + 2);
-        g2.drawImage(health, barWidth + 15, 10, null);
+        g2.drawImage(health, game.getCurrentPet().max_health * 3 + 15, 10, null);
 
 
         // Draw happiness bar
         g2.setColor(Color.ORANGE);
-        g2.fillRect(10, (barHeight + 10) + 10, (int) ((game.getCurrentPet().getHappiness() / (float) game.getCurrentPet().max_happiness) * barWidth), barHeight);
+        g2.fillRect(10, (barHeight + 10) + 10, (game.getCurrentPet().getHappiness() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, (barHeight + 10) + 10, barWidth, barHeight);
+        g2.drawRect(10, (barHeight + 10) + 10,  game.getCurrentPet().max_happiness * 3, barHeight);
         g2.drawString("Happiness", 2 * 10, 7 * 10 + 2);
-        g2.drawImage(happiness, barWidth + 15, (barHeight + 10) + 10, null);
+        g2.drawImage(happiness, game.getCurrentPet().max_happiness * 3 + 15, (barHeight + 10) + 10, null);
 
         // Draw hunger bar
         g2.setColor(Color.GREEN);
-        g2.fillRect(10, 2 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getFullness() / (float) game.getCurrentPet().max_fullness) * barWidth), barHeight);
+        g2.fillRect(10, 2 * (barHeight + 10) + 10, (game.getCurrentPet().getFullness() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 2 * (barHeight + 10) + 10, barWidth, barHeight);
+        g2.drawRect(10, 2 * (barHeight + 10) + 10,  game.getCurrentPet().max_fullness * 3, barHeight);
         g2.drawString("Hunger", 2 * 10, 11 * 10 + 2);
-        g2.drawImage(hunger, barWidth + 15, 2 * (barHeight + 10) + 10, null);
+        g2.drawImage(hunger, game.getCurrentPet().max_fullness * 3 + 15, 2 * (barHeight + 10) + 10, null);
 
         // Draw sleep bar
         g2.setColor(Color.BLUE);
-        g2.fillRect(10, 3 * (barHeight + 10) + 10, (int) ((game.getCurrentPet().getSleep() / (float) game.getCurrentPet().max_sleep) * barWidth), barHeight);
+        g2.fillRect(10, 3 * (barHeight + 10) + 10, (game.getCurrentPet().getSleep() * 3), barHeight);
         g2.setColor(Color.BLACK);
-        g2.drawRect(10, 3 * (barHeight + 10) + 10, barWidth, barHeight);
+        g2.drawRect(10, 3 * (barHeight + 10) + 10,  game.getCurrentPet().max_sleep * 3, barHeight);
         g2.drawString("Sleep", 2 * 10, 15 * 10 + 2);
-        g2.drawImage(sleep, barWidth + 15, 3 * (barHeight + 10) + 10, null);
+        g2.drawImage(sleep, game.getCurrentPet().max_sleep * 3 + 15, 3 * (barHeight + 10) + 10, null);
 
         g2.drawString("Score: " + game.getCurrentlySelectedPlayer().getScore(), 10, this.getHeight()- 40);
     }

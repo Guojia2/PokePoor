@@ -42,7 +42,7 @@ public class Pet extends Rectangle2D.Double {
     public int max_fullness;
     public int max_sleep;
 
-    public static final int HEALTH_PENALTY = 30;
+    public static final int HEALTH_PENALTY = 20;
 
     private String name;
 
@@ -79,11 +79,6 @@ public class Pet extends Rectangle2D.Double {
         this.normalSprite = sprite;
         deadSprite = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/Gravestone.png"));
         this.petType = petType;
-
-        this.health = MAX_STATS;
-        this.happiness = MAX_STATS;
-        this.fullness = MAX_STATS;
-        this.sleep = MAX_STATS;
 
         // Load the sprite image based on the pet type
         // TODO: Load actual images instead of creating empty BufferedImages
@@ -299,13 +294,24 @@ public class Pet extends Rectangle2D.Double {
 
     public void setState(State state) {
         this.petState = state;
+        if (this.petState.equals(State.DEAD)) {
+            this.setSprite(this.deadSprite);
+        } else if (this.petState.equals(State.SLEEPING)) {
+            this.setSprite(this.sleepingSprite);
+        } else if (this.petState.equals(State.HUNGRY)) {
+            this.setSprite(this.hungrySprite);
+        } else if (this.petState.equals(State.ANGRY)) {
+            this.setSprite(this.angrySprite);
+        } else if (this.petState.equals(State.NORMAL)) {
+            this.setSprite(this.normalSprite);
+        }
     }
 
     /**
      * Check the state of the Pet.
      * The hierarchy is Dead > Sleeping > Hungry > Angry > Normal.
      */
-    private void checkState() {
+    public void checkState() {
         if (this.health <= 0) {
             this.health = 0;
             this.petState = State.DEAD;
@@ -318,30 +324,20 @@ public class Pet extends Rectangle2D.Double {
             this.fullness = 0;
             this.petState = State.HUNGRY;
             this.setSprite(this.hungrySprite);
-            this.health -= 3;
+            this.health -= 10;
         } else if (this.happiness <= 0) {
             this.happiness = 0;
             this.setSprite(this.angrySprite);
             this.petState = State.ANGRY;
         } else {
-            this.setSprite(this.normalSprite);
-        }
-
-        if (this.petState.equals(State.DEAD)) {
-            this.setSprite(this.deadSprite);
-        } else if (this.petState.equals(State.SLEEPING)) {
-            this.setSprite(this.sleepingSprite);
-        } else if (this.petState.equals(State.HUNGRY)) {
-            this.setSprite(this.hungrySprite);
-        } else if (this.petState.equals(State.ANGRY)) {
-            this.setSprite(this.angrySprite);
+            this.petState = State.NORMAL;
         }
     }
 
     /**
      * Restore to normal if all normal state requirement is satisfied
      */
-    private void checkRestoreNormal() {
+    public void checkRestoreNormal() {
         if (this.petState.equals(State.ANGRY) && this.happiness >= 50) {
             this.petState = State.NORMAL;
         }
@@ -354,7 +350,6 @@ public class Pet extends Rectangle2D.Double {
             this.petState = State.NORMAL;
         }
         this.checkState();
-
     }
 
     /**
