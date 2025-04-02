@@ -165,17 +165,17 @@ public class GameScreen extends BaseScreen {
     public void update(double delta) {
         if (System.currentTimeMillis() - happinessTimer >= HAPPY_COOLDOWN) {
             happinessTimer = System.currentTimeMillis();
-            game.getPet().useHappiness(1);
+            game.getPet().useHappiness(12);
         }
 
         if (System.currentTimeMillis() - hungerTimer >= HUNGER_COOLDOWN) {
             hungerTimer = System.currentTimeMillis();
-            game.getPet().useFullness(1);
+            game.getPet().useFullness(10);
         }
 
         if (System.currentTimeMillis() - sleepTimer >= SLEEP_COOLDOWN) {
             sleepTimer = System.currentTimeMillis();
-            game.getPet().useSleep(1);
+            game.getPet().useSleep(5);
         }
 
         if (System.currentTimeMillis() - lastScoreTime >= SCORE_COOLDOWN) {
