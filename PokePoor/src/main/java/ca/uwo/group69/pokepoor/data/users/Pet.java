@@ -113,7 +113,7 @@ public class Pet extends Rectangle2D.Double {
                 this.sleep = LOW_STATS;
                 break;
             case SQUIRREL:
-                spritePathDir = FILEPATH + "squirrel.png";
+                spritePathDir = FILEPATH + "alvin.png";
                 this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = LOW_STATS;
                 this.happiness = MID_STATS;
@@ -121,7 +121,7 @@ public class Pet extends Rectangle2D.Double {
                 this.sleep = MID_STATS;
                 break;
             case FANCY:
-                spritePathDir = FILEPATH + "fancy.png";
+                spritePathDir = FILEPATH + "pants.png";
                 this.sprite = ImageIO.read(new File(spritePathDir));
                 this.health = MID_STATS;
                 this.happiness = HIGH_STATS;

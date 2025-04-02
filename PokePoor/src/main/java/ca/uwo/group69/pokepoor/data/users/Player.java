@@ -162,16 +162,10 @@ public class Player {
      * @throws RuntimeException - when the player already has a pet
      */
     public void addPet(PetType petType) throws RuntimeException {
-        if (pet != null) {
-            throw new RuntimeException("Player already has a pet.");
-        }
         try {
             this.pet = new Pet(petType, null);
         }
-        catch (IOException e) {
-            throw new RuntimeException("Error creating pet: " + e.getMessage());
-        }
-        catch (IllegalArgumentException e) {
+        catch (IOException | IllegalArgumentException e) {
             throw new RuntimeException("Error creating pet: " + e.getMessage());
         }
     }

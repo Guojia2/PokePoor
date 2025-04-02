@@ -78,6 +78,7 @@ public class PokePoor {
         frame.setSize(800, 600);
         frame.setLayout(null);
         frame.setVisible(true);
+        frame.setResizable(false);
 
         audioEnabled = true;
 
