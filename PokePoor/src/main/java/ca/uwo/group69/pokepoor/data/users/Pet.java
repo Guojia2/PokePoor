@@ -310,12 +310,10 @@ public class Pet extends Rectangle2D.Double {
             this.health = 0;
             this.petState = State.DEAD;
             this.isMoving = false;
-            this.setSprite(this.deadSprite);
         } else if (this.sleep <= 0) {
             this.sleep = 0;
             this.petState = State.SLEEPING;
             this.health -= HEALTH_PENALTY; // a set number of health points are removed
-            this.setSprite(this.sleepingSprite);
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;
@@ -325,6 +323,18 @@ public class Pet extends Rectangle2D.Double {
             this.happiness = 0;
             this.setSprite(this.angrySprite);
             this.petState = State.ANGRY;
+        } else {
+            this.setSprite(this.normalSprite);
+        }
+
+        if (this.petState.equals(State.DEAD)) {
+            this.setSprite(this.deadSprite);
+        } else if (this.petState.equals(State.SLEEPING)) {
+            this.setSprite(this.sleepingSprite);
+        } else if (this.petState.equals(State.HUNGRY)) {
+            this.setSprite(this.hungrySprite);
+        } else if (this.petState.equals(State.ANGRY)) {
+            this.setSprite(this.angrySprite);
         }
     }
 
@@ -332,7 +342,7 @@ public class Pet extends Rectangle2D.Double {
      * Restore to normal if all normal state requirement is satisfied
      */
     private void checkRestoreNormal() {
-        if (this.petState.equals(State.SLEEPING) && this.sleep >= 100) {
+        if (this.petState.equals(State.ANGRY) && this.happiness >= 50) {
             this.petState = State.NORMAL;
         }
         this.checkState();
@@ -340,10 +350,11 @@ public class Pet extends Rectangle2D.Double {
             this.petState = State.NORMAL;
         }
         this.checkState();
-        if (this.petState.equals(State.ANGRY) && this.happiness >= 50) {
+        if (this.petState.equals(State.SLEEPING) && this.sleep >= 100) {
             this.petState = State.NORMAL;
         }
         this.checkState();
+
     }
 
     /**
