@@ -80,14 +80,14 @@ public class GameScreen extends BaseScreen {
         JButton feedButton = new JButton("Feed");
         feedButton.setFocusable(false);
         feedButton.addActionListener(e -> {
-            game.getCurrentPet().addFullness(100 - game.getCurrentPet().getFullness());
+            game.getCurrentPet().addFullness(game.getCurrentPet().max_fullness - game.getCurrentPet().getFullness());
             feedButton.setEnabled(false); // disable button
-            feedButton.setToolTipText("Must wait 3 minutes between feeding sessions");
+            feedButton.setToolTipText("Must wait 30 seconds between feeding sessions");
             Thread thread = new Thread(() -> {
 
                 long start = System.currentTimeMillis();
 
-                while (System.currentTimeMillis() - start < 180000) {
+                while (System.currentTimeMillis() - start < 30000) {
                 }
                 feedButton.setEnabled(true); // re-enable button
                 feedButton.setToolTipText(null); // remove tool tip
@@ -107,13 +107,17 @@ public class GameScreen extends BaseScreen {
         JButton sleepButton = new JButton("Sleep");
         sleepButton.setFocusable(false);
         sleepButton.addActionListener(e -> {
+            HAPPY_COOLDOWN = 10000000;
+            SLEEP_COOLDOWN = 10000000;
+            HUNGER_COOLDOWN = 10000000;
+
             game.getCurrentPet().setState(State.SLEEPING);
             sleepButton.setEnabled(false); // disable button
             sleepButton.setToolTipText("Wait until the pet gets a good night's sleep!");
 
             Thread thread = new Thread(() -> {
                 while (game.getCurrentPet().getSleep() < game.getCurrentPet().max_sleep) {
-                    game.getCurrentPet().addSleep(5);
+                    game.getCurrentPet().addSleep(10);
                     game.getCurrentPet().setState(State.SLEEPING);
 
                     try {
@@ -130,9 +134,11 @@ public class GameScreen extends BaseScreen {
                     sleepButton.setToolTipText(null);
                     game.getCurrentPet().checkRestoreNormal();
                     game.getCurrentPet().setState(State.valueOf(game.getCurrentPet().getState()));
+                    HAPPY_COOLDOWN = 3000;
+                    SLEEP_COOLDOWN = 5000;
+                    HUNGER_COOLDOWN = 5000;
                 });
             });
-
             thread.start();
         });
 
@@ -145,7 +151,7 @@ public class GameScreen extends BaseScreen {
             game.setScreen(new VetScreen(game, this));
             game.getCurrentPet().addHealth(50);
             vetButton.setEnabled(false); // disable button
-            vetButton.setToolTipText("Must wait 10 minutes between vet visits");
+            vetButton.setToolTipText("Must wait 1 minute between vet visits");
 
             Thread thread = new Thread(() -> {
 
@@ -160,10 +166,22 @@ public class GameScreen extends BaseScreen {
         });
 
         JButton giftButton = new JButton("Give Gift");
-        vetButton.setFocusable(false);
-        vetButton.addActionListener(e -> {
-            dispose();
-            game.setScreen(new VetScreen(game, this));
+        giftButton.setFocusable(false);
+        giftButton.addActionListener(e -> {
+            game.getCurrentPet().addHappiness(game.getCurrentPet().max_happiness - game.getCurrentPet().getHappiness());
+            giftButton.setEnabled(false); // disable button
+            giftButton.setToolTipText("Must wait 30 seconds between giving gift sessions");
+            Thread thread = new Thread(() -> {
+
+                long start = System.currentTimeMillis();
+
+                while (System.currentTimeMillis() - start < 30000) {
+                }
+                giftButton.setEnabled(true); // re-enable button
+                giftButton.setToolTipText(null); // remove tool tip
+
+            });
+            thread.start();
         });
 
         buttonPanel.add(playButton);
