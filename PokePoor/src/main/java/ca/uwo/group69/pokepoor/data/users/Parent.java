@@ -116,31 +116,16 @@ public class Parent {
     }
 
     /**
-     * Set the player count.
-     */
-    public void updatePlayerCount() {
-        playerCount = players.length;
-    }
-
-    /**
      * Add a player to the list of players.
      * @param player - player to be added
      */
     public void addPlayer(Player player) {
-        // Check if the player already exists
-        for (Player p : players) {
-            if (p == null) continue;
-            if (p.equals(player)) {
-                System.out.println("Player already exists.");
-                return;
-            }
-        }
-
         // Check if there is space for a new player
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {
                 players[i] = player;
-                updatePlayerCount();
+                ++playerCount;
+                if (playerCount > 3) playerCount = 3;
                 updateTotalTimePlayed();
                 System.out.println("Player added successfully.");
                 return;
@@ -157,7 +142,8 @@ public class Parent {
         for (int i = 0; i < players.length; i++) {
             if (players[i] != null && players[i].equals(player)) {
                 players[i] = null;
-                updatePlayerCount();
+                --playerCount;
+                if (playerCount < 0) playerCount = 0;
                 updateTotalTimePlayed();
                 System.out.println("Player removed successfully.");
                 return;

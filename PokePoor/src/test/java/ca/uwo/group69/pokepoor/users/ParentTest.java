@@ -10,10 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ParentTest {
 
-    Parent parent = new Parent("QWERTY");
+    Parent parent;
 
     @BeforeEach
     void setUp() {
+        parent = new Parent("QWERTY");
+
     }
 
     @AfterEach
@@ -70,7 +72,7 @@ class ParentTest {
         parent.addPlayer(player2);
         long expected = 0;
         for (int i = 0; i < parent.getPlayerCount(); i++) {
-            expected += parent.getPlayers().get(i).calculateTimePlayed();
+            expected += parent.getPlayers()[i].calculateTimePlayed();
         }
         parent.updateTotalTimePlayed();
         long actual = parent.getTotalTimePlayed();
@@ -86,7 +88,7 @@ class ParentTest {
         parent.addPlayer(player2);
         long expected = 0;
         for (int i = 0; i < parent.getPlayerCount(); i++) {
-            expected += parent.getPlayers().get(i).calculateTimePlayed();
+            expected += parent.getPlayers()[i].calculateTimePlayed();
         }
         parent.updateTotalTimePlayed();
         long actual = parent.getTotalTimePlayed();
@@ -102,21 +104,6 @@ class ParentTest {
         parent.addPlayer(player2);
 
         int expected = 2;
-        int actual = parent.getPlayerCount();
-
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    void updatePlayerCount() {
-        System.out.println("updatePlayerCount()");
-        Player player1 = new Player();
-        parent.addPlayer(player1);
-        Player player2 = new Player();
-        parent.addPlayer(player2);
-
-        int expected = 2;
-        parent.updatePlayerCount();
         int actual = parent.getPlayerCount();
 
         assertEquals(expected, actual);
@@ -152,6 +139,6 @@ class ParentTest {
         System.out.println("getPlayers()");
         Player player1 = new Player();
         parent.addPlayer(player1);
-        assertEquals(player1, parent.getPlayers().getFirst());
+        assertEquals(player1, parent.getPlayers()[0]);
     }
 }

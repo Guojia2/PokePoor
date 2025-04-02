@@ -312,7 +312,6 @@ public class Pet extends Rectangle2D.Double {
             this.petState = State.SLEEPING;
             this.health -= HEALTH_PENALTY; // a set number of health points are removed
             this.setSprite(this.sleepingSprite);
-            this.health -= 10; // a set number of health points are removed
         } else if (this.fullness <= 0) {
             this.fullness = 0;
             this.petState = State.HUNGRY;

@@ -3,6 +3,7 @@ package ca.uwo.group69.pokepoor.users;
 import ca.uwo.group69.pokepoor.data.enums.inventory.FoodType;
 import ca.uwo.group69.pokepoor.data.enums.inventory.GiftType;
 import ca.uwo.group69.pokepoor.data.enums.pet.PetType;
+import ca.uwo.group69.pokepoor.data.inventory.InventoryItem;
 import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.Test;
 
@@ -44,7 +45,7 @@ class PlayerTest {
     @Test
     void getInventoryItems() {
         System.out.println("getInventoryItems()");
-        GiftItem item = new GiftItem(1, GiftType.BRUSH);
+        InventoryItem item = new InventoryItem(1, GiftType.BRUSH, null);
         player.addInventoryItem(item);
 
         assertEquals(player.getInventoryItems()[0], item);
@@ -54,7 +55,7 @@ class PlayerTest {
     void getPet() {
         System.out.println("getPet()");
         assertNull(player.getPet()); // get pet not null
-        player.addPet(PetType.BULBASAUR);
+        player.addPet(PetType.CHARIZARD);
         assertNotNull(player.getPet()); // get pet not null
     }
 
@@ -98,14 +99,14 @@ class PlayerTest {
     void addPet() {
         System.out.println("addPet()");
         assertNull(player.getPet()); // null when no pet
-        player.addPet(PetType.BULBASAUR);
+        player.addPet(PetType.CHARIZARD);
         assertNotNull(player.getPet()); // not null after adding pet
     }
 
     @Test
     void removePet() {
         System.out.println("removePet()");
-        player.addPet(PetType.BULBASAUR);
+        player.addPet(PetType.CHARIZARD);
         assertNotNull(player.getPet()); // not null after adding pet
         player.removePet();
         assertNull(player.getPet()); // null after removing pet
@@ -114,7 +115,7 @@ class PlayerTest {
     @Test
     void addInventoryItem() {
         System.out.println("addInventoryItem()");
-        FoodItem item = new FoodItem(11, FoodType.APPLE);
+        InventoryItem item = new InventoryItem(11, null, FoodType.APPLE);
         assertNull(player.getInventoryItems()[0]); // first item
         player.addInventoryItem(item);
         assertNotNull(player.getInventoryItems()[0]); // first item
@@ -123,10 +124,10 @@ class PlayerTest {
     @Test
     void removeInventoryItem() {
         System.out.println("removeInventoryItem()");
-        FoodItem addItem = new FoodItem(3, FoodType.APPLE);
+        InventoryItem addItem = new InventoryItem(3, null, FoodType.APPLE);
         player.addInventoryItem(addItem);
         assertNotNull(player.getInventoryItems()[0]); // first item
-        FoodItem removeItem = new FoodItem(3, FoodType.APPLE);
+        InventoryItem removeItem = new InventoryItem(3, null, FoodType.APPLE);
         player.removeInventoryItem(removeItem);
         assertNull(player.getInventoryItems()[0]); // first item
     }

@@ -6,6 +6,9 @@ import ca.uwo.group69.pokepoor.data.users.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,10 +18,14 @@ class PetTest {
     // owner player of the pet
     private final Player player = new Player();
     public Pet instance;
+    BufferedImage sprite = ImageIO.read(new File("./src/main/java/ca/uwo/group69/pokepoor/res/Gravestone.png"));
+
+    PetTest() throws IOException {
+    }
 
     @BeforeEach
     void setUp() throws IOException {
-        instance = new Pet(player, PetType.CHARIZARD);
+        instance = new Pet(PetType.CHARIZARD, sprite);
     }
 
     @Test
@@ -134,17 +141,17 @@ class PetTest {
     void getType() throws IOException {
         System.out.println("getType()");
         // check Bulbasaur type
-        instance = new Pet(player, PetType.CHARIZARD);
+        instance = new Pet(PetType.CHARIZARD, sprite);
         String expected = "CHARIZARD";
         String actual = instance.getType();
         assertEquals(expected, actual);
         // check Squirtle type
-        instance = new Pet(player, PetType.MIKU);
+        instance = new Pet(PetType.MIKU, sprite);
         expected = "MIKU";
         actual = instance.getType();
         assertEquals(expected, actual);
         // check Charmander type
-        instance = new Pet(player, PetType.CERBERUS);
+        instance = new Pet(PetType.CERBERUS, sprite);
         expected = "CERBERUS";
         actual = instance.getType();
         assertEquals(expected, actual);
