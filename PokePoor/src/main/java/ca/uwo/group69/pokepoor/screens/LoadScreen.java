@@ -84,7 +84,7 @@ public class LoadScreen extends BaseScreen {
             slotPanel.add(emptyLabel);
         } else {
             // For demonstration, we use GameData's toString. Adjust to show desired info.
-            JLabel infoLabel = new JLabel(game.getParent().getPlayers()[slotIndex].toString());
+            JLabel infoLabel = new JLabel(game.getParent().getPlayers()[slotIndex].getPet().getName());
             infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotPanel.add(infoLabel);
         }
