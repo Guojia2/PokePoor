@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 group = 'ca.uwo.group69'
@@ -18,3 +19,21 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'ca.uwo.group69.pokepoor.PokePoor'
+        )
+    }
+}
+
+// Task to copy the resources folder to the expected location in the build directory
+task copyRes(type: Copy) {
+    from 'src/main/java/ca/uwo/group69/pokepoor/res'
+    into "$buildDir/libs/src/main/java/ca/uwo/group69/pokepoor/res"
+}
+
+// Ensure the resources are copied before building the jar files
+jar.dependsOn(copyRes)
+shadowJar.dependsOn(copyRes)

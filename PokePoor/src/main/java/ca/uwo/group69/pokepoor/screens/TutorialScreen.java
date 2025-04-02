@@ -11,7 +11,6 @@ public class TutorialScreen extends BaseScreen{
     /**
      * Creates a new base screen
      *
-     * @param game a game object
      */
     private String TutorialText = "Welcome to Pokémon for Poors, or PokéPoor for short! Before starting your journey, choose a save slot so you can keep track of multiple adventures. " +
             "You can create, load, and delete save files at any time. " +
