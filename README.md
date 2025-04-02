@@ -11,9 +11,9 @@ No third-party libraries are required other than default libraries included in J
 2. Have a Java IDE ready to run the software (IntelliJ recommended).
 3. Select Java version in the IDE (JDK 23 or above).
 4. In IntelliJ, choose File -> New -> Project from Existing Sources.
-4. Open the PokePoor folder inside group69 .zip file.
-5. Choose Import from external model and select Gradle.
-5. Use Gradle to open the Java project.
+5. Build project.
+6. Choose Import from external model and select Gradle.
+7. Use Gradle to open the Java project.
 
 ## Run the built software
 1. Set the run configuration for `PokePoor.java` main class (path is PokePoor/src/main/java/ca/uwo/group69/pokepoor/PokePoor.java)
