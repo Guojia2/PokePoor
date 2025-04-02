@@ -324,7 +324,6 @@ public class Pet extends Rectangle2D.Double {
             this.fullness = 0;
             this.petState = State.HUNGRY;
             this.setSprite(this.hungrySprite);
-            this.health -= 10;
         } else if (this.happiness <= 0) {
             this.happiness = 0;
             this.setSprite(this.angrySprite);

@@ -17,10 +17,10 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameScreen extends BaseScreen {
-    private static final long SCORE_COOLDOWN = 10000;
-    private static final long SLEEP_COOLDOWN = 3000;
-    private static final long HUNGER_COOLDOWN = 5000;
-    private static final long HAPPY_COOLDOWN = 5000;
+    private static long SCORE_COOLDOWN = 10000;
+    private static long SLEEP_COOLDOWN = 3000;
+    private static long HUNGER_COOLDOWN = 5000;
+    private static long HAPPY_COOLDOWN = 5000;
 
     // Fields to store the rectangle's position
     private Rectangle2D.Double rect = new Rectangle2D.Double(375, 275, 50.0, 50.0);
@@ -109,20 +109,33 @@ public class GameScreen extends BaseScreen {
         sleepButton.addActionListener(e -> {
             game.getCurrentPet().setState(State.SLEEPING);
             sleepButton.setEnabled(false); // disable button
-            sleepButton.setToolTipText("Wait until the pet gets good night sleep!");
+            sleepButton.setToolTipText("Wait until the pet gets a good night's sleep!");
+
             Thread thread = new Thread(() -> {
                 while (game.getCurrentPet().getSleep() < game.getCurrentPet().max_sleep) {
-                    game.getCurrentPet().setState(State.SLEEPING);
                     game.getCurrentPet().addSleep(5);
-                }
-                game.getCurrentPet().checkState();
-                game.getCurrentPet().setState(State.valueOf(game.getCurrentPet().getState()));
-                sleepButton.setEnabled(true); // re-enable button
-                sleepButton.setToolTipText(null); // remove tool tip
+                    game.getCurrentPet().setState(State.SLEEPING);
 
+                    try {
+                        Thread.sleep(1000); // Wait for 1 second before adding sleep again
+                    } catch (InterruptedException ex) {
+                        ex.printStackTrace();
+                        break; // Exit loop if interrupted
+                    }
+                }
+
+                // Re-enable button after sleeping is complete
+                SwingUtilities.invokeLater(() -> {
+                    sleepButton.setEnabled(true);
+                    sleepButton.setToolTipText(null);
+                    game.getCurrentPet().checkRestoreNormal();
+                    game.getCurrentPet().setState(State.valueOf(game.getCurrentPet().getState()));
+                });
             });
+
             thread.start();
         });
+
 
 
         JButton vetButton = new JButton("Go to vet");
